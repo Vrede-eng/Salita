@@ -1,7 +1,7 @@
 // Salita offline cache. App files, pictures and the built-in Tagalog voice are stored so it works with no internet.
-const V = 'salita-913e308cf6';
+const V = 'salita-b529060ca1';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
-const IMGS = ["e/a0.webp", "e/a1.webp", "e/a10.webp", "e/a11.webp", "e/a12.webp", "e/a2.webp", "e/a3.webp", "e/a4.webp", "e/a5.webp", "e/a6.webp", "e/a7.webp", "e/a8.webp", "e/a9.webp", "a/tl.json", "a/tl0.mp3", "a/tl1.mp3", "a/tl2.mp3", "a/tl3.mp3", "a/tl4.mp3", "a/tl5.mp3", "a/tl6.mp3", "a/tl7.mp3", "a/tl8.mp3", "a/tl9.mp3"];
+const IMGS = ["e/a0.webp", "e/a1.webp", "e/a10.webp", "e/a11.webp", "e/a12.webp", "e/a2.webp", "e/a3.webp", "e/a4.webp", "e/a5.webp", "e/a6.webp", "e/a7.webp", "e/a8.webp", "e/a9.webp", "a/alex.json", "a/dora.json", "a/voices.json", "a/dora0.mp3", "a/dora1.mp3", "a/dora2.mp3", "a/dora3.mp3", "a/dora4.mp3", "a/dora5.mp3", "a/dora6.mp3", "a/dora7.mp3", "a/dora8.mp3", "a/dora9.mp3"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {

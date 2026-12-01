@@ -710,6 +710,20 @@ rt{font-size:.46em;font-weight:700;opacity:.82;letter-spacing:0;line-height:1}
 #nav .in{gap:0}
 #nav button .nlb{font-size:10.5px}
 
+/* sheets: always closable */
+.scrim{cursor:pointer}.sheet{cursor:auto}
+.shd{position:sticky;top:-10px;z-index:3;margin:-10px -16px 6px;padding:10px 16px 0;height:26px;background:var(--bg2);border-radius:26px 26px 0 0}
+.shd .grab{margin:0 auto}
+.sx{position:absolute;right:12px;top:10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card2);color:var(--ink);border:0;cursor:pointer;padding:0}
+.sx svg{width:18px;height:18px}
+.sheet > h2:first-of-type{padding-right:44px}
+.spd{display:flex;align-items:center;gap:10px;margin:2px 0 4px}.spd input{flex:1;accent-color:var(--mango);min-width:0}.spd b{min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.spd.sm{width:min(220px,52vw);margin:0}.spd.sm b{min-width:40px}
+.fsync{display:flex;align-items:center;gap:12px;margin:10px 16px 0;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.fsync b{display:block;font-size:15px}.fsync .sub{font-size:12.5px;color:var(--mute)}
+.fnote{margin:8px 20px 0}
+.fsteps{margin:0 0 12px;padding-left:22px;display:grid;gap:8px;font-size:15px;line-height:1.4}
+
 </style>
 </head>
 <body>
@@ -12276,26 +12290,89 @@ const ago = t => { const d = Math.floor((Date.now() - t) / DAY); return d <= 0 ?
 function weekXP(sn){ const off = Math.floor((Date.now() - sn.t) / DAY); return Object.values(sn.L).reduce((a, x) => a + (x.wk || []).reduce((b, v, i) => b + (6 - i + off <= 6 ? v : 0), 0), 0); }
 function bars(wk){ const m = Math.max(10, ...wk); return `<span class="fbars">${wk.map(v => `<i style="height:${Math.max(6, Math.round(v / m * 100))}%" class="${v ? 'on' : ''}"></i>`).join('')}</span>`; }
 function langLine(code, x){ const L = LANGS_INFO[code]; return `<div class="flang"><span class="noemo">${L.flag}</span><b>${x.w.toLocaleString()}</b><em>words</em><span class="tag">${esc(x.lv)}</span>${x.s ? `<span class="fst">${ICON.flame}${x.s}</span>` : ''}${bars(x.wk)}</div>`; }
+// ---------- automatic friends (in Claude): everyone who has this app shares stats through its database ----------
+const FS = {state: 'off', db: null, uid: null, owner: false, can: null, list: {}, loaded: false, slow: false, denied: false, busy: false, again: false, last: '', timer: null};
+async function initFriendSync(){
+  if (FS.state !== 'off' || !(window.claude && typeof window.claude.use === 'function')) return;
+  FS.state = 'starting';
+  try {
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    const id = db && user ? await user.id() : null;
+    if (!id){ FS.state = 'none'; return refreshFriends(); }
+    FS.db = db; FS.uid = id;
+    try { FS.owner = !!(await user.isOwner()); } catch (e){}
+    try { FS.can = await user.can('data.write'); } catch (e){ FS.can = null; }
+    FS.state = 'on'; refreshFriends();
+    const to = setTimeout(() => { if (!FS.loaded){ FS.slow = true; refreshFriends(); } }, 10000);
+    db.collection('players').onSnapshot(qs => {
+      if (!qs.metadata || !qs.metadata.fromCache){ clearTimeout(to); FS.slow = false; }
+      const m = {}; qs.docs.forEach(d => { if (d.id === FS.uid || !d.exists) return; const sn = playerSnap(d.id, d.data()); if (sn && !(PREFS.fmute || {})[sn.id]) m[sn.id] = sn; });
+      FS.list = m; FS.loaded = true; refreshFriends();
+    }, e => { clearTimeout(to); FS.err = e && e.code; FS.loaded = true; refreshFriends(); });
+    pushPlayer();
+  } catch (e){ FS.state = 'none'; refreshFriends(); }
+}
+function refreshFriends(){ if (VIEW.tab === 'friends' && !SES && !document.getElementById('scrim')) render(); }
+function playerSnap(id, d){ try { const o = JSON.parse(String((d && d.json) || '')); o.v = 1; o.id = 'p:' + id; return cleanSnap(o); } catch (e){ return null; } }
+const syncOn = () => FS.state === 'on' || FS.state === 'starting';
+const canPost = () => FS.state === 'on' && FS.can !== false && !FS.denied;
+async function pushPlayer(){
+  if (!canPost()) return;
+  if (FS.busy){ FS.again = true; return; }
+  const ref = FS.db.doc('players/' + FS.uid);
+  FS.busy = true;
+  try {
+    if (PREFS.fhide){ if (FS.last !== 'hidden'){ await ref.delete(); FS.last = 'hidden'; } }
+    else {
+      const sn = mySnap(); delete sn.id; const cmp = JSON.stringify(Object.assign({}, sn, {t: dayKey(sn.t)}));
+      if (cmp !== FS.last){ await ref.set({json: JSON.stringify(sn), t: sn.t}); FS.last = cmp; }
+    }
+  } catch (e){ if (e && e.code === 'invalid_argument'){ FS.denied = true; refreshFriends(); } }
+  FS.busy = false; if (FS.again){ FS.again = false; setTimeout(pushPlayer, 1500); }
+}
+function pushPlayerSoon(){ if (!canPost()) return; clearTimeout(FS.timer); FS.timer = setTimeout(pushPlayer, 8000); }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && canPost()){ clearTimeout(FS.timer); pushPlayer(); } });
+function inviteSheet(){
+  openSheet(`<h2>Add friends</h2><p class="small mute" style="margin:4px 0 12px">Friends who use this Salita show up here by themselves, and their words, streaks and XP update automatically.</p>
+    <ol class="fsteps"><li>At the top of Salita in the Claude app, tap <b>Share</b>.</li><li>Type your friend's email and invite them with <b>Can edit</b>, so the app can save their progress.</li><li>They open Salita from the invite email, signed in to Claude. You'll both appear here.</li></ol>
+    <p class="small mute">"Can edit" also lets them change the app itself, so only invite people you trust. They need a Claude account with that email.</p>
+    <button class="btn wide" id="f-ok">Got it</button>`, el => { $('#f-ok', el).onclick = closeSheet; });
+}
 function friendsPage(){
-  const me = mySnap(), F = Object.values(PREFS.friends || {}).map(f => f.snap).sort((a, b) => weekXP(b) - weekXP(a));
+  const sync = syncOn(), me = mySnap();
+  const synced = Object.values(FS.list), linked = Object.values(PREFS.friends || {}).map(f => f.snap);
+  const F = synced.concat(linked).sort((a, b) => weekXP(b) - weekXP(a));
   const board = [Object.assign({me: true}, me)].concat(F).map(sn => ({sn, xp: weekXP(sn)})).sort((a, b) => b.xp - a.xp), top = Math.max(1, ...board.map(b => b.xp));
   const last = PREFS.lastShare, stale = !last || Date.now() - last > 3 * DAY;
-  return `<header class="top"><h1 class="ttl">Friends</h1><button class="btn sm ghost" data-act="fadd">＋ Add</button></header>
-  <section class="fme"><button class="fav" data-act="fprofile" aria-label="Edit name and picture">${me.a}</button><div class="grow"><b>${esc(me.n)}</b><span class="sub">${last ? 'Progress shared ' + ago(last) : 'You haven\'t shared your progress yet'}</span></div><button class="btn sm ghost" data-act="fprofile">Edit</button></section>
-  <div class="fbtns"><button class="btn wide" data-act="fshare">${stale && last ? 'Send an update' : 'Share my progress'}</button></div>
-  ${F.length ? `<h3 class="sh">This week <span>XP, last 7 days</span></h3><div class="list fboard">${board.map((b, i) => `<div class="frow ${b.sn.me ? 'me' : ''}" ${b.sn.me ? '' : `data-act="fview" data-id="${esc(b.sn.id)}"`} role="${b.sn.me ? '' : 'button'}"><span class="frk">${['🥇', '🥈', '🥉'][i] || i + 1}</span><span class="fav sm">${b.sn.a}</span><span class="grow"><b>${b.sn.me ? 'You' : esc(b.sn.n)}</b><span class="fbar"><i style="width:${Math.round(b.xp / top * 100)}%"></i></span></span><b class="fxp">${b.xp.toLocaleString()}</b></div>`).join('')}</div>
-  <h3 class="sh">Your friends</h3>${F.map(sn => `<section class="fcard" data-act="fview" data-id="${esc(sn.id)}" role="button"><div class="row"><span class="fav">${sn.a}</span><div class="grow"><b>${esc(sn.n)}</b><span class="sub">Updated ${ago(sn.t)}</span></div><span class="chev">${ICON.chev}</span></div>${Object.entries(sn.L).map(([c, x]) => langLine(c, x)).join('') || '<p class="small mute">No progress yet</p>'}</section>`).join('')}`
-  : `<section class="fempty"><div class="fe-art">👋</div><h2>Learn together</h2><p>Tap <b>Share my progress</b> and send the link to a friend. When they open it, you show up in their Friends tab. Ask them to send theirs back, and you'll see each other's words, levels, streaks and weekly XP.</p><p class="small mute">Send a new link every few days to update your stats. No account needed.</p><button class="btn line wide" data-act="fadd">I have a friend's link or code</button></section>`}`;
+  const upd = sn => sn.id.startsWith('p:') ? (Date.now() - sn.t < 10 * 60e3 ? 'Active now' : 'Active ' + ago(sn.t)) : 'Updated ' + ago(sn.t);
+  const status = !sync ? (last ? 'Progress shared ' + ago(last) : 'You haven\'t shared your progress yet')
+    : PREFS.fhide ? 'Hidden — friends can\'t see your progress'
+    : (FS.can === false || FS.denied) ? 'Your progress can\'t be shared from here'
+    : 'Friends see your progress automatically';
+  const head = `<header class="top"><h1 class="ttl">Friends</h1>${sync ? (FS.owner ? '<button class="btn sm ghost" data-act="finvite">＋ Add</button>' : '') : '<button class="btn sm ghost" data-act="fadd">＋ Add</button>'}</header>
+  <section class="fme"><button class="fav" data-act="fprofile" aria-label="Edit name and picture">${me.a}</button><div class="grow"><b>${esc(PREFS.name ? me.n : 'Add your name')}</b><span class="sub">${esc(status)}</span></div><button class="btn sm ghost" data-act="fprofile">Edit</button></section>
+  ${sync ? `${canPost() || FS.state !== 'on' ? `<div class="fsync"><div class="grow"><b>Show my progress to friends</b><span class="sub">Name, picture, words, streak and XP</span></div><input type="checkbox" class="sw" id="f-show"${PREFS.fhide ? '' : ' checked'} aria-label="Show my progress to friends"></div>` : ''}
+    ${(FS.can === false || FS.denied) && !PREFS.fhide ? `<p class="small mute fnote">To share your own progress here, ask the person who shared Salita with you to invite your email with <b>Can edit</b>.</p>` : ''}
+    ${FS.slow && !FS.loaded ? '<p class="small mute fnote">Can\'t reach your friends right now — check your connection.</p>' : ''}`
+  : `<div class="fbtns"><button class="btn wide" data-act="fshare">${stale && last ? 'Send an update' : 'Share my progress'}</button></div>`}`;
+  if (!F.length){
+    if (sync) return head + `<section class="fempty"><div class="fe-art">👋</div><h2>Learn together</h2>${FS.owner
+      ? `<p>Invite friends to this Salita and they'll show up here by themselves. Their words, streaks and weekly XP update automatically — no links to send.</p><button class="btn wide" data-act="finvite">How to add friends</button>`
+      : `<p>Friends who use this Salita show up here by themselves, with their words, streaks and weekly XP. ${FS.loaded ? 'Nobody else is here yet.' : 'Loading…'}</p>`}</section>`;
+    return head + `<section class="fempty"><div class="fe-art">👋</div><h2>Learn together</h2><p>Tap <b>Share my progress</b> and send the link to a friend. When they open it, you show up in their Friends tab. Ask them to send theirs back, and you'll see each other's words, levels, streaks and weekly XP.</p><p class="small mute">Send a new link every few days to update your stats. No account needed.</p><button class="btn line wide" data-act="fadd">I have a friend's link or code</button></section>`;
+  }
+  return head + `<h3 class="sh">This week <span>XP, last 7 days</span></h3><div class="list fboard">${board.map((b, i) => `<div class="frow ${b.sn.me ? 'me' : ''}" ${b.sn.me ? '' : `data-act="fview" data-id="${esc(b.sn.id)}"`} role="${b.sn.me ? '' : 'button'}"><span class="frk">${['🥇', '🥈', '🥉'][i] || i + 1}</span><span class="fav sm">${esc(b.sn.a)}</span><span class="grow"><b>${b.sn.me ? 'You' : esc(b.sn.n)}</b><span class="fbar"><i style="width:${Math.round(b.xp / top * 100)}%"></i></span></span><b class="fxp">${b.xp.toLocaleString()}</b></div>`).join('')}</div>
+  <h3 class="sh">Your friends</h3>${F.map(sn => `<section class="fcard" data-act="fview" data-id="${esc(sn.id)}" role="button"><div class="row"><span class="fav">${esc(sn.a)}</span><div class="grow"><b>${esc(sn.n)}</b><span class="sub">${upd(sn)}</span></div><span class="chev">${ICON.chev}</span></div>${Object.entries(sn.L).map(([c, x]) => langLine(c, x)).join('') || '<p class="small mute">No progress yet</p>'}</section>`).join('')}`;
 }
 function friendSheet(id){
-  const f = (PREFS.friends || {})[id]; if (!f) return; const sn = f.snap;
-  openSheet(`<div class="exhead"><span class="fav big">${sn.a}</span><div><h2>${esc(sn.n)}</h2><p class="small mute" style="margin:2px 0 0">Updated ${ago(sn.t)} · ${weekXP(sn).toLocaleString()} XP this week</p></div></div>
+  const synced = String(id).startsWith('p:'), f = synced ? null : (PREFS.friends || {})[id], sn = synced ? FS.list[id] : f && f.snap; if (!sn) return;
+  openSheet(`<div class="exhead"><span class="fav big">${esc(sn.a)}</span><div><h2>${esc(sn.n)}</h2><p class="small mute" style="margin:2px 0 0">Updated ${ago(sn.t)} · ${weekXP(sn).toLocaleString()} XP this week</p></div></div>
     ${Object.entries(sn.L).map(([c, x]) => `<div class="card fdet"><div class="row"><span class="noemo fflag">${LANGS_INFO[c].flag}</span><b class="grow">${esc(LANGS_INFO[c].name)}</b><span class="tag">${esc(x.lv)}</span></div>
       <div class="fstats"><div><b>${x.w.toLocaleString()}</b><em>words</em></div><div><b>${x.x.toLocaleString()}</b><em>total XP</em></div><div><b>${x.s}</b><em>day streak</em></div></div>
       <div class="fweek">${bars(x.wk)}<span class="small mute">last 7 days (as of ${ago(sn.t)})</span></div>${x.ex.length ? `<p class="small" style="margin:8px 0 0">Passed tests: ${x.ex.map(e => `<span class="tag ok">✓ ${esc(e)}</span>`).join(' ')}</p>` : ''}</div>`).join('')}
-    <p class="small mute">Ask ${esc(sn.n)} to send a new link to see their latest progress.</p>
-    <button class="btn line wide danger" id="f-rm">Remove friend</button>`, el => {
-    $('#f-rm', el).onclick = () => { delete PREFS.friends[id]; savePrefs(); closeSheet(); render(); toast('Friend removed'); };
+    <p class="small mute">${synced ? `Updates automatically whenever ${esc(sn.n)} practises.` : `Ask ${esc(sn.n)} to send a new link to see their latest progress.`}</p>
+    <button class="btn line wide danger" id="f-rm">${synced ? 'Hide from my list' : 'Remove friend'}</button>`, el => {
+    $('#f-rm', el).onclick = () => { if (synced){ (PREFS.fmute || (PREFS.fmute = {}))[id] = 1; delete FS.list[id]; } else delete PREFS.friends[id]; savePrefs(); closeSheet(); render(); toast(synced ? 'Hidden' : 'Friend removed'); };
   });
 }
 function profileSheet(then){
@@ -12305,7 +12382,7 @@ function profileSheet(then){
     <p class="small mute" style="margin:14px 0 6px">Picture</p><div class="avgrid">${AVATARS.map(a => `<button class="avb ${a === av ? 'on' : ''}" data-av="${a}">${a}</button>`).join('')}</div>
     <button class="btn wide" id="f-save" style="margin-top:14px">Save</button>`, el => {
     $$('[data-av]', el).forEach(b => b.onclick = () => { av = b.dataset.av; $$('[data-av]', el).forEach(x => x.classList.toggle('on', x === b)); });
-    $('#f-save', el).onclick = () => { const n = $('#f-name', el).value.trim().slice(0, 24); if (!n) return toast('Add your name first'); PREFS.name = n; PREFS.avatar = av; savePrefs(); closeSheet(); render(); if (then) setTimeout(then, 280); };
+    $('#f-save', el).onclick = () => { const n = $('#f-name', el).value.trim().slice(0, 24); if (!n) return toast('Add your name first'); PREFS.name = n; PREFS.avatar = av; savePrefs(); closeSheet(); render(); pushPlayerSoon(); if (then) setTimeout(then, 280); };
   });
 }
 async function shareProgress(){
@@ -12329,6 +12406,7 @@ function addFriendSheet(){
     $('#f-go', el).onclick = () => { if (addFriend(parseFriendCode($('#f-in', el).value))){ closeSheet(); VIEW.tab = 'friends'; render(); } };
   });
 }
+document.addEventListener('change', e => { if (e.target && e.target.id === 'f-show'){ PREFS.fhide = !e.target.checked; savePrefs(); clearTimeout(FS.timer); pushPlayer(); render(); toast(PREFS.fhide ? 'Friends can\'t see your progress now' : 'Friends can see your progress'); } });
 
 // ================= UI v3 (compact) =================
 // ---------- languages ----------
@@ -12410,7 +12488,7 @@ function compact(){
   const ck = Object.keys(S.claimed).sort(); if (ck.length > 30) ck.slice(0, ck.length - 30).forEach(k => delete S.claimed[k]);
   for (const c of Object.values(S.cards)){ if (c.s != null){ c.s = Math.round(c.s * 1000) / 1000; c.d = Math.round(c.d * 100) / 100; } }
 }
-function save(){ S.updated = Date.now(); compact(); try { localStorage.setItem(LI.ls, JSON.stringify(S)); } catch (e){} pushRemoteSoon(); }
+function save(){ S.updated = Date.now(); compact(); try { localStorage.setItem(LI.ls, JSON.stringify(S)); } catch (e){} pushRemoteSoon(); if (typeof pushPlayerSoon === 'function') pushPlayerSoon(); }
 function today(){ const k = dayKey(Date.now()); const d = S.days[k] || (S.days[k] = {}); for (const f of ['xp', 'n', 'r', 'c', 't', 'tp', 'sp', 'qz', 'u', 'ms']) if (d[f] == null) d[f] = 0; return d; }
 function addXP(n){ S.xp += n; today().xp += n; }
 function streak(){ const has = k => S.days[k] && S.days[k].xp > 0; let d = Date.now(), s = 0; if (!has(dayKey(d))) d -= DAY; while (has(dayKey(d))){ s++; d -= DAY; } return s; }
@@ -12486,12 +12564,36 @@ const LANGS = {fil: 'Filipino', tl: 'Tagalog', id: 'Indonesian', ms: 'Malay', es
 const vlang = v => (/filipino|tagalog/i.test(v.name) ? 'fil' : String(v.lang || '').toLowerCase().split(/[-_]/)[0]);
 const isFilV = v => !!v && (LI.voice[vlang(v)] || 0) >= 100;
 // ---------- built-in Tagalog voice: pre-rendered neural speech clips, packed into a few files ----------
+// Several voices; each has an index (text -> [file, offset, length]) and a few MP3 files.
+const RVOICES = {dora: ['Dora', 'Female · clear and bright'], alex: ['Alex', 'Male · calm'], sara: ['Sara', 'Female · soft'], nico: ['Nico', 'Male · deeper']};
+// Change speed without changing pitch (WSOLA time-stretch), so slow speech still sounds natural.
+function stretchBuf(ctx, buf, f){
+  const x = buf.getChannelData(0), sr = buf.sampleRate, N = Math.round(sr * 0.032) & ~1, H = N >> 1, tol = Math.round(sr * 0.006);
+  const len = Math.ceil(x.length / f) + N, y = new Float32Array(len), ws = new Float32Array(len), w = new Float32Array(N);
+  for (let i = 0; i < N; i++) w[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / N);
+  let prev = 0, end = 0;
+  for (let k = 0; ; k++){
+    const o = k * H, nom = Math.round(k * H * f); if (o + N > len || nom >= x.length) break;
+    let best = Math.min(nom, Math.max(0, x.length - N));
+    if (k > 0){
+      const tg = prev + H, m = Math.min(N, x.length - tg), lo = Math.max(0, nom - tol), hi = Math.min(x.length - N, nom + tol); let bc = -Infinity;
+      if (m > 8) for (let q = lo; q <= hi; q += 2){ let c = 0; for (let i = 0; i < m; i += 4) c += x[tg + i] * x[q + i]; if (c > bc){ bc = c; best = q; } }
+    }
+    for (let i = 0; i < N && best + i < x.length; i++){ y[o + i] += x[best + i] * w[i]; ws[o + i] += w[i]; }
+    prev = best; end = o + N;
+  }
+  for (let i = 0; i < end; i++) if (ws[i] > 0.05) y[i] /= ws[i];
+  const out = ctx.createBuffer(1, Math.max(1, end), sr); out.getChannelData(0).set(y.subarray(0, Math.max(1, end))); return out;
+}
 const REC = {
-  idx: null, p: null, raw: {}, ctx: null, src: null, el: null, unlocked: false,
-  init(){ if (LANG !== 'tl' || this.p) return; this.p = fetch('a/tl.json').then(r => r.ok ? r.json() : {}).then(j => { this.idx = j || {}; if (!SES) render(); }).catch(() => { this.idx = {}; }); },
-  ready(){ return LANG === 'tl' && !!this.idx && Object.keys(this.idx).length > 0; },
-  has(t){ return this.ready() && !!this.idx[String(t).trim()]; },
-  chunk(n){ const c = this.raw[n]; if (c) return Promise.resolve(c); return (this.raw[n] = fetch('a/tl' + n + '.mp3').then(r => { if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); }).then(b => (this.raw[n] = b), e => { delete this.raw[n]; throw e; })); },
+  list: null, idx: {}, ip: {}, raw: {}, dec: new Map(), ctx: null, src: null, tok: 0, unlocked: false,
+  cur(){ const v = S.settings.rvoice, l = this.list || []; return l.includes(v) ? v : l[0]; },
+  init(){ if (LANG !== 'tl' || this.p) return; this.p = fetch('a/voices.json').then(r => r.ok ? r.json() : []).then(l => { this.list = (Array.isArray(l) ? l : []).filter(v => RVOICES[v]); return this.load(this.cur()); }).then(() => { this.warm(this.cur()); if (!SES) render(); }).catch(() => { this.list = []; }); },
+  load(v){ if (!v) return Promise.resolve(null); if (this.idx[v]) return Promise.resolve(this.idx[v]); if (!this.ip[v]) this.ip[v] = fetch('a/' + v + '.json').then(r => r.ok ? r.json() : null).then(j => (this.idx[v] = j && Object.keys(j).length ? j : null), () => null); return this.ip[v]; },
+  ready(){ const v = this.cur(); return LANG === 'tl' && !!(v && this.idx[v]); },
+  has(t){ return this.ready() && !!this.idx[this.cur()][String(t).trim()]; },
+  speed(slow){ return Math.round(clamp((S.settings.rate || 0.9) / 0.9 * (slow ? 0.7 : 1), 0.4, 1.6) * 100) / 100; },
+  chunk(v, n){ const k = v + n, c = this.raw[k]; if (c) return Promise.resolve(c); return (this.raw[k] = fetch('a/' + v + n + '.mp3').then(r => { if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); }).then(b => (this.raw[k] = b), e => { delete this.raw[k]; throw e; })); },
   unlock(){
     try {
       const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
@@ -12500,18 +12602,27 @@ const REC = {
       if (!this.unlocked){ const b = this.ctx.createBuffer(1, 1, 22050), s = this.ctx.createBufferSource(); s.buffer = b; s.connect(this.ctx.destination); s.start(0); this.unlocked = true; }
     } catch (e){}
   },
-  stop(){ try { if (this.src) this.src.stop(); } catch (e){} this.src = null; if (this.el) try { this.el.pause(); } catch (e){} },
-  async play(text, slow){
-    const e = this.idx && this.idx[String(text).trim()]; if (!e) return false;
-    let raw = this.raw[e[0]]; if (!(raw instanceof ArrayBuffer)) raw = await this.chunk(e[0]);
-    const bytes = raw.slice(e[1], e[1] + e[2]);
-    this.stop(); try { if (Audio.synth) Audio.synth.cancel(); } catch (er){}
-    if (slow){ // slowed down without lowering the pitch
-      try { const el = this.el || (this.el = document.createElement('audio')); if (el._u) URL.revokeObjectURL(el._u); el._u = el.src = URL.createObjectURL(new Blob([bytes], {type: 'audio/mpeg'})); el.preservesPitch = true; el.webkitPreservesPitch = true; el.playbackRate = 0.72; await el.play(); return true; } catch (er){}
-    }
+  stop(){ this.tok++; try { if (this.src) this.src.stop(); } catch (e){} this.src = null; },
+  warm(v){ // offline app: download the chosen voice in the background so it also works with no internet
+    const I = this.idx[v]; if (!I || !(navigator.serviceWorker && navigator.serviceWorker.controller) || (this.warmed || (this.warmed = {}))[v]) return; this.warmed[v] = 1;
+    let n = 0; for (const k in I) n = Math.max(n, I[k][0]);
+    (async () => { for (let i = 0; i <= n; i++) try { await fetch('a/' + v + i + '.mp3'); } catch (e){} })();
+  },
+  memo(k, b){ this.dec.set(k, b); if (this.dec.size > 90) this.dec.delete(this.dec.keys().next().value); return b; },
+  async play(text, slow, voice){
+    const v = voice || this.cur(), I = this.idx[v] || await this.load(v), t = String(text).trim(), e = I && I[t]; if (!e) return false;
     this.unlock(); if (!this.ctx) return false;
-    const buf = await new Promise((ok, no) => { try { const pr = this.ctx.decodeAudioData(bytes, ok, no); if (pr && pr.then) pr.then(ok, no); } catch (er){ no(er); } });
-    const src = this.ctx.createBufferSource(); src.buffer = buf; src.playbackRate.value = slow ? 0.8 : 1; src.connect(this.ctx.destination); src.start(0); this.src = src;
+    this.stop(); const my = this.tok; try { if (Audio.synth) Audio.synth.cancel(); } catch (er){}
+    const f = this.speed(slow), key = v + '|' + t;
+    let buf = this.dec.get(key);
+    if (!buf){
+      let raw = this.raw[v + e[0]]; if (!(raw instanceof ArrayBuffer)) raw = await this.chunk(v, e[0]);
+      const bytes = raw.slice(e[1], e[1] + e[2]);
+      buf = this.memo(key, await new Promise((ok, no) => { try { const pr = this.ctx.decodeAudioData(bytes, ok, no); if (pr && pr.then) pr.then(ok, no); } catch (er){ no(er); } }));
+    }
+    if (Math.abs(f - 1) > 0.02){ const k2 = key + '|' + f; buf = this.dec.get(k2) || this.memo(k2, stretchBuf(this.ctx, buf, f)); }
+    if (my !== this.tok) return true; // a newer sound already started
+    const src = this.ctx.createBufferSource(); src.buffer = buf; src.connect(this.ctx.destination); src.start(0); this.src = src;
     return true;
   }
 };
@@ -12540,7 +12651,7 @@ const Audio = {
     return null;
   },
   ok(){ return !!this.route(); },
-  label(r){ r = r || this.route(); if (!r) return 'No audio'; if (r.k === 'rec') return 'Salita Tagalog voice'; if (r.k === 'claude') return 'Claude · ' + (CVOICES[S.settings.cvoice] || CVOICES.buttery)[0]; if (r.v) return r.v.name.replace(/\s*\(.*?\)\s*/g, ' ').trim() + ' · ' + (LANGS[vlang(r.v)] || r.v.lang); return 'Device default voice'; },
+  label(r){ r = r || this.route(); if (!r) return 'No audio'; if (r.k === 'rec') return (RVOICES[REC.cur()] || ['Salita'])[0] + ' · Salita voice'; if (r.k === 'claude') return 'Claude · ' + (CVOICES[S.settings.cvoice] || CVOICES.buttery)[0]; if (r.v) return r.v.name.replace(/\s*\(.*?\)\s*/g, ' ').trim() + ' · ' + (LANGS[vlang(r.v)] || r.v.lang); return 'Device default voice'; },
   natural(r){ r = r || this.route(); return !!r && (r.k === 'claude' || r.k === 'rec' || (r.v && this.quality(r.v) >= 3)); },
   native(){ const r = this.route(); return !!(r && (r.k === 'claude' || r.k === 'rec' || isFilV(r.v))); },
   // help non-Filipino voices with the two famous exceptions
@@ -12549,7 +12660,7 @@ const Audio = {
     if (!r || !text) return;
     if (r.k === 'rec'){ const fb = () => this.speak(this.route(true), text, slow); REC.play(text, slow).then(ok => { if (!ok) fb(); }, fb); return; }
     if (LANGX && LANGX.sayText) text = LANGX.sayText(text);
-    const rate = slow ? 0.62 : S.settings.rate;
+    const rate = slow ? Math.max(0.4, (S.settings.rate || 0.9) * 0.7) : S.settings.rate;
     if (r.k === 'claude'){
       this.tts.speak(String(text), {language: LI.claude, voice: S.settings.cvoice || 'buttery', rate: clamp(slow ? 0.7 : rate, 0.7, 1.5)}).catch(e => {
         const c = String(e && e.code || '');
@@ -12760,10 +12871,18 @@ function toast(msg){ const t = $('#toast'); t.innerHTML = `<div class="toast">${
 function openSheet(html, bind){
   closeSheet();
   const sc = document.createElement('div'); sc.className = 'scrim'; sc.id = 'scrim';
-  sc.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;
+  sc.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="shd"><div class="grab"></div><button class="sx" aria-label="Close">${ICON.close}</button></div>${html}</div>`;
   sc.addEventListener('click', e => { if (e.target === sc) closeSheet(); });
-  document.body.appendChild(sc); emojify(sc); bind && bind(sc.firstElementChild);
+  document.body.appendChild(sc); emojify(sc);
+  const sh = sc.firstElementChild; $('.sx', sh).onclick = closeSheet;
+  // drag the sheet down to close it (from the top bar, or anywhere when it's scrolled to the top)
+  let y0 = null, dy = 0;
+  sh.addEventListener('touchstart', e => { if (e.touches.length !== 1 || (sh.scrollTop > 0 && !e.target.closest('.shd'))) { y0 = null; return; } y0 = e.touches[0].clientY; dy = 0; }, {passive: true});
+  sh.addEventListener('touchmove', e => { if (y0 == null) return; dy = e.touches[0].clientY - y0; if (dy > 0 && (sh.scrollTop <= 0 || e.target.closest('.shd'))){ sh.style.transform = `translateY(${dy}px)`; sh.style.transition = 'none'; } else if (dy < 0) { y0 = null; sh.style.transform = ''; } }, {passive: true});
+  sh.addEventListener('touchend', () => { if (y0 == null) return; y0 = null; sh.style.transition = ''; if (dy > 90) closeSheet(); else sh.style.transform = ''; });
+  bind && bind(sh);
 }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#scrim')) closeSheet(); });
 function closeSheet(){ const s = $('#scrim'); if (!s) return; s.id = ''; s.classList.add('closing'); setTimeout(() => s.remove(), 180); }
 function confirmSheet(title, body, yes, onYes, danger){
   openSheet(`<h2>${esc(title)}</h2><p class="mute">${esc(body)}</p><div class="stack" style="margin-top:14px"><button class="btn wide ${danger ? 'red' : ''}" id="cy">${esc(yes)}</button><button class="btn ghost wide" id="cn">Cancel</button></div>`, el => {
@@ -13218,30 +13337,34 @@ function voiceSheet(){
   const st = S.settings, cur = Audio.route();
   const row = (id, name, sub, on, nat) => `<div class="vrow ${on ? 'on' : ''}"><button class="vpick" data-v="${esc(id)}"><b>${esc(name)}</b><span>${esc(sub)}${nat ? ' <i class="nat">Natural</i>' : ''}</span></button>${id === 'auto' ? '' : `<button class="say" data-prev="${esc(id)}" aria-label="Preview ${esc(name)}">${ICON.speaker}</button>`}</div>`;
   const secs = [`<div class="vlist">${row('auto', 'Automatic', 'Picks the best one · now: ' + Audio.label(), st.engine === 'auto' || !st.engine, false)}</div>`];
-  if (REC.ready()) secs.push(`<h3 class="vh">Built into Salita</h3><div class="vlist">${row('rec', 'Salita Tagalog voice', 'Neural voice made for Tagalog · works offline', st.engine === 'rec', true)}</div>`);
+  if (REC.ready()) secs.push(`<h3 class="vh">Built into Salita</h3><div class="vlist">${REC.list.map(v => row('r:' + v, RVOICES[v][0], RVOICES[v][1] + ' · works offline', st.engine === 'rec' && REC.cur() === v, true)).join('')}</div><p class="tiny dim vnote">Recorded for Salita using Tagalog pronunciation rules.</p>`);
   if (Audio.tts && !Audio.ttsBad) secs.push(`<h3 class="vh">Claude voices</h3><div class="vlist">${Object.entries(CVOICES).map(([k, [nm, d]]) => row('c:' + k, nm, d, st.engine === 'claude' && (st.cvoice || 'buttery') === k, true)).join('')}</div><p class="tiny dim vnote">For ${esc(LI.name)}, these may read in the service's own ${esc(LI.name)} voice, so they can sound alike.</p>`);
   const metas = Audio.cands.map(v => ({v, m: vMeta(v)})), nat = metas.filter(x => x.m.native), oth = metas.filter(x => !x.m.native);
   const drow = ({v, m}) => row('v:' + v.voiceURI, m.name, [m.native ? m.lang + (m.reg ? ' · ' + m.reg : '') : m.lang + ' accent' + (m.reg ? ' (' + m.reg + ')' : ''), m.g === 'F' ? 'female' : m.g === 'M' ? 'male' : ''].filter(Boolean).join(' · '), st.engine === 'device' && st.voice === v.voiceURI, Audio.quality(v) >= 3);
   if (nat.length) secs.push(`<h3 class="vh">${esc(LI.name)} voices on this device</h3><div class="vlist">${nat.map(drow).join('')}</div>`);
   if (oth.length) secs.push(`<h3 class="vh">Other accents</h3><p class="tiny dim vnote" style="margin-top:-4px">Voices from similar-sounding languages. Handy if your device has no ${esc(LI.name)} voice.</p><div class="vlist">${oth.map(drow).join('')}</div>`);
   if (!metas.length) secs.push(`<p class="mute small">No ${esc(LI.name)} voices found on this device yet.</p>`);
+  const pct = Math.round((st.rate || 0.9) / 0.9 * 100);
+  secs.splice(1, 0, `<h3 class="vh">Speed</h3><div class="spd"><span class="dim small">🐢</span><input type="range" id="v-spd" min="50" max="130" step="5" value="${pct}" aria-label="Speech speed"><span class="dim small">🐇</span><b id="v-spdl">${pct}%</b></div><p class="tiny dim vnote">100% is natural speed. The 🐢 button on exercises plays it slower still.</p>`);
   const pitch = st.pitch || 1;
-  secs.push(`<h3 class="vh">Pitch <span class="dim">(device voices)</span></h3><div class="seg sm wide">${[[0.8, 'Lower'], [1, 'Normal'], [1.2, 'Higher']].map(([v, l]) => `<button data-pitch="${v}" class="${pitch === v ? 'on' : ''}">${l}</button>`).join('')}</div>`);
+  if (metas.length) secs.push(`<h3 class="vh">Pitch <span class="dim">(device voices)</span></h3><div class="seg sm wide">${[[0.8, 'Lower'], [1, 'Normal'], [1.2, 'Higher']].map(([v, l]) => `<button data-pitch="${v}" class="${pitch === v ? 'on' : ''}">${l}</button>`).join('')}</div>`);
   const note = LANG === 'ja' ? (PLAT === 'ios' ? `<p class="small mute">iPhone has Japanese voices built in (Kyoko, Otoya). For more: Settings → Accessibility → Spoken Content → Voices → Japanese, and download an "Enhanced" or "Premium" voice.</p>` : `<p class="small mute">Most devices include a Japanese voice. On a computer, Microsoft Edge has natural Japanese voices (Nanami, Keita).</p>`)
     : PLAT === 'ios' ? `<p class="small mute">On iPhone, Apple only lets web apps use its built-in voices. For natural Filipino audio, open Salita in Microsoft Edge on a computer (Blessica and Angelo) or Chrome on Android.</p>`
     : PLAT === 'android' ? `<p class="small mute">Best on Android: Settings → Text-to-speech → Google → Install voice data → Filipino. Then pick it here.</p>`
     : `<p class="small mute">Most natural on a computer: Microsoft Edge has natural Filipino voices (Blessica and Angelo).</p>`;
   openSheet(`<h2>${esc(LI.name)} voice ${LI.flag}</h2><p class="mute small" style="margin:4px 0 10px">Tap the speaker to hear one, then tap its name to use it. Saved for ${esc(LI.name)} only — each language keeps its own voice.</p>${secs.join('')}<div style="margin-top:12px">${note}</div>`, el => {
-    $$('[data-prev]', el).forEach(b => b.onclick = () => { const id = b.dataset.prev; if (id === 'rec') return Audio.speak({k: 'rec'}, sample); if (id.startsWith('c:')){ const keep = st.cvoice; st.cvoice = id.slice(2); Audio.speak({k: 'claude'}, sample); st.cvoice = keep; return; } Audio.speak({k: 'dev', v: Audio.voices.find(v => 'v:' + v.voiceURI === id)}, sample); });
+    $$('[data-prev]', el).forEach(b => b.onclick = () => { const id = b.dataset.prev; if (id.startsWith('r:')){ REC.play(sample, false, id.slice(2)); return; } if (id.startsWith('c:')){ const keep = st.cvoice; st.cvoice = id.slice(2); Audio.speak({k: 'claude'}, sample); st.cvoice = keep; return; } Audio.speak({k: 'dev', v: Audio.voices.find(v => 'v:' + v.voiceURI === id)}, sample); });
     $$('[data-v]', el).forEach(b => b.onclick = () => {
       const id = b.dataset.v;
       if (id === 'auto'){ st.engine = 'auto'; st.voice = ''; }
-      else if (id === 'rec'){ st.engine = 'rec'; }
+      else if (id.startsWith('r:')){ st.engine = 'rec'; st.rvoice = id.slice(2); REC.load(st.rvoice).then(() => REC.warm(st.rvoice)); }
       else if (id.startsWith('c:')){ st.engine = 'claude'; st.cvoice = id.slice(2); }
       else { st.engine = 'device'; st.voice = id.slice(2); }
       save(); Audio.say(sample); voiceSheet(); render();
     });
     $$('[data-pitch]', el).forEach(b => b.onclick = () => { st.pitch = +b.dataset.pitch; save(); Audio.say(sample); voiceSheet(); });
+    const sp = $('#v-spd', el), sl = $('#v-spdl', el);
+    if (sp){ sp.oninput = () => { sl.textContent = sp.value + '%'; }; sp.onchange = () => { st.rate = Math.round(+sp.value * 0.9) / 100; save(); Audio.say(LANG === 'ja' ? 'おはようございます。' : 'Magandang umaga po.'); }; }
   });
 }
 
@@ -13263,7 +13386,7 @@ function settingsHTML(){
     ${PLAT === 'android' ? row('Vibration', 'Buzz on right and wrong answers', `<input type="checkbox" class="sw" data-prefsw="haptics"${PREFS.haptics ? ' checked' : ''}>`) : ''}</div>
   <h3 class="sh">Sound</h3><div class="card set">
     ${row(`Voice for ${LI.name}`, esc(Audio.label()) + (Audio.natural() ? ' · natural' : ''), `<button class="btn sm ghost" id="s-voice">Change</button>`)}
-    ${row('Speech speed', '', sel('s-rate', [[0.7, 'Slow'], [0.8, 'Relaxed'], [0.9, 'Normal'], [1, 'Natural'], [1.1, 'Fast']], st.rate))}
+    ${row('Speech speed', 'How fast words are read out', `<span class="spd sm"><input type="range" id="s-rate" min="50" max="130" step="5" value="${Math.round((st.rate || 0.9) / 0.9 * 100)}" aria-label="Speech speed"><b id="s-ratel">${Math.round((st.rate || 0.9) / 0.9 * 100)}%</b></span>`)}
     ${row('Play words automatically', '', sw('s-auto', st.autoplay))}
     ${row('Sound effects', 'Dings and buzzes for answers', sw('s-sfx', st.sfx))}
     ${row('Listening exercises', "Turn off when you can't use sound", sw('s-listen', st.listen))}
@@ -13289,7 +13412,7 @@ function bindInputs(v){
   if (!$('#s-rate', v)) return;
   $('#s-voice', v).onclick = voiceSheet;
   const st = S.settings, ch = (id, f) => { const e = $('#' + id, v); if (e) e.onchange = () => { f(e); save(); render(); }; };
-  ch('s-rate', e => st.rate = +e.value); ch('s-sfx', e => { st.sfx = e.checked; if (st.sfx) SFX.good(); });
+  ch('s-rate', e => { st.rate = Math.round(+e.value * 0.9) / 100; Audio.say(LANG === 'ja' ? 'おはようございます。' : 'Magandang umaga po.'); }); { const r = $('#s-rate'), l = $('#s-ratel'); if (r && l) r.oninput = () => { l.textContent = r.value + '%'; }; } ch('s-sfx', e => { st.sfx = e.checked; if (st.sfx) SFX.good(); });
   ch('s-auto', e => st.autoplay = e.checked); ch('s-listen', e => st.listen = e.checked); ch('s-speak', e => st.speak = e.checked);
   ch('s-pass', e => st.pass = +e.value); ch('s-gate', e => st.gate = e.checked); ch('s-gaten', e => st.gateN = +e.value);
   ch('s-rev', e => st.revSize = +e.value); ch('s-ret', e => st.ret = +e.value); ch('s-goal', e => st.goal = +e.value);
@@ -13319,6 +13442,7 @@ function act(a, id){
   if (a === 'settings') return go({p: 'settings'});
   if (a === 'langs') return langSheet();
   if (a === 'fadd') return addFriendSheet();
+  if (a === 'finvite') return inviteSheet();
   if (a === 'fshare') return shareProgress();
   if (a === 'fprofile') return profileSheet();
   if (a === 'fview') return friendSheet(id);
@@ -13984,6 +14108,7 @@ if (window.claude && typeof window.claude.use === 'function'){
   claude.use('tts').then(t => { if (t){ Audio.tts = t; if (!SES) render(); } }).catch(() => {});
   claude.use('dictation').then(d => { if (d){ Mic.initDict(d); if (!SES) render(); } }).catch(() => {});
   initRemote();
+  initFriendSync();
 }
 applyLook();
 REC.init();
