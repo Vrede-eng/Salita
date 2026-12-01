@@ -292,9 +292,9 @@ textarea.inp{width:100%;max-width:none;min-height:76px;padding:8px;font-size:12p
 
 /* ---------- nav ---------- */
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(17,14,36,.9);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
-#nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 #nav button{position:relative;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;color:var(--dim);transition:color .2s}
-#nav .ic{display:grid;place-items:center;width:54px;height:30px;border-radius:12px;transition:background .25s var(--ease),transform .25s var(--spring)}
+#nav .ic{display:grid;place-items:center;width:48px;height:30px;border-radius:12px;transition:background .25s var(--ease),transform .25s var(--spring)}
 #nav .ic svg{width:22px;height:22px}
 #nav button:active .ic{transform:scale(.9)}
 #nav button.on{color:var(--ink)}
@@ -671,6 +671,44 @@ rt{font-size:.46em;font-weight:700;opacity:.82;letter-spacing:0;line-height:1}
 .exhead h2{margin:0}
 .exbadge{width:52px;height:52px;border-radius:16px;background:var(--card2);display:grid;place-items:center;font-size:26px;flex:none}
 .exbadge.cert{background:color-mix(in srgb,var(--ok) 20%,var(--card));color:var(--ok);font-weight:800}
+.art.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.art.pop{animation:picpop .35s var(--spring)}
+@keyframes picpop{40%{transform:scale(.93)}}
+/* ---------- friends ---------- */
+.top h1.ttl{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em;flex:1}
+.fme{display:flex;align-items:center;gap:12px;margin:12px 16px 0;padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.fme b{display:block;font-size:17px}.fme .sub{font-size:13px;color:var(--mute)}
+.fav{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:color-mix(in srgb,var(--mango) 18%,var(--card2));flex:none;line-height:1}
+.fav.sm{width:36px;height:36px;font-size:20px}.fav.big{width:64px;height:64px;font-size:36px}
+.fbtns{margin:12px 16px 0}
+.fboard{margin:0 16px}
+.frow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.frow:last-child{border-bottom:0}.frow.me{background:color-mix(in srgb,var(--mango) 8%,transparent);cursor:default}
+.frk{width:26px;text-align:center;font-weight:800;color:var(--mute)}
+.frow .grow b{display:block;font-size:15px}
+.fbar{display:block;height:6px;border-radius:6px;background:rgb(var(--fgc) / .07);margin-top:5px;overflow:hidden}.fbar i{display:block;height:100%;background:var(--mango);border-radius:6px}
+.fxp{font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+.fcard{margin:10px 16px 0;padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:transform .12s var(--ease)}
+.fcard:active{transform:scale(.985)}
+.fcard .row{display:flex;align-items:center;gap:12px;margin-bottom:6px}.fcard .grow b{display:block;font-size:16px}.fcard .sub{font-size:12.5px;color:var(--mute)}
+.flang{display:flex;align-items:center;gap:7px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.flang>span:first-child{font-size:18px}.flang em{font-style:normal;color:var(--dim);font-size:12.5px}
+.fst{display:inline-flex;align-items:center;gap:2px;color:#FF8A3D;font-weight:800;font-size:13px}.fst svg{width:14px;height:14px}
+.fbars{margin-left:auto;display:flex;align-items:flex-end;gap:3px;height:22px}
+.fbars i{width:6px;border-radius:3px;background:rgb(var(--fgc) / .12)}.fbars i.on{background:var(--mango)}
+.fempty{margin:18px 16px 0;padding:22px 18px;text-align:center;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.fempty h2{margin:6px 0 8px}.fempty p{color:var(--mute);margin:0 0 10px}.fe-art{font-size:46px}
+.fdet{margin:12px 0 0;padding:14px}.fdet .row{display:flex;align-items:center;gap:10px}.fflag{font-size:22px}
+.fstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.fstats div{background:rgb(var(--fgc) / .05);border-radius:12px;padding:8px;text-align:center}.fstats b{display:block;font-size:19px}.fstats em{font-style:normal;font-size:11.5px;color:var(--dim)}
+.fweek{display:flex;align-items:center;gap:12px}.fweek .fbars{margin-left:0;height:34px}.fweek .fbars i{width:10px}
+.tin.sm{font-size:15px;padding:12px 14px;min-height:0;text-align:left;width:100%;box-sizing:border-box;border-radius:14px;margin:6px 0 10px;background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.fcode{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;resize:none;word-break:break-all}
+.avgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.avb{aspect-ratio:1;border-radius:12px;font-size:22px;background:var(--card2);border:2px solid transparent}.avb.on{border-color:var(--mango);background:color-mix(in srgb,var(--mango) 14%,var(--card2))}
+.btn.danger{color:var(--bad);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--bad) 50%,transparent)}
+#nav .in{gap:0}
+#nav button .nlb{font-size:10.5px}
 
 </style>
 </head>
@@ -3162,7 +3200,7 @@ biktima | victim | 🩹
 nasawi | the dead (in an accident) | 🕯️
 nasugatan | injured | 🤕`],
 ['Government', '🏛️', 'pamahalaan, halalan, senado', `pamahalaan | government | 🏛️
-halalan | election | ✅
+halalan | election | 🗳️
 senado | senate | 🗳️
 kongreso | congress | 🏢
 alkalde | mayor | 🧑‍💼
@@ -3352,6 +3390,36 @@ naku po | oh my | 😱
 sige lang | go ahead; no worries | 👍
 hindi bale | never mind | 🙃`],
 ]);
+
+// ================= TAGALOG: learning order =================
+// Easy, common, concrete words first; grammar particles later next to the Sentence Builder.
+// Every unit keeps a stable id (its original position) so saved progress survives reordering.
+(function(){
+  const want = ['core', 'pron', 'gram', 'phr', 'conv', 'core2', 'core3', 'core4', 'core5'];
+  TL_COURSES.sort((a, b) => (want.indexOf(a.id) + 1 || 99) - (want.indexOf(b.id) + 1 || 99));
+  const core = TL_COURSES.find(c => c.id === 'core'); if (!core) return;
+  core.units.forEach((u, i) => { if (u.sid == null) u.sid = i; });
+  const order = ['First words', 'Everyday things', 'People', 'Want, need, have', 'Me, you, us', 'Question words', 'Food', 'Numbers 1–10',
+    'Here, there, now', 'Describing', 'Going & coming', 'Things around you', 'Body', 'Say, see, hear', 'Do, make, get', 'Little words that do a lot',
+    'Joining ideas', 'Time words', 'Feelings', 'More describing', 'Flavour words', 'Handy little words', 'Daily routine', 'Thinking & knowing',
+    'Nature & weather', 'Places', 'Social words', 'Reactions', 'Ideas', 'Bigger numbers & money'];
+  core.units.sort((a, b) => ((order.indexOf(a.t) + 1) || 99) - ((order.indexOf(b.t) + 1) || 99));
+  // a clear icon per unit (otherwise the first word's picture is used, e.g. ❌ for "hindi")
+  const ico = {'First words': '👋', 'Want, need, have': '🙋', 'Me, you, us': '👥', 'Question words': '❓', 'Food': '🍚', 'Here, there, now': '📍',
+    'Describing': '✨', 'Going & coming': '🚶', 'Body': '💪', 'Say, see, hear': '👀', 'Do, make, get': '🛠️', 'Little words that do a lot': '🧩',
+    'Joining ideas': '🔗', 'Time words': '⏰', 'Feelings': '😊', 'More describing': '🎨', 'Flavour words': '🧂', 'Handy little words': '🧰',
+    'Daily routine': '🌅', 'Nature & weather': '🌿', 'Social words': '🤝', 'Reactions': '😮', 'Ideas': '💡', 'Bigger numbers & money': '💰'};
+  core.units.forEach(u => { if (ico[u.t] && !u.e) u.e = ico[u.t]; });
+})();
+// Word frequency ranks (OpenSubtitles 2018 Tagalog list, FrequencyWords by Hermit Dave, CC BY-SA 4.0):
+// inside each core unit the most common words are introduced first.
+(function(){
+  const R = new Map('oo:32,hindi:7,ako:8,ikaw:50,siya:16,ito:15,ano:21,salamat:85,po:97,at:10,ang:1,ng:4,sa:2,mga:11,ay:12,na:3,pa:29,lang:13,ba:14,rin:84,din:93,ka:9,ko:6,mo:5,niya:34,kami:40,tayo:26,kayo:22,sila:43,natin:36,namin:42,sino:74,saan:83,nasaan:127,bakit:46,paano:103,kailan:520,ilan:615,magkano:976,alin:6053,kumusta:455,dito:23,diyan:219,doon:98,iyan:101,iyon:54,ngayon:39,bukas:266,kahapon:2398,mamaya:441,kanina:478,gusto:31,ayaw:159,kailangan:45,alam:24,puwede:132,dapat:92,may:25,wala:35,mayroon:353,meron:78,sige:41,pero:27,kasi:125,kung:17,para:18,o:38,dahil:68,kaya:48,kapag:123,habang:256,tapos:120,talaga:55,siguro:96,sana:145,baka:169,naman:37,nga:30,pala:134,muna:141,ulit:504,lahat:28,tao:56,bata:173,lalaki:224,babae:278,kaibigan:112,pamilya:465,anak:161,nanay:460,tatay:344,kapatid:287,bahay:146,tubig:166,pagkain:279,pera:540,trabaho:213,araw:95,gabi:138,oras:149,pangalan:158,lugar:190,maganda:165,mabuti:231,masama:463,malaki:367,maliit:351,marami:183,konti:1162,kaunti:2318,bago:135,luma:1216,tama:113,kumain:492,uminom:1022,pumunta:115,umalis:91,dumating:274,bumalik:309,umuwi:934,pumasok:386,lumabas:357,maghintay:341,sabihin:59,sinabi:136,makita:175,nakita:122,marinig:1873,narinig:301,tingnan:130,makinig:273,magsalita:377,malaman:226,gawin:104,ginawa:176,gumawa:406,kunin:218,kumuha:333,bumili:699,magbigay:1236,tumulong:2178,tulungan:272,magtrabaho:1136,isa:61,dalawa:204,tatlo:835,apat:873,lima:1942,anim:1094,pito:10338,walo:3185,siyam:2215,sampu:1740,umaga:327,tanghali:7621,hapon:2451,linggo:311,buwan:438,taon:126,minsan:355,palagi:2182,lagi:533,dati:280,agad:484,kamay:268,mata:648,ulo:419,puso:250,mukha:366,katawan:617,paa:1166,buhok:2104,bibig:1324,ngipin:1840,masaya:390,malungkot:2140,galit:576,takot:335,pagod:684,gutom:746,uhaw:8599,mahal:214,paaralan:3998,simbahan:2982,tindahan:1196,kalye:10187,daan:321,lungsod:479,bayan:1161,probinsya:9506,mundo:108,pinto:308,bintana:1876,mesa:1936,upuan:1024,kama:526,damit:1039,sapatos:1409,susi:607,cellphone:1769,kotse:370,mainit:1057,malamig:2253,mabilis:491,mabagal:6225,mura:2968,malapit:286,malayo:875,madali:913,mahirap:536,matulog:1074,gumising:929,maligo:3367,magluto:2981,maglaro:2870,mag-aral:1134,magbasa:4782,magsulat:10326,tumakbo:724,isipin:773,naiintindihan:510,nakalimutan:378,tandaan:629,maniwala:904,magtanong:1292,sumagot:3742,subukan:560,kilala:241,marunong:1441,kasama:156,sarili:230,hanggang:244,mula:129,tungkol:142,parang:151,medyo:282,sobra:1252,masyado:1268,halos:458,dalawampu:8886,isang:19,libo:789,kalahati:980,kanin:8170,isda:921,manok:1123,baboy:1330,itlog:731,gulay:3668,prutas:10173,kape:2967,ulan:754,init:2734,dagat:557,bundok:717,puno:573,hangin:388,langit:999,bituin:1690,bagyo:2461,lupa:346,tulong:257,pasensya:643,paalam:854,ingat:896,patawad:3342,pakiusap:264,walang:58,anuman:1522,kuya:675,ate:748,totoo:148,mali:470,sigurado:385,siyempre:472,syempre:806,ewan:818,ayos:179,grabe:525,sayang:2760,bahala:562,naku:403,buhay:81,problema:217,dahilan:283,paraan:334,bagay:186,tanong:550,sagot:1664,salita:553,kuwento:2577,kwento:712,panahon:196,akin:53,iyo:73,kanya:154,atin:323,amin:235,inyo:152,kanila:261,ninyo:150,nila:75,nito:167,mas:131,kaysa:379,pareho:459,iba:111,tulad:114,lalo:769,ganito:363,ganyan:457,ganoon:475,yata:847,kahit:90,basta:456,pati:649,saka:2525,halimbawa:822,sakali:2602,malamang:1059,madalas:2409,bihira:10439,noon:291,wakas:461,bigla:1471,dahan-dahan:1617,ngayong:305,mamayang:1331,magsimula:1372,matapos:894,tapusin:761,ituloy:1145,huminto:830,magbago:2827,maghanda:10575,magmadali:1241,magtagal:3340,mahuli:1742,maghanap:987,hanapin:493,mahanap:793,mawala:768,maligaw:6665,maiwan:5972,iwan:1037,itago:1836,ibalik:1380,magpadala:2439,ipadala:2078,hiramin:3470,tanggapin:878,ibenta:1652,umupa:8048,mag-isip:1423,intindihin:3875,maalala:581,pumili:10264,umasa:2386,magtiwala:1167,matuto:6226,mapansin:9167,ipinanganak:1561,lumaki:736,tumira:1490,gumaling:2257,mamatay:320,mangyari:655,magpakasal:9790,damdamin:3404,lungkot:4833,pag-asa:792,alaala:10083,pangarap:1571,inggit:3892,awa:4492,tiwala:678,lakas:548,loob:206,mahalaga:642,delikado:2603,ligtas:500,sikat:336,mayaman:1575,abala:2107,sarado:1726,gising:1831,tulog:1427,laman:606,amoy:1309,lasa:4515,tunog:1332,boses:2224,madilim:1247,maliwanag:1631,masikip:4161,maluwag:5234,laki:2888,haba:3049,bilis:164,edad:2213,taas:389,dami:1280,layo:1107,gusali:4542,kapitbahay:8022,bisita:960,magulang:2492,kasambahay:6696,pagkakataon:446,karanasan:4450,plano:803,balita:832,ideya:814,kahulugan:1438,pagkakaiba:8865,katotohanan:630,kasinungalingan:2501,sikreto:2683,gobyerno:495,batas:1585,diyos:77,barangay:2600,eleksyon:4748,kalusugan:5009,edukasyon:1237,kapayapaan:2212,bakuran:8519,kahon:6369,bodega:8710,gamit:372,magpaliwanag:4036,ipaliwanag:1356,humingi:1725,tawad:1560,magsinungaling:8457,sumang-ayon:6802,tumanggi:6931,tumingin:383,pumalakpak:9100,huminga:2157,sandali:205,teka:116,tara:292,heto:233,ayan:1319,astig:3093,dali:614,buti:623,kausapin:451,tawagan:391,sabihan:1003,tanungin:982,sagutin:1075,pakinggan:1103,panoorin:522,ipakita:462,ituro:1634,banggitin:8032,gamitin:627,linisin:1299,kainin:883,basahin:6009,isulat:2555,bayaran:2177,sirain:1392,bitiwan:1027,lumapit:1580,lumayo:805,sumama:408,sundan:1584,habulin:1255,tumakas:970,dumaan:1481,tumawid:10507,umiwas:9599,magpunta:7175,alagaan:1796,bantayan:1905,pakainin:2288,gisingin:1282,paliguan:3366,yakapin:9744,halikan:1829,mahalin:1238,iligtas:583,pigilan:785,lumaban:1815,sumuko:2477,magtago:4673,mag-ingat:1052,huminahon:759,manahimik:1040,umamin:1344,maging:128,mabuhay:662,makuha:420,magkaroon:559,maganap:7192,tumanda:6706,lumitaw:4736,masanay:4697,pakiramdam:1106,isip:998,alala:7541,ugali:1264,hilig:1263,biro:1320,payo:1338,pangako:489,kasalanan:316,pagkakamali:837,sinuman:1015,bawat:361,araw-araw:1043,gabi-gabi:9662,tuwing:595,paminsan-minsan:6636,kada:601,muli:641,kaagad:1206,pagkatapos:295,noong:107,simula:714,katapusan:971,balang:1583,kamakailan:4760,ngunit:201,upang:208,kundi:365,gayunpaman:6472,bukod:2782,ayon:1013,daw:580,raw:926,ho:1124,lamang:160,mismo:530,tanging:1176,puro:657,sapat:780,kulang:1021,higit:400,nais:476,maaari:312,marahil:918,tunay:604,gaya:652,kapwa:450,kailanman:637,nawa:2639,tila:2493,bagaman:4732,tahanan:1308,pintuan:994,butas:949,ilaw:1904,plorera:6059,magdala:1354,magsuot:7937,maghubad:8053,mag-ahit:6298,magbukas:9160,maisip:2352,maunawaan:2564,maintindihan:732,makalimutan:7238,hulaan:1612,siguraduhin:1729,paniwalaan:3427,pag-isipan:2271,mag-alok:9062,pumayag:2219,gumalaw:2217,umikot:5326,bumagsak:1397,mahulog:3344,lumuhod:4245,humarap:4423,pamilihan:10067,tindero:5313,mamimili:4594,ubos:4495,sulit:3589,aba:568,hay:1533,ayoko:598,e:1091,di:52,siyanga:3957,katabi:8984,bagong:189,dating:737,kasabay:4252,panauhin:2881,ama:238,ina:704,lola:1371,manugang:9652,bayaw:9486,kamag-anak:7281,pinuno:951,mamamayan:1436,karapatan:914,tungkulin:1339,lipunan:3536,magnanakaw:794,nakawin:9802,kriminal:1118,kulungan:1054,bilangguan:1138,ebidensiya:1083,saksi:2710,kaso:1119,ikulong:2944,saklolo:1342,digmaan:1195,sundalo:647,kaaway:1135,kakampi:2106,labanan:2284,sandata:889,tagumpay:870,pagkatalo:2607,kalayaan:4465,bayani:3665,hari:285,reyna:4882,prinsesa:8504,kaharian:1077,alamat:2154,halimaw:1098,panginoon:635,dasal:2272,magdasal:10342,pari:2198,anghel:6502,biyaya:3774,sitwasyon:988,resulta:1185,uri:728,bahagi:1545,halaga:924,layunin:5145,pagbabago:2275,pag-unlad:1647,kinabukasan:2016,burol:2114,lawa:609,batis:7864,baybayin:3591,karagatan:798,kalawakan:1154,planeta:668,kalikasan:844,tagtuyot:2852,yelo:1046,kidlat:4541,kulog:4566,temperatura:2166,klima:933,tag-araw:3535,baga:4864,atay:8965,bituka:3556,kalamnan:6919,pawis:10121,luha:4546,hininga:1781,sakit:556,tiyan:3018,ubo:4969,gamutin:6077,operasyon:3376,pasyente:1890,negosyo:1649,kontrata:1307,kliyente:4482,gastos:1499,tubo:9333,proyekto:4476,aklat:3850,diploma:2130,telepono:469,impormasyon:943,makina:431,enerhiya:511,signal:2076,mag-online:8467,tapat:1602,mapagkumbaba:6443,maarte:7753,masunurin:9708,malinaw:1121,maayos:512,magulo:3370,simple:2669,seryoso:781,normal:1311,espesyal:901,imposible:1370,bulag:1137,pipi:6487,lasing:1406,baliw:730,tanga:329,pangit:1041,kaakit-akit:5092,nayon:4603,daungan:4742,pabrika:9165,kapitolyo:8359,pagmamahal:1281,kasiyahan:2232,kalungkutan:3392,kahihiyan:2459,pahayag:3368,pahayagan:8576,aksidente:4695,biktima:6771,pamahalaan:4792,senado:6272,gobernador:2815,patakaran:10476,ekonomiya:9916,kahirapan:7976,kayamanan:895,manggagawa:10214,sahod:2608,kalakalan:2422,kapaligiran:2403,polusyon:3528,pag-init:9972,kagubatan:2294,pangangalaga:5701,likas:1096,yaman:764,katarungan:2205,kapangyarihan:925,karangalan:2367,dangal:8697,kabutihan:5950,pananampalataya:10102,pusong:3260,mababaw:2479,makapal:4796,mahaba:1068,magaan:7824,mabigat:2376,matigas:1862,bulsa:2088,nagbibilang:4013,kumukulo:4718,dugo:466,bato:1245,dibdib:2737,all:1687,ipagpaumanhin:1133,paumanhin:2563,ikinagagalak:2351,magandang:147,maligayang:940,pagdating:555,pagpalain:2909,tuparin:1927,ipagtanggol:7129,suportahan:3449,harapin:1806,mag-ipon:8248,umunlad:9987,lumakas:9288,tumaas:1764,bumaba:863,presyo:1601,dumami:10038,dekada:2797,siglo:2864,henerasyon:2750,sinaunang:7826,lumipas:4694,hinaharap:10615,tradisyon:3223,kultura:10470,wika:9902,katutubo:1312,pamana:7802,paniniwala:3052,manunulat:4448,makata:9322,direktor:1868,eksena:426,kampeon:6045,tagahanga:2102,laban:502,pagsasanay:6711,tanghalian:6760,hapunan:2794,kakanin:7156,dayo:8458,padala:7510,mag-asawa:8590,hiwalayan:7706,magbalikan:7751,seloso:5546,hiya:3002,bale:1735'.split(',').map(x => { const [w, r] = x.split(':'); return [w, +r]; }));
+  const rk = l => Math.max(...l.split('|')[0].toLowerCase().replace(/[^a-zñ' -]/g, '').split(/\s+/).filter(Boolean).map(w => R.get(w) || 30000));
+  TL_COURSES.filter(c => /^core/.test(c.id)).forEach(c => c.units.forEach(u => {
+    if (typeof u.items === 'string') u.items = u.items.split('\n').map((l, i) => [l, rk(l), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(x => x[0]).join('\n');
+  }));
+})();
 
 // ================= JAPANESE: kana =================
 // Word line: japanese (kanji[reading] markup) | english | emoji | example | example (EN) | note
@@ -11601,6 +11669,20 @@ JAX_T('time', [
 次[つぎ] | next | ⏭️`}
 ]);
 
+// ================= picture quality filter =================
+// A picture is only shown when it clearly shows the meaning. Abstract words (time words, pronouns,
+// question and linking words, most adjectives and "thinking" verbs) are taught without a picture.
+const NOPIC = new Set(`head|now; today|name|tomorrow|might; maybe|whistle|I; me|you|this|(politeness word)|and|how much (price)|want; like|don't want; dislike|can; may; possible|there's none; don't have|okay; go ahead|hopefully; I wish|again|child (son or daughter)|place|beautiful; nice|good; well|big|small|new|old (things)|to come back; came back|to wait|did; made|to help|week|before; used to|thirsty|town; country|province; countryside|fast|slow|expensive|cheap|far|hard; difficult; poor|to wake up|to remember (it)|ground; land; soil|come what may|life; alive|word; language|story|grandchild|bitter|bland; not enough flavour|savoury; full of flavour|fresh|to peel|to sauté (it)|boyfriend; fiancé|girlfriend; fiancée|hardworking|pesky; persistent|brave|coward; cowardly|tall (person)|short (person)|fat; chubby|thin; skinny|curly (hair)|pimple|looks like (someone)|dust|dirty|clean|electric fan|firefly|jasmine (national flower)|hot (dry) season; summer|line; queue|reservation|to book|vacant; available|waterfall|to visit (it)|country|foreigner|horn|change (money back)|discount|debt; to owe|savings|vendor; shopkeeper (woman)|discount (from haggling)|kilo|co-worker|meeting|job interview|prepaid credit|to download (it)|English (language)|to lose|team|score|actor; celebrity|blessing gesture to elders|one of the family|debt of gratitude|shame; sense of propriety|fellow countryman|spinning top|to jump|to crawl|to go down; get off|to follow|to hold (it)|to open (it)|to close (it)|to catch (it)|to push (it)|to put (it)|to tell a story|short (length)|wide|narrow|thick|thin (flat things)|hard; firm|soft|dry|dull; blunt|rough|broken|full|vacant; free (seat, room)|last night|midnight|early|late; last|next|past; previous|goodbye|how much|how many; how old|what (before counters)|all; everything|today|yesterday|now|every day|time; hours|this week|next week|to come|to do|to be; to have (things)|to be (people, animals)|to understand|to use|to make|to leave; go out|expensive; tall|difficult|busy|early; fast|late; slow|near|many; a lot|disliked; to hate|famous|pretty; clean|good at|bad at|convenient|what|who|where|when|how|which one|why|what kind of|which way; where (polite)|how long; how much|this (one)|that (near you)|that (over there)|this …|that …|that … over there|here|there (near you)|over there|this way; this person|body|very|a little; a moment|already; anymore|still; not yet|always|often; well|together|a lot|slowly; take it easy|answer|year; age|to know|to hold; have|to learn (from someone)|to open|to close|to start|to live (somewhere)|but|and then|so; therefore|true; really|probably; maybe|important|not at all|well then|to give back|to remember; to memorise|to arrive|to go out|to go back; to return|to turn|to meet; to pick up|to practise|to book; to reserve|to prepare|feeling|to be in trouble; to be stuck|to believe|kind; gentle|kind; helpful|serious; hard-working|young|lovely|free; not busy|easy; simple|important; precious|beautiful|last week|last month|next month|last year|this year|next year|every morning|tonight|sometimes|right away|soon|for the first time|the whole time; much more|definitely; without fail|surely; I bet|at last; finally|desk|shelf|floor|sugar|soy sauce|neck|shoulder|back|stomach; belly|throat|sentence|problem; question|explanation|senior (at school or work)|studying abroad|plan; schedule|promise; appointment|errand; something to do|overtime|experience|season|pond|he; boyfriend|she; girlfriend|everyone|oneself|neighbourhood|customer; guest|thing (physical)|reason|opinion|story; talk|foreign country|culture|daily life|in front of; before|behind|inside|outside|next to; next door|between|beside; side|over there; the other side|to begin|to end|to change|to put; to place|to take; to pick up|to push; to press|to pull|if|but (casual)|besides; what's more|or (in questions)|by the way|actually; to tell the truth|as I thought; after all|I see|of course|shop assistant|short|wide; spacious|narrow; cramped|bright|weak|how many people|once|first; beginning|last; end|thousand|ten thousand`.split('|'));
+const NOPIC_PRE = ['oxtail stew', 'soft tofu with syrup', 'regular customer', 'buying by the piece', 'community spirit', 'sungka'];
+// The newer Tagalog Core Words 2–5 keep pictures only for these concrete meanings.
+const PIC_KEEP = new Set(`weight|to stop|to look for|to hide; to keep|to send|to send (something)|to hope; to count on|to doubt|to learn|was born|to get sick|to graduate; to finish school|to get married|joy; fun|sadness|dangerous|rich|closed|asleep|empty|smell|taste; flavour|sound|voice|building|parents|baby|news|idea|lie|secret|law|election|peace|sink|box|to apologise|to lie|to look|to wave|to clap|to sneeze|to yawn|to hug|to kiss|cool; awesome|to talk to (someone)|to call (someone)|to listen to (it)|to watch (it)|to clean (it)|to cook (it)|to eat (it)|to sip (it)|to read (it)|to write (it)|to pay for (it)|to cross (a road)|to feed|to wake (someone) up|to bathe (someone)|to hug (someone)|to kiss (someone)|to love (someone)|to save; to rescue|to fight back|to give up; to surrender|to hide (yourself)|to keep quiet|to panic|to get tired|worry|mistake|home|doorway|hole|room|picture frame|vase|to comb your hair|to get a haircut|to shave|to throw away|to give a gift|to say goodbye|to kneel|to bow; to bend down|marketplace|shopper|father (formal)|mother (formal)|grandparents|siblings (to each other)|twins|judge|jail|help!|war|soldier|weapon|victory; success|hero|king|queen|prince|kingdom|fairy|monster|aswang (Filipino ghoul)|prayer|to pray|to go to church|angel|hill|valley|coast|ocean|outer space|planet|nature|drizzle|storm; squall|tornado|drought|thunder and lightning|overcast|temperature|summertime|lungs|muscle|headache|stomach ache|cold and cough|infection|library|book (formal)|dictionary|diploma|telephone|to charge (a phone)|signal (phone)|selfie|deaf|village|town square|palace|cemetery|port; harbour|factory|bus terminal|office (formal)|park; public square|fear; anxiety|exhausted|newspaper|accident|injured|worker|pollution|to recycle|flooding|landslide|forests|wild animal|to build|to practise; to train|to save up|painter|drawing|sculpture|novel|writer|singer|director|stage; theatre|champion|player|match; fight|training|Olympics|medal|dipping sauce|food eaten with drinks|lunch|dinner|heavy evening snack|rice cakes|grilled|fried|tourist|departure|package sent home|visa|courtship|couple (dating)|married couple|breakup|folk dance|folk song|tourist spot`.split('|'));
+function picOK(it){
+  if (!it.emo) return false;
+  if (NOPIC.has(it.en) || NOPIC_PRE.some(p => it.en.startsWith(p))) return false;
+  if (/^core[2-5]$/.test(it.unit.course.id) && !PIC_KEEP.has(it.en)) return false;
+  return true;
+}
+
 // ================= LOGIC (no DOM) =================
 const DAY = 864e5, HOUR = 36e5;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -11702,7 +11784,7 @@ function parseCourses(COURSES){
   const all = [], byKey = {};
   COURSES.forEach(co => {
     co.units.forEach((u, ui) => {
-      u.id = co.id + '-' + ui; u.course = co; u.idx = ui; u.kind = u.kind || co.kind || 'w';
+      u.id = co.id + '-' + (u.sid != null ? u.sid : ui); u.course = co; u.idx = ui; u.kind = u.kind || co.kind || 'w';
       const lines = (typeof u.items === 'string' ? u.items.split('\n') : u.items).map(l => l.trim()).filter(l => l && !l.startsWith('#'));
       u.items = lines.map(line => parseItem(line, u)).filter(Boolean);
       u.items.forEach(it => { all.push(it); if (!byKey[it.key]) byKey[it.key] = it; });
@@ -11735,6 +11817,7 @@ function parseItem(line, u){
   it.tl = it.acc[0];
   if (LANGX && LANGX.item) LANGX.item(it, it.acc[0], it.extl);
   it.key = (it.kind === 'w' ? 'w:' : 's:') + (LANGX && LANGX.keyNorm ? LANGX.keyNorm(it.tl) : norm(it.tl)) + '|' + norm(it.en).slice(0, 48);
+  if (it.emo && typeof picOK === 'function' && !picOK(it)) it.emo = '';
   return it;
 }
 // Tokens for sentence tiles (keeps hyphenated words, drops punctuation)
@@ -11760,6 +11843,10 @@ function pickEx(it, level, caps){
     else o = [A ? 'listen' : 'tl2en', 'tilesEn'];
   }
   if ((level === 'prod' || level === 'test') && it.kind === 'w' && LANGX && LANGX.canWrite && LANGX.canWrite(it)) o = o.concat(it.snd ? ['write', 'write', 'write', 'write'] : ['write', 'write']);
+  // adaptive: the skill this word is weak in comes up more (if this exercise can be done here)
+  const ws = typeof weakSkill === 'function' ? weakSkill(it) : null;
+  if (ws && level !== 'quiz' && !(ws === 'spell' && !canLetters(it)) && !(ws === 'write' && !(LANGX && LANGX.canWrite && LANGX.canWrite(it))) && !(ws === 'speak' && !M) && !((ws === 'dict' || ws === 'ltiles') && !A)
+      && (it.kind === 'w' ? ['spell', 'type', 'dict', 'write', 'speak'].includes(ws) : ['tiles', 'ltiles', 'cloze', 'speak', 'dict'].includes(ws))) o = o.concat([ws, ws, ws]);
   let t = rnd(o);
   if (t === 'cloze' && !clozeWord(it)) t = it.kind === 'w' ? 'tl2en' : (level === 'quiz' ? 'tl2en' : 'tiles');
   return t;
@@ -11770,6 +11857,8 @@ function clozeWord(it){
   return cands.length ? cands[cands.length > 1 ? (Math.random() * cands.length | 0) : 0] : null;
 }
 // distractors: different meaning AND different Tagalog
+// one round never shows the same word twice, or two words with the same meaning or picture
+function uniqMatch(list){ const t = new Set(), e = new Set(), m = new Set(), out = []; for (const x of list){ const a = norm(x.tl), b = norm(x.en); if (t.has(a) || e.has(b) || (x.emo && m.has(x.emo))) continue; t.add(a); e.add(b); if (x.emo) m.add(x.emo); out.push(x); } return out; }
 function distractors(it, pool, n, field){
   const seen = new Set([norm(it[field])]);
   const other = field === 'en' ? 'tl' : 'en';
@@ -11780,16 +11869,17 @@ function distractors(it, pool, n, field){
     if (!!x.snd !== !!it.snd) continue;
     const k = norm(x[field]); if (seen.has(k) || norm(x[other]) === meIt) continue;
     if (field === 'tl' && norm(x.en) === norm(it.en)) continue;
+    if (field === 'en' && norm(x.tl) === norm(it.tl)) continue;
     seen.add(k); out.push(x); if (out.length >= n) break;
   }
   return out;
 }
 function picDistractors(it, pool, n){
-  const seen = new Set([it.emo]), out = [];
+  const seen = new Set([it.emo]), tls = new Set([norm(it.tl)]), out = [];
   const c = shuffle(pool.filter(x => x !== it && x.emo && x.kind === 'w')).sort((a, b) => (b.unit === it.unit) - (a.unit === it.unit));
   for (const x of c){
-    if (seen.has(x.emo) || norm(x.en) === norm(it.en) || norm(x.tl) === norm(it.tl)) continue;
-    seen.add(x.emo); out.push(x); if (out.length >= n) break;
+    if (seen.has(x.emo) || norm(x.en) === norm(it.en) || tls.has(norm(x.tl))) continue;
+    seen.add(x.emo); tls.add(norm(x.tl)); out.push(x); if (out.length >= n) break;
   }
   return out;
 }
@@ -11803,10 +11893,10 @@ function buildLesson(u, caps){
     const b = items.slice(i, i + B);
     b.forEach(it => q.push({t: 'learn', it}));
     shuffle(b).forEach(it => q.push(mkTask(it, 'recog', caps)));
-    if (u.kind === 'w' && b.length >= 3) q.push({t: b.filter(x => x.pic).length === b.length && new Set(b.map(x => x.emo)).size === b.length ? 'pmatch' : 'match', items: b});
+    const bm = uniqMatch(b); if (u.kind === 'w' && bm.length >= 3) q.push({t: bm.every(x => x.pic) ? 'pmatch' : 'match', items: bm});
     shuffle(b).forEach(it => q.push(mkTask(it, 'prod', caps)));
   }
-  if (u.kind === 'w' && items.length >= 5) q.push({t: 'match', items: pickN(items, 5)});
+  if (u.kind === 'w' && items.length >= 5) q.push({t: 'match', items: uniqMatch(shuffle(items.slice())).slice(0, 5)});
   shuffle(items).forEach((it, i) => q.push(mkTask(it, i % 2 ? 'recog' : 'prod', caps)));
   return q;
 }
@@ -11814,7 +11904,7 @@ function buildLesson(u, caps){
 function buildPractice(items, caps, size){
   const pool = pickN(items, size || 20), q = [];
   const words = pool.filter(i => i.kind === 'w');
-  if (words.length >= 4) q.push({t: 'match', items: pickN(words, 5)});
+  const mw = uniqMatch(shuffle(words.slice())).slice(0, 5); if (mw.length >= 3) q.push({t: 'match', items: mw});
   shuffle(pool).forEach(it => q.push(mkTask(it, 'recog', caps)));
   shuffle(pool).forEach(it => q.push(mkTask(it, 'prod', caps)));
   return q;
@@ -12143,6 +12233,103 @@ function startWriting(){
   startSession({kind: 'practice', title: 'Writing', color: '#B5338A', queue: pickN(src, 10).map(it => ({t: pool.length >= 3 ? 'write' : 'trace', it, level: 'prod'}))});
 }
 
+// ---------- friends: progress shared as a link or code, no server needed ----------
+const FBASE = () => /github\.io$/.test(location.hostname) ? location.origin + location.pathname : 'https://vrede-eng.github.io/Salita/';
+const AVATARS = ['🦊', '🐼', '🐯', '🐨', '🐸', '🦁', '🐵', '🐧', '🦉', '🐙', '🦄', '🐢', '🐶', '🐱', '🐰', '🐻'];
+const b64u = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const ub64u = s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
+function myId(){ if (!PREFS.uid){ PREFS.uid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); savePrefs(); } return PREFS.uid; }
+function langStats(code){
+  const st = code === LANG ? S : migrate(lsGet(code)), now = Date.now();
+  const w = Object.values(st.cards).filter(c => c && c.s != null).length;
+  const has = k => st.days[k] && st.days[k].xp > 0; let d = now, s = 0; if (!has(dayKey(d))) d -= DAY; while (has(dayKey(d))){ s++; d -= DAY; }
+  const wk = []; for (let i = 6; i >= 0; i--){ const k = dayKey(now - i * DAY); wk.push(st.days[k] ? st.days[k].xp || 0 : 0); }
+  const L = LANGS_INFO[code].levels; let li = 0; while (li + 1 < L.length && w >= L[li + 1][0]) li++;
+  const ex = Object.keys(st.exams || {}).filter(k => st.exams[k].passed);
+  return {w, x: st.xp || 0, s, wk, lv: L[li][2], ex};
+}
+function mySnap(){ const L = {}; Object.keys(LANGS_INFO).forEach(c => { const x = langStats(c); if (x.w || x.x) L[c] = x; }); return {v: 1, id: myId(), n: PREFS.name || 'Learner', a: PREFS.avatar || '🦊', t: Date.now(), L}; }
+function cleanSnap(o){
+  if (!o || o.v !== 1 || typeof o.id !== 'string' || !o.L || typeof o.L !== 'object') return null;
+  const num = x => Math.max(0, Math.min(1e7, Math.round(+x || 0))), L = {};
+  Object.keys(o.L).filter(c => LANGS_INFO[c]).forEach(c => { const x = o.L[c] || {}; L[c] = {w: num(x.w), x: num(x.x), s: num(x.s), wk: (Array.isArray(x.wk) ? x.wk : []).slice(0, 7).map(num), lv: String(x.lv || '').slice(0, 8), ex: (Array.isArray(x.ex) ? x.ex : []).slice(0, 10).map(e => String(e).slice(0, 8))}; });
+  return {v: 1, id: o.id.slice(0, 24), n: String(o.n || 'Friend').slice(0, 24), a: [...String(o.a || '🙂')].slice(0, 2).join(''), t: Math.min(Date.now(), Math.max(0, Math.round(+o.t || 0))), L};
+}
+function parseFriendCode(txt){ const m = String(txt || '').match(/(?:[#&?]f=)?([A-Za-z0-9_-]{20,})/); if (!m) return null; try { return cleanSnap(JSON.parse(ub64u(m[1]))); } catch (e){ return null; } }
+function addFriend(sn, quiet){
+  if (!sn) return toast('That link or code didn\'t work'), false;
+  if (sn.id === myId()) return toast('That\'s your own link 🙂'), false;
+  const F = PREFS.friends || (PREFS.friends = {}), had = F[sn.id];
+  if (had && had.snap.t > sn.t) return toast(`You already have a newer update from ${sn.n}`), false;
+  F[sn.id] = {snap: sn, added: had ? had.added : Date.now()}; savePrefs();
+  if (!quiet) toast(had ? `Updated ${sn.n}'s progress` : `${sn.n} added as a friend 🎉`);
+  return true;
+}
+function importFriendFromURL(){
+  const m = location.hash.match(/[#&]f=([A-Za-z0-9_-]+)/); if (!m) return;
+  const sn = parseFriendCode(m[1]); try { history.replaceState(null, '', location.pathname + location.search); } catch (e){}
+  if (sn && addFriend(sn)){ VIEW.tab = 'friends'; VIEW.stack = []; render(); }
+}
+window.addEventListener('hashchange', () => importFriendFromURL());
+const ago = t => { const d = Math.floor((Date.now() - t) / DAY); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d < 30 ? d + ' days ago' : 'over a month ago'; };
+// a snapshot's 7-day XP, shifted to today's week
+function weekXP(sn){ const off = Math.floor((Date.now() - sn.t) / DAY); return Object.values(sn.L).reduce((a, x) => a + (x.wk || []).reduce((b, v, i) => b + (6 - i + off <= 6 ? v : 0), 0), 0); }
+function bars(wk){ const m = Math.max(10, ...wk); return `<span class="fbars">${wk.map(v => `<i style="height:${Math.max(6, Math.round(v / m * 100))}%" class="${v ? 'on' : ''}"></i>`).join('')}</span>`; }
+function langLine(code, x){ const L = LANGS_INFO[code]; return `<div class="flang"><span class="noemo">${L.flag}</span><b>${x.w.toLocaleString()}</b><em>words</em><span class="tag">${esc(x.lv)}</span>${x.s ? `<span class="fst">${ICON.flame}${x.s}</span>` : ''}${bars(x.wk)}</div>`; }
+function friendsPage(){
+  const me = mySnap(), F = Object.values(PREFS.friends || {}).map(f => f.snap).sort((a, b) => weekXP(b) - weekXP(a));
+  const board = [Object.assign({me: true}, me)].concat(F).map(sn => ({sn, xp: weekXP(sn)})).sort((a, b) => b.xp - a.xp), top = Math.max(1, ...board.map(b => b.xp));
+  const last = PREFS.lastShare, stale = !last || Date.now() - last > 3 * DAY;
+  return `<header class="top"><h1 class="ttl">Friends</h1><button class="btn sm ghost" data-act="fadd">＋ Add</button></header>
+  <section class="fme"><button class="fav" data-act="fprofile" aria-label="Edit name and picture">${me.a}</button><div class="grow"><b>${esc(me.n)}</b><span class="sub">${last ? 'Progress shared ' + ago(last) : 'You haven\'t shared your progress yet'}</span></div><button class="btn sm ghost" data-act="fprofile">Edit</button></section>
+  <div class="fbtns"><button class="btn wide" data-act="fshare">${stale && last ? 'Send an update' : 'Share my progress'}</button></div>
+  ${F.length ? `<h3 class="sh">This week <span>XP, last 7 days</span></h3><div class="list fboard">${board.map((b, i) => `<div class="frow ${b.sn.me ? 'me' : ''}" ${b.sn.me ? '' : `data-act="fview" data-id="${esc(b.sn.id)}"`} role="${b.sn.me ? '' : 'button'}"><span class="frk">${['🥇', '🥈', '🥉'][i] || i + 1}</span><span class="fav sm">${b.sn.a}</span><span class="grow"><b>${b.sn.me ? 'You' : esc(b.sn.n)}</b><span class="fbar"><i style="width:${Math.round(b.xp / top * 100)}%"></i></span></span><b class="fxp">${b.xp.toLocaleString()}</b></div>`).join('')}</div>
+  <h3 class="sh">Your friends</h3>${F.map(sn => `<section class="fcard" data-act="fview" data-id="${esc(sn.id)}" role="button"><div class="row"><span class="fav">${sn.a}</span><div class="grow"><b>${esc(sn.n)}</b><span class="sub">Updated ${ago(sn.t)}</span></div><span class="chev">${ICON.chev}</span></div>${Object.entries(sn.L).map(([c, x]) => langLine(c, x)).join('') || '<p class="small mute">No progress yet</p>'}</section>`).join('')}`
+  : `<section class="fempty"><div class="fe-art">👋</div><h2>Learn together</h2><p>Tap <b>Share my progress</b> and send the link to a friend. When they open it, you show up in their Friends tab. Ask them to send theirs back, and you'll see each other's words, levels, streaks and weekly XP.</p><p class="small mute">Send a new link every few days to update your stats. No account needed.</p><button class="btn line wide" data-act="fadd">I have a friend's link or code</button></section>`}`;
+}
+function friendSheet(id){
+  const f = (PREFS.friends || {})[id]; if (!f) return; const sn = f.snap;
+  openSheet(`<div class="exhead"><span class="fav big">${sn.a}</span><div><h2>${esc(sn.n)}</h2><p class="small mute" style="margin:2px 0 0">Updated ${ago(sn.t)} · ${weekXP(sn).toLocaleString()} XP this week</p></div></div>
+    ${Object.entries(sn.L).map(([c, x]) => `<div class="card fdet"><div class="row"><span class="noemo fflag">${LANGS_INFO[c].flag}</span><b class="grow">${esc(LANGS_INFO[c].name)}</b><span class="tag">${esc(x.lv)}</span></div>
+      <div class="fstats"><div><b>${x.w.toLocaleString()}</b><em>words</em></div><div><b>${x.x.toLocaleString()}</b><em>total XP</em></div><div><b>${x.s}</b><em>day streak</em></div></div>
+      <div class="fweek">${bars(x.wk)}<span class="small mute">last 7 days (as of ${ago(sn.t)})</span></div>${x.ex.length ? `<p class="small" style="margin:8px 0 0">Passed tests: ${x.ex.map(e => `<span class="tag ok">✓ ${esc(e)}</span>`).join(' ')}</p>` : ''}</div>`).join('')}
+    <p class="small mute">Ask ${esc(sn.n)} to send a new link to see their latest progress.</p>
+    <button class="btn line wide danger" id="f-rm">Remove friend</button>`, el => {
+    $('#f-rm', el).onclick = () => { delete PREFS.friends[id]; savePrefs(); closeSheet(); render(); toast('Friend removed'); };
+  });
+}
+function profileSheet(then){
+  let av = PREFS.avatar || '🦊';
+  openSheet(`<h2>Your profile</h2><p class="small mute" style="margin:4px 0 12px">This is what friends see. Only your name, picture and learning stats are shared.</p>
+    <label class="small mute" for="f-name">Name</label><input id="f-name" class="tin sm" maxlength="24" placeholder="Your name" value="${esc(PREFS.name || '')}">
+    <p class="small mute" style="margin:14px 0 6px">Picture</p><div class="avgrid">${AVATARS.map(a => `<button class="avb ${a === av ? 'on' : ''}" data-av="${a}">${a}</button>`).join('')}</div>
+    <button class="btn wide" id="f-save" style="margin-top:14px">Save</button>`, el => {
+    $$('[data-av]', el).forEach(b => b.onclick = () => { av = b.dataset.av; $$('[data-av]', el).forEach(x => x.classList.toggle('on', x === b)); });
+    $('#f-save', el).onclick = () => { const n = $('#f-name', el).value.trim().slice(0, 24); if (!n) return toast('Add your name first'); PREFS.name = n; PREFS.avatar = av; savePrefs(); closeSheet(); render(); if (then) setTimeout(then, 280); };
+  });
+}
+async function shareProgress(){
+  if (!PREFS.name) return profileSheet(shareProgress);
+  const code = b64u(JSON.stringify(mySnap())), url = FBASE() + '#f=' + code;
+  const langs = Object.keys(mySnap().L).map(c => LANGS_INFO[c].name).join(' & ') || 'a new language';
+  PREFS.lastShare = Date.now(); savePrefs();
+  if (navigator.share){ try { await navigator.share({title: 'My Salita progress', text: `${PREFS.name} is learning ${langs} on Salita. Open this link to add me as a friend:`, url}); render(); return; } catch (e){ if (e && e.name === 'AbortError') return; } }
+  openSheet(`<h2>Share your progress</h2><p class="small mute" style="margin:4px 0 12px">Send this link to a friend. If they use Salita somewhere without links, they can paste the code under Friends → Add.</p>
+    <textarea class="tin sm fcode" id="f-link" readonly rows="3">${esc(url)}</textarea><button class="btn wide" id="f-copy">Copy link</button>
+    <button class="btn line wide" id="f-copy2" style="margin-top:8px">Copy code only</button>`, el => {
+    const cp = (t, msg) => { const done = () => toast(msg); if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => { $('#f-link', el).select(); document.execCommand('copy'); done(); }); else { $('#f-link', el).select(); document.execCommand('copy'); done(); } };
+    $('#f-copy', el).onclick = () => cp(url, 'Link copied — paste it in a message');
+    $('#f-copy2', el).onclick = () => cp(code, 'Code copied');
+  });
+  render();
+}
+function addFriendSheet(){
+  openSheet(`<h2>Add a friend</h2><p class="small mute" style="margin:4px 0 12px">Paste the link or code your friend sent you.</p>
+    <textarea class="tin sm fcode" id="f-in" rows="3" placeholder="https://…#f=…  or the code"></textarea><button class="btn wide" id="f-go">Add friend</button>`, el => {
+    $('#f-go', el).onclick = () => { if (addFriend(parseFriendCode($('#f-in', el).value))){ closeSheet(); VIEW.tab = 'friends'; render(); } };
+  });
+}
+
 // ================= UI v3 (compact) =================
 // ---------- languages ----------
 const LANGS_INFO = {
@@ -12178,6 +12365,7 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const sv = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const ICON = {
+  friends: sv('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5.5 5.5 0 0 1 6 5.8"/>'),
   home: sv('<path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>'),
   search: sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),
   review: sv('<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/>'),
@@ -12278,7 +12466,7 @@ function switchLang(code, quiet){
   PREFS.lang = code; if (!quiet) savePrefs(); else try { localStorage.setItem(PREFS_KEY, JSON.stringify(PREFS)); } catch (e){}
   setLang(code); S = migrate(lsGet(code));
   remote.ref = null; if (remote.db){ remote.state = 'synced'; initRemote(); }
-  Audio.load(); VIEW.tab = 'learn'; VIEW.stack = []; VIEW.scrollCur = true; VIEW.anim = 'tab'; render();
+  Audio.load(); REC.init(); VIEW.tab = 'learn'; VIEW.stack = []; VIEW.scrollCur = true; VIEW.anim = 'tab'; render();
   if (!quiet) toast(`${LI.flag} Now learning ${LI.name}`);
 }
 function pushRemoteSoon(){ if (!remote.ref) return; clearTimeout(remote.timer); remote.timer = setTimeout(pushRemote, 2500); }
@@ -12297,6 +12485,38 @@ const PLAT = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(
 const LANGS = {fil: 'Filipino', tl: 'Tagalog', id: 'Indonesian', ms: 'Malay', es: 'Spanish', it: 'Italian', pt: 'Portuguese', ja: 'Japanese'};
 const vlang = v => (/filipino|tagalog/i.test(v.name) ? 'fil' : String(v.lang || '').toLowerCase().split(/[-_]/)[0]);
 const isFilV = v => !!v && (LI.voice[vlang(v)] || 0) >= 100;
+// ---------- built-in Tagalog voice: pre-rendered neural speech clips, packed into a few files ----------
+const REC = {
+  idx: null, p: null, raw: {}, ctx: null, src: null, el: null, unlocked: false,
+  init(){ if (LANG !== 'tl' || this.p) return; this.p = fetch('a/tl.json').then(r => r.ok ? r.json() : {}).then(j => { this.idx = j || {}; if (!SES) render(); }).catch(() => { this.idx = {}; }); },
+  ready(){ return LANG === 'tl' && !!this.idx && Object.keys(this.idx).length > 0; },
+  has(t){ return this.ready() && !!this.idx[String(t).trim()]; },
+  chunk(n){ const c = this.raw[n]; if (c) return Promise.resolve(c); return (this.raw[n] = fetch('a/tl' + n + '.mp3').then(r => { if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); }).then(b => (this.raw[n] = b), e => { delete this.raw[n]; throw e; })); },
+  unlock(){
+    try {
+      const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+      if (!this.ctx) this.ctx = new C();
+      if (this.ctx.state !== 'running') this.ctx.resume();
+      if (!this.unlocked){ const b = this.ctx.createBuffer(1, 1, 22050), s = this.ctx.createBufferSource(); s.buffer = b; s.connect(this.ctx.destination); s.start(0); this.unlocked = true; }
+    } catch (e){}
+  },
+  stop(){ try { if (this.src) this.src.stop(); } catch (e){} this.src = null; if (this.el) try { this.el.pause(); } catch (e){} },
+  async play(text, slow){
+    const e = this.idx && this.idx[String(text).trim()]; if (!e) return false;
+    let raw = this.raw[e[0]]; if (!(raw instanceof ArrayBuffer)) raw = await this.chunk(e[0]);
+    const bytes = raw.slice(e[1], e[1] + e[2]);
+    this.stop(); try { if (Audio.synth) Audio.synth.cancel(); } catch (er){}
+    if (slow){ // slowed down without lowering the pitch
+      try { const el = this.el || (this.el = document.createElement('audio')); if (el._u) URL.revokeObjectURL(el._u); el._u = el.src = URL.createObjectURL(new Blob([bytes], {type: 'audio/mpeg'})); el.preservesPitch = true; el.webkitPreservesPitch = true; el.playbackRate = 0.72; await el.play(); return true; } catch (er){}
+    }
+    this.unlock(); if (!this.ctx) return false;
+    const buf = await new Promise((ok, no) => { try { const pr = this.ctx.decodeAudioData(bytes, ok, no); if (pr && pr.then) pr.then(ok, no); } catch (er){ no(er); } });
+    const src = this.ctx.createBufferSource(); src.buffer = buf; src.playbackRate.value = slow ? 0.8 : 1; src.connect(this.ctx.destination); src.start(0); this.src = src;
+    return true;
+  }
+};
+document.addEventListener('pointerdown', () => REC.unlock(), {capture: true, passive: true});
+document.addEventListener('keydown', () => REC.unlock(), {capture: true, passive: true});
 const Audio = {
   synth: ('speechSynthesis' in window) ? window.speechSynthesis : null, voices: [], cands: [], tts: null, ttsBad: false,
   quality(v){ const n = (v.name || '').toLowerCase(); let q = 0; if (/natural|neural|wavenet|premium|enhanced|studio|siri/.test(n)) q += 3; if (/online/.test(n)) q += 2; if (/google/.test(n)) q += 2; if (v.localService === false) q += 1; if (/eloquence|^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/.test(n)) q -= 2; return q; },
@@ -12305,11 +12525,14 @@ const Audio = {
     this.voices = v;
     const L = LI.voice; this.cands = v.filter(x => L[vlang(x)]).sort((a, b) => (L[vlang(b)] + this.quality(b) * 6) - (L[vlang(a)] + this.quality(a) * 6)).slice(0, 40);
   },
-  route(){
+  route(noRec){
     const st = S.settings; if (st.engine === 'off') return null;
+    if (st.engine === 'rec' && !noRec && REC.ready()) return {k: 'rec'};
     if (st.engine === 'claude' && this.tts && !this.ttsBad) return {k: 'claude'};
     if (st.engine === 'device' && st.voice){ const v = this.voices.find(x => x.voiceURI === st.voice); if (v) return {k: 'dev', v}; }
     const best = this.cands[0];
+    if (best && isFilV(best) && this.quality(best) >= 3) return {k: 'dev', v: best};
+    if (!noRec && REC.ready()) return {k: 'rec'};
     if (best && isFilV(best) && this.quality(best) >= 2) return {k: 'dev', v: best};
     if (this.tts && !this.ttsBad) return {k: 'claude'};
     if (best) return {k: 'dev', v: best};
@@ -12317,13 +12540,14 @@ const Audio = {
     return null;
   },
   ok(){ return !!this.route(); },
-  label(r){ r = r || this.route(); if (!r) return 'No audio'; if (r.k === 'claude') return 'Claude · ' + (CVOICES[S.settings.cvoice] || CVOICES.buttery)[0]; if (r.v) return r.v.name.replace(/\s*\(.*?\)\s*/g, ' ').trim() + ' · ' + (LANGS[vlang(r.v)] || r.v.lang); return 'Device default voice'; },
-  natural(r){ r = r || this.route(); return !!r && (r.k === 'claude' || (r.v && this.quality(r.v) >= 3)); },
-  native(){ const r = this.route(); return !!(r && (r.k === 'claude' || isFilV(r.v))); },
+  label(r){ r = r || this.route(); if (!r) return 'No audio'; if (r.k === 'rec') return 'Salita Tagalog voice'; if (r.k === 'claude') return 'Claude · ' + (CVOICES[S.settings.cvoice] || CVOICES.buttery)[0]; if (r.v) return r.v.name.replace(/\s*\(.*?\)\s*/g, ' ').trim() + ' · ' + (LANGS[vlang(r.v)] || r.v.lang); return 'Device default voice'; },
+  natural(r){ r = r || this.route(); return !!r && (r.k === 'claude' || r.k === 'rec' || (r.v && this.quality(r.v) >= 3)); },
+  native(){ const r = this.route(); return !!(r && (r.k === 'claude' || r.k === 'rec' || isFilV(r.v))); },
   // help non-Filipino voices with the two famous exceptions
   prep(text, r){ text = String(text); if (LANG === 'tl' && r.k === 'dev' && !isFilV(r.v)) text = text.replace(/\bmga\b/gi, 'manga').replace(/\bng\b/gi, 'nang'); return text; },
   speak(r, text, slow){
     if (!r || !text) return;
+    if (r.k === 'rec'){ const fb = () => this.speak(this.route(true), text, slow); REC.play(text, slow).then(ok => { if (!ok) fb(); }, fb); return; }
     if (LANGX && LANGX.sayText) text = LANGX.sayText(text);
     const rate = slow ? 0.62 : S.settings.rate;
     if (r.k === 'claude'){
@@ -12417,7 +12641,25 @@ const learnedKeys = () => Object.keys(S.cards).filter(k => BYKEY[k] && S.cards[k
 const learnedItems = () => learnedKeys().map(k => BYKEY[k]);
 const gateBlocked = () => S.settings.gate && dueList().length >= S.settings.gateN;
 function prevItems(u){ const out = []; for (let i = 0; i < u.idx; i++){ const v = u.course.units[i]; if (US(v).learned) out.push(...v.items); } return out; }
-function weakItems(){ const now = Date.now(); return learnedKeys().map(k => [k, S.cards[k]]).filter(([, c]) => (c.lapses || 0) >= 2 || strength(c, now) < 0.8).sort((a, b) => strength(a[1], now) - strength(b[1], now)).map(([k]) => BYKEY[k]); }
+// ---------- adaptive practice: every word remembers how hard it is for you ----------
+const PRODSKILL = new Set(['spell', 'type', 'dict', 'write', 'speak', 'tiles', 'ltiles', 'cloze']);
+function bumpWeak(c, ok, res, t){
+  if (!c || c.s == null) return;
+  c.wk = clamp((c.wk || 0) + (ok ? (res.typo || res.hint ? 0.5 : -1) : 2), 0, 10);
+  if ((!ok || res.typo || res.hint) && PRODSKILL.has(t)) c.ws = t; else if (ok && c.ws === t && c.wk < 2) delete c.ws;
+}
+// the exercise type you keep missing for this word (spelling, listening, writing…) comes up more
+function weakSkill(it){ const c = S.cards[it.key]; return c && c.ws && (c.wk || 0) >= 1 ? c.ws : null; }
+// how often a learned word should come back during lessons: weak words often, strong ones rarely, never zero
+function weakWeight(c, now){ return 0.4 + (c.wk || 0) * 1.5 + (c.lapses || 0) * 1.2 + (1 - strength(c, now)) * 6 + Math.max(0, (c.d || 5) - 5) * 0.5; }
+function pickMaint(L){
+  const now = Date.now(), pool = (L.unit ? L.unit.course.units.slice(0, L.unit.idx + 1).flatMap(u => u.items) : []).filter(it => { const c = S.cards[it.key]; return c && c.s != null && !L.work.has(it.key) && !(L.maintSeen || (L.maintSeen = new Set())).has(it.key); });
+  if (!pool.length) return null;
+  const ws = pool.map(it => weakWeight(S.cards[it.key], now)), tot = ws.reduce((a, b) => a + b, 0); let r = Math.random() * tot;
+  for (let i = 0; i < pool.length; i++){ r -= ws[i]; if (r <= 0){ L.maintSeen.add(pool[i].key); return pool[i]; } }
+  const last = pool[pool.length - 1]; L.maintSeen.add(last.key); return last;
+}
+function weakItems(){ const now = Date.now(); return learnedKeys().map(k => [k, S.cards[k]]).filter(([, c]) => (c.lapses || 0) >= 2 || (c.wk || 0) >= 3 || strength(c, now) < 0.8).sort((a, b) => weakWeight(b[1], now) - weakWeight(a[1], now)).map(([k]) => BYKEY[k]); }
 function findUnit(id){ for (const co of COURSES) for (const u of co.units) if (u.id === id) return u; return null; }
 const ucolor = u => u.course.free ? (CATEGORIES.find(c => c.id === u.cat) || {}).c || u.course.color : u.course.color;
 const uemo = u => (u.course.id === 'hira' || u.course.id === 'kata') ? [...u.t][0] : u.e || CEMO[u.course.id] || '💬';
@@ -12549,7 +12791,7 @@ function render(){
 }
 function renderNav(){
   const due = dueList().length;
-  const tabs = [['learn', 'Learn', ICON.path], ['courses', 'Courses', ICON.grid], ['practice', 'Practice', ICON.dumbbell], ['me', 'Me', ICON.user]];
+  const tabs = [['learn', 'Learn', ICON.path], ['courses', 'Courses', ICON.grid], ['practice', 'Practice', ICON.dumbbell], ['friends', 'Friends', ICON.friends], ['me', 'Me', ICON.user]];
   $('#nav').innerHTML = `<div class="in">${tabs.map(([k, l, ic]) => `<button data-tab="${k}" class="${VIEW.tab === k ? 'on' : ''}" aria-label="${l}"><span class="ic">${ic}</span><span class="nlb">${l}</span>${k === 'practice' && due ? `<span class="dot">${due > 99 ? '99+' : due}</span>` : ''}</button>`).join('')}</div>`;
 }
 function pathCourse(){
@@ -12653,6 +12895,7 @@ function chartCard(id, title, total, svg){ return `<section class="ccard"><div c
 
 // ---------- tabs ----------
 const TABS = {
+friends(){ return friendsPage(); },
 learn(){
   const co = pathCourse(), p = courseProgress(co);
   return `<header class="top"><button class="lflag" data-act="langs" aria-label="Change language (${LI.name})"><span class="noemo">${LI.flag}</span></button><button class="cpill" data-act="pickcourse" aria-label="Change course"><span class="ce">${CEMO[co.id] || '📘'}</span><b>${esc(co.title)}</b>${ICON.down}</button><span class="grow"></span>${chips()}</header>
@@ -12943,7 +13186,8 @@ function courseSheet(){
 function wordSheet(key){
   const it = BYKEY[key]; if (!it) return;
   const c = S.cards[it.key], now = Date.now();
-  const info = c && c.s != null ? `Memory ${Math.round(strength(c, now) * 100)}% · next review ${dayNo(c.due) <= dayNo(now) ? 'today' : 'in ' + plural(dayNo(c.due) - dayNo(now), 'day')}` : 'Not learned yet';
+  const SKN = {spell: 'spelling', type: 'typing', dict: 'listening & writing', write: 'handwriting', speak: 'saying it', tiles: 'building it', ltiles: 'listening', cloze: 'using it in a sentence'};
+  const info = c && c.s != null ? `${(c.wk || 0) >= 3 ? `Tricky for you${c.ws && SKN[c.ws] ? ' (' + SKN[c.ws] + ')' : ''} — it comes up more often · ` : ''}Memory ${Math.round(strength(c, now) * 100)}% · next review ${dayNo(c.due) <= dayNo(now) ? 'today' : 'in ' + plural(dayNo(c.due) - dayNo(now), 'day')}` : 'Not learned yet';
   openSheet(`<div class="wordsheet">${it.emo ? `<div class="wpic" style="--c:${ucolor(it.unit)}">${it.emo}</div>` : ''}<h1>${esc(it.tl)}</h1>${it.pr ? `<div class="mute" style="font-weight:800">${esc(it.pr)}</div>` : ''}<p class="wen">${esc(it.en)}</p>
     <div class="aud">${sayBtn(it.tl)}${sayBtn(it.tl, true)}</div>
     ${it.extl ? `<div class="exrow">${sayBtn(it.extl)}<div><b>${esc(it.extl)}</b><br><span class="mute">${esc(it.exen || '')}</span></div></div>` : ''}
@@ -12974,6 +13218,7 @@ function voiceSheet(){
   const st = S.settings, cur = Audio.route();
   const row = (id, name, sub, on, nat) => `<div class="vrow ${on ? 'on' : ''}"><button class="vpick" data-v="${esc(id)}"><b>${esc(name)}</b><span>${esc(sub)}${nat ? ' <i class="nat">Natural</i>' : ''}</span></button>${id === 'auto' ? '' : `<button class="say" data-prev="${esc(id)}" aria-label="Preview ${esc(name)}">${ICON.speaker}</button>`}</div>`;
   const secs = [`<div class="vlist">${row('auto', 'Automatic', 'Picks the best one · now: ' + Audio.label(), st.engine === 'auto' || !st.engine, false)}</div>`];
+  if (REC.ready()) secs.push(`<h3 class="vh">Built into Salita</h3><div class="vlist">${row('rec', 'Salita Tagalog voice', 'Neural voice made for Tagalog · works offline', st.engine === 'rec', true)}</div>`);
   if (Audio.tts && !Audio.ttsBad) secs.push(`<h3 class="vh">Claude voices</h3><div class="vlist">${Object.entries(CVOICES).map(([k, [nm, d]]) => row('c:' + k, nm, d, st.engine === 'claude' && (st.cvoice || 'buttery') === k, true)).join('')}</div><p class="tiny dim vnote">For ${esc(LI.name)}, these may read in the service's own ${esc(LI.name)} voice, so they can sound alike.</p>`);
   const metas = Audio.cands.map(v => ({v, m: vMeta(v)})), nat = metas.filter(x => x.m.native), oth = metas.filter(x => !x.m.native);
   const drow = ({v, m}) => row('v:' + v.voiceURI, m.name, [m.native ? m.lang + (m.reg ? ' · ' + m.reg : '') : m.lang + ' accent' + (m.reg ? ' (' + m.reg + ')' : ''), m.g === 'F' ? 'female' : m.g === 'M' ? 'male' : ''].filter(Boolean).join(' · '), st.engine === 'device' && st.voice === v.voiceURI, Audio.quality(v) >= 3);
@@ -12987,10 +13232,11 @@ function voiceSheet(){
     : PLAT === 'android' ? `<p class="small mute">Best on Android: Settings → Text-to-speech → Google → Install voice data → Filipino. Then pick it here.</p>`
     : `<p class="small mute">Most natural on a computer: Microsoft Edge has natural Filipino voices (Blessica and Angelo).</p>`;
   openSheet(`<h2>${esc(LI.name)} voice ${LI.flag}</h2><p class="mute small" style="margin:4px 0 10px">Tap the speaker to hear one, then tap its name to use it. Saved for ${esc(LI.name)} only — each language keeps its own voice.</p>${secs.join('')}<div style="margin-top:12px">${note}</div>`, el => {
-    $$('[data-prev]', el).forEach(b => b.onclick = () => { const id = b.dataset.prev; if (id.startsWith('c:')){ const keep = st.cvoice; st.cvoice = id.slice(2); Audio.speak({k: 'claude'}, sample); st.cvoice = keep; return; } Audio.speak({k: 'dev', v: Audio.voices.find(v => 'v:' + v.voiceURI === id)}, sample); });
+    $$('[data-prev]', el).forEach(b => b.onclick = () => { const id = b.dataset.prev; if (id === 'rec') return Audio.speak({k: 'rec'}, sample); if (id.startsWith('c:')){ const keep = st.cvoice; st.cvoice = id.slice(2); Audio.speak({k: 'claude'}, sample); st.cvoice = keep; return; } Audio.speak({k: 'dev', v: Audio.voices.find(v => 'v:' + v.voiceURI === id)}, sample); });
     $$('[data-v]', el).forEach(b => b.onclick = () => {
       const id = b.dataset.v;
       if (id === 'auto'){ st.engine = 'auto'; st.voice = ''; }
+      else if (id === 'rec'){ st.engine = 'rec'; }
       else if (id.startsWith('c:')){ st.engine = 'claude'; st.cvoice = id.slice(2); }
       else { st.engine = 'device'; st.voice = id.slice(2); }
       save(); Audio.say(sample); voiceSheet(); render();
@@ -13072,6 +13318,10 @@ function act(a, id){
   if (a === 'voices') return voiceSheet();
   if (a === 'settings') return go({p: 'settings'});
   if (a === 'langs') return langSheet();
+  if (a === 'fadd') return addFriendSheet();
+  if (a === 'fshare') return shareProgress();
+  if (a === 'fprofile') return profileSheet();
+  if (a === 'fview') return friendSheet(id);
   if (a === 'exam') return examSheet(+id);
   if (a === 'kanaskip') return confirmSheet('Skip the alphabets?', 'Only do this if you can already read hiragana and katakana — everything else is written in kana. You can still open the kana courses and the kana chart any time.', 'I know kana', () => { S.kanaSkip = true; save(); render(); });
   if (a === 'kchart') return kanaChart(false);
@@ -13138,19 +13388,20 @@ function planNext(L){
   L.steps++; L.sinceMatch++; L.sinceRev++;
   if (L.steps > L.target){ L.queue.push({t: 'pause'}); return; }
   const W = [...L.work.values()]; W.forEach(w => w.wait--);
-  const active = W.filter(w => w.stage < 3);
+  const active = W.filter(w => !w.done && w.stage < (w.need || 3));
   const rl = active.find(w => w.relearn); if (rl){ rl.relearn = false; rl.wait = 0; L.queue.push({t: 'learn', it: rl.it, retry: true}); return; }
   const kn = active.find(w => w.known); if (kn) return L.queue.push(workTask(kn));
   const fresh = active.find(w => w.seen === 0 && w.wait <= 0); if (fresh) return L.queue.push(workTask(fresh));
   if (L.sinceMatch >= 7 && L.unit.kind === 'w'){
-    const its = W.filter(w => w.seen > 0).slice(-4).map(w => w.it);
-    if (its.length >= 3){ L.sinceMatch = 0; const pics = its.every(x => x.pic) && new Set(its.map(x => x.emo)).size === its.length; L.queue.push({t: pics ? 'pmatch' : 'match', items: its}); return; }
+    const its = uniqMatch(W.filter(w => w.seen > 0).map(w => w.it).reverse()).slice(0, 4);
+    if (its.length >= 3){ L.sinceMatch = 0; L.queue.push({t: its.every(x => x.pic) ? 'pmatch' : 'match', items: its}); return; }
   }
   if (L.gate && L.revQ.length) return pushReview(L);
   L.gate = false;
   const ready = active.filter(w => w.wait <= 0).sort((a, b) => a.wait - b.wait);
   if (ready.length) return L.queue.push(workTask(ready[0]));
   if (L.revQ.length && L.sinceRev >= 4) return pushReview(L);
+  if (L.sinceRev >= 5 && L.unit && L.unit.kind === 'w' && Math.random() < 0.6){ const m = pickMaint(L); if (m){ L.sinceRev = 0; L.queue.push(Object.assign(mkTask(m, Math.random() < 0.5 ? 'prod' : 'recog', caps()), {rev: true, maint: true})); return; } }
   if (L.newQ.length && active.length < 2) return introduce(L);
   if (active.length) return L.queue.push(workTask(active.sort((a, b) => a.wait - b.wait)[0]));
   if (L.newQ.length) return introduce(L);
@@ -13175,11 +13426,12 @@ function workTask(w){
     else t = rnd(['tiles', A ? 'ltiles' : 'tiles', A && tokensOf(it.tl).length <= 5 && !(LANG === 'ja' && /[A-Za-z]/.test(it.tl)) ? 'dict' : 'tiles']);
   }
   if (c.mic && w.stage === 2 && !w.known && t !== 'write' && Math.random() < 0.25) t = 'speak';
+  if (w.ws && w.stage >= 2 && Math.random() < 0.65 && (w.ws !== 'spell' || canLetters(it)) && (w.ws !== 'write' || WRT) && (w.ws !== 'speak' || c.mic) && ((it.kind === 'w') === ['spell', 'type', 'dict', 'write', 'speak'].includes(w.ws) || w.ws === 'speak' || (it.kind !== 'w' && w.ws === 'dict'))) t = w.ws;
   return {t, it, level: w.stage >= 2 ? 'prod' : 'recog', work: true, proof: !!w.known};
 }
 function graduate(w, force){
   if (w.done) return;
-  w.done = true; w.stage = 3; const it = w.it, now = Date.now(); let c = S.cards[it.key];
+  w.done = true; w.stage = Math.max(3, w.need || 3); const it = w.it, now = Date.now(); let c = S.cards[it.key];
   if (!c || c.s == null){
     c = S.cards[it.key] = c || {};
     schedule(c, force || (w.known ? 4 : w.miss >= 2 ? 1 : (w.miss || w.soft) ? 2 : 3), now, S.settings.ret);
@@ -13258,12 +13510,12 @@ function step(first){
   if (task.t === 'speak' && !(c.speak && (c.mic || (task.drill && c.self)))) task = SES.queue[SES.i] = Object.assign({}, task, {t: task.it.kind === 'w' ? 'type' : 'tiles'});
   setProg();
   const ex = $('#ex'), foot = $('#foot');
-  const draw = () => { if (!SES || SES.sid !== sid) return; SES.locked = false; ex.className = ''; foot.className = ''; ex.scrollTop = 0; foot.innerHTML = ''; ex.innerHTML = ''; (EX[task.t] || EX.tl2en)(task, ex, foot); emojify(ex); emojify(foot); };
+  const draw = () => { if (!SES || SES.sid !== sid) return; SES.pend = false; SES.locked = false; ex.className = ''; foot.className = ''; ex.scrollTop = 0; foot.innerHTML = ''; ex.innerHTML = ''; (EX[task.t] || EX.tl2en)(task, ex, foot); emojify(ex); emojify(foot); };
   if (first || RM || !ex.childElementCount) return draw();
-  SES.locked = true; ex.className = 'out'; foot.className = foot.className + ' out';
+  SES.locked = true; SES.pend = true; ex.className = 'out'; foot.className = foot.className + ' out';
   setTimeout(draw, 150);
 }
-function nextStep(){ if (!SES || SES.done) return; SES.i++; if (SES.kind === 'learn' && SES.i >= SES.queue.length) planNext(SES); step(); }
+function nextStep(){ if (!SES || SES.done || SES.pend) return; SES.i++; if (SES.kind === 'learn' && SES.i >= SES.queue.length) planNext(SES); step(); }
 const autoplay = t => { if (S.settings.autoplay) setTimeout(() => Audio.say(t), 160); };
 function footBtn(foot, label, cls, onClick, disabled){ foot.innerHTML = `<button class="btn wide ${cls || 'white'}" id="fb-go" ${disabled ? 'disabled' : ''}>${label}</button>`; const b = $('#fb-go'); b.onclick = onClick; return b; }
 
@@ -13279,13 +13531,14 @@ function answer(task, res){
   if (SES.kind === 'learn'){
     items.forEach(it => {
       const ok = multi ? !res.missed.has(it.key) : res.ok, w = SES.work.get(it.key);
-      if (w && w.stage < 3){
+      if (w && w.stage < (w.need || 3) && !w.done){
         if (multi){ if (!ok){ w.miss++; w.stage = Math.max(0, w.stage - 1); w.wait = 2; SES.missed.set(it.key, it); } return; }
         w.seen++;
-        if (ok){ if (res.typo || res.hint) w.soft = true; w.stage++; w.wait = w.stage === 1 ? 2 : 3; if (w.known || w.stage >= 3) graduate(w); }
-        else { SES.missed.set(it.key, it); w.miss++; if (w.known){ w.known = false; w.stage = 0; w.relearn = true; } else { w.stage = Math.max(0, w.stage - 1); if (w.miss >= 2 && !w.relearned){ w.relearn = true; w.relearned = true; } } w.wait = 2; }
+        if (ok){ if (res.typo || res.hint) w.soft = true; w.stage++; w.wait = w.stage === 1 ? 2 : 3; if (w.ws === task.t && !res.typo && !res.hint) w.ws = null; if (w.known || w.stage >= (w.need || 3)) graduate(w); }
+        else { SES.missed.set(it.key, it); w.miss++; w.need = 3 + Math.min(2, w.miss >> 1); if (PRODSKILL.has(task.t)) w.ws = task.t; if (w.known){ w.known = false; w.stage = 0; w.relearn = true; } else { w.stage = Math.max(0, w.stage - 1); if (w.miss >= 2 && !w.relearned){ w.relearn = true; w.relearned = true; } } w.wait = 2; }
       } else if (task.rev){
-        const c = S.cards[it.key];
+        const c = S.cards[it.key]; bumpWeak(c, ok, res, task.t);
+        if (task.maint){ if (!ok && c && c.s != null){ schedule(c, 1, now, ret); SES.missed.set(it.key, it); SES.revQ.push(it); } return; }
         if (c && c.s != null && !SES.first.has(it.key)){ SES.first.set(it.key, 1); schedule(c, ok ? ((res.typo || res.hint) ? 2 : 3) : 1, now, ret); d.r++; }
         if (!ok){ SES.missed.set(it.key, it); if ((SES.retries.get(it.key) || 0) < 1){ SES.retries.set(it.key, 1); SES.revQ.push(it); } }
       }
@@ -13296,7 +13549,7 @@ function answer(task, res){
     const firstTime = !SES.first.has(it.key);
     if (firstTime) SES.first.set(it.key, g);
     if (!ok) SES.missed.set(it.key, it); else if (g === 2) SES.soft.add(it.key);
-    const c = S.cards[it.key];
+    const c = S.cards[it.key]; if (firstTime) bumpWeak(c, ok, res, task.t);
     if (SES.kind === 'review' && c && c.s != null){ schedule(c, firstTime ? g : (ok ? 3 : 1), now, ret); if (firstTime) d.r++; }
     else if (!ok && c && c.s != null) schedule(c, 1, now, ret);
     if (!ok && !SES.isTest && SES.kind !== 'quiz'){
@@ -13370,6 +13623,7 @@ const EX = {
       ${it.extl ? `<div class="exs">${Audio.ok() ? sayBtn(it.extl) : ''}<div><b>${esc(it.extl)}</b><br><span>${esc(it.exen || '')}</span></div></div>` : ''}${it.note ? `<div class="note">💡 ${esc(it.note)}</div>` : ''}`;
     const m = $('#l-mic'); if (m) m.onclick = () => tryMic(it, m, $('#l-heard'), null);
     const kd = $('#kdemo'); if (kd){ playDemo(kd); kd.onclick = () => { playDemo(kd); Audio.say(it.tl); }; }
+    const pc = ex.querySelector('.art'); if (pc && Audio.ok()){ pc.classList.add('tap'); pc.setAttribute('role', 'button'); pc.setAttribute('aria-label', 'Hear ' + it.tl); pc.onclick = () => { pc.classList.remove('pop'); void pc.offsetWidth; pc.classList.add('pop'); Audio.say(it.tl); }; }
     autoplay(it.tl);
     const canKnow = SES.kind === 'learn' && !task.retry && it.kind === 'w';
     foot.innerHTML = `<div class="row">${canKnow ? `<button class="btn line" id="l-know">I know it</button>` : ''}<button class="btn white grow" id="fb-go">Got it</button></div>`;
@@ -13619,7 +13873,7 @@ function tilesEx(task, ex, foot, mode){
   $$('#tp .tile-w').forEach(b => b.onclick = () => { if (SES.locked || b.classList.contains('used')) return; chosen.push(+b.dataset.i); b.classList.add('used'); if (mode !== 'tl') Audio.say(tiles[+b.dataset.i]); draw(); });
   const check = () => {
     const given = chosen.map(i => tiles[i]).join(' '); let ok;
-    if (mode === 'tl') ok = norm(clean(given)) === norm(clean(it.en)); else ok = it.acc.some(a => norm(a) === norm(given));
+    if (mode === 'tl') ok = norm(clean(given)) === norm(clean(it.en)); else ok = it.acc.some(a => norm(a) === norm(given) || (!LANGX && noPo(norm(a)) === noPo(norm(given))));
     answer(task, {ok, given: ok ? '' : given});
   };
   const go = footBtn(foot, 'Check', 'white', check, true); draw();
@@ -13732,8 +13986,10 @@ if (window.claude && typeof window.claude.use === 'function'){
   initRemote();
 }
 applyLook();
+REC.init();
 render();
 onboarding();
+importFriendFromURL();
 
 }
 </script>
