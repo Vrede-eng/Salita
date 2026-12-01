@@ -1,6 +1,6 @@
-# Salita — Learn Tagalog
+# Salita — Learn Tagalog & Japanese
 
-A free Tagalog learning app: picture words, sentences and conversations, spaced reviews and unit tests.
+A free language app for Tagalog and Japanese: picture words, hiragana and katakana, sentences and conversations, spaced reviews, unit tests and shadowing practice. Each language keeps its own progress and stats.
 
 **Open it:** https://vrede-eng.github.io/Salita/ — then in Safari tap Share → Add to Home Screen. After opening it once online, it works offline.
 

@@ -1,7 +1,7 @@
 // Salita offline cache. App files and pictures are stored so it works with no internet.
-const V = 'salita-0f1f219379';
+const V = 'salita-6a433ed410';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
-const IMGS = ["e/a0.webp", "e/a1.webp", "e/a2.webp", "e/a3.webp", "e/a4.webp", "e/a5.webp", "e/a6.webp", "e/a7.webp", "e/a8.webp", "e/a9.webp"];
+const IMGS = ["e/a0.webp", "e/a1.webp", "e/a10.webp", "e/a11.webp", "e/a2.webp", "e/a3.webp", "e/a4.webp", "e/a5.webp", "e/a6.webp", "e/a7.webp", "e/a8.webp", "e/a9.webp"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
