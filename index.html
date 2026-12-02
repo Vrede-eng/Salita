@@ -12711,7 +12711,7 @@ async function loadFriends(){
 async function pushPlayer(force){
   if (!me()) return;
   if (FS.busy){ FS.again = true; return; }
-  const sn = mySnap(), body = Object.assign(auth(), {p_username: null, p_name: PREFS.name || null, p_avatar: PREFS.avatar || null, p_stats: Object.assign({L: sn.L}, totals(sn)), p_hidden: !!PREFS.fhide});
+  const sn = mySnap(), body = Object.assign(auth(), {p_username: null, p_name: PREFS.name || null, p_avatar: PREFS.avatar || null, p_stats: Object.assign({L: sn.L}, totals(sn)), p_hidden: false});
   const cmp = JSON.stringify([body.p_name, body.p_avatar, body.p_hidden, sn.L]);
   if (!force && cmp === FS.last) return;
   FS.busy = true;
@@ -12776,7 +12776,7 @@ function friendsPage(){
   const heroStats = [[t.wx.toLocaleString(), 'XP this week'], [t.s, 'day streak'], [t.w.toLocaleString(), 'words'], [F.length ? '#' + rank : '—', 'among friends']];
   return head + `<section class="fhero">
     <div class="fh-top"><button class="fav big" data-act="fprofile" aria-label="Edit profile">${esc(sn.a)}</button>
-      <div class="grow"><b class="fh-name">${esc(PREFS.name || me().username)}</b><span class="sub">@${esc(me().username)}${PREFS.fhide ? ' · hidden' : ''}</span></div>
+      <div class="grow"><b class="fh-name">${esc(PREFS.name || me().username)}</b><span class="sub">@${esc(me().username)}</span></div>
       <button class="fcode" data-act="fshare" aria-label="Share your friend code"><small>Friend code</small><b>${esc(me().code)}</b></button></div>
     <div class="fh-stats">${heroStats.map(([n, l]) => `<div><b>${n}</b><em>${l}</em></div>`).join('')}</div></section>
   <div class="seg sm fviews">${[['board', 'Leaderboard'], ['friends', 'Friends' + (F.length ? ' · ' + F.length : '')], ['add', 'Add']].map(([k, l]) => `<button data-fv="${k}" class="${v === k ? 'on' : ''}">${l}</button>`).join('')}</div>
@@ -12795,8 +12795,7 @@ function friendsList(F){
 }
 function addHTML(){
   return `<div class="fsearch">${ICON.search || ''}<input id="f-q" class="tin sm" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Search username or friend code" value="${esc(FS.q)}"></div><div id="f-res" class="list"></div>
-  <section class="fshare"><div class="grow"><b>Invite a friend</b><span class="sub">Send your code <b class="fcd">${esc(me().code)}</b> — they type it here to add you.</span></div><button class="btn sm" data-act="fshare">Share</button></section>
-  <div class="fsync"><div class="grow"><b>Show my progress</b><span class="sub">Off = hidden from search, leaderboards and friends</span></div><input type="checkbox" class="sw" id="f-show"${PREFS.fhide ? '' : ' checked'} aria-label="Show my progress to friends"></div>`;
+  <section class="fshare"><div class="grow"><b>Invite a friend</b><span class="sub">Send your code <b class="fcd">${esc(me().code)}</b> — they type it here to add you.</span></div><button class="btn sm" data-act="fshare">Share</button></section>`;
 }
 const LBK = [['week', 'This week', 'XP'], ['streak', 'Streak', 'days'], ['words', 'Words', 'words']];
 function scoreOf(s, k){ const t = totals(s); return k === 'streak' ? t.s : k === 'words' ? t.w : t.wx; }
