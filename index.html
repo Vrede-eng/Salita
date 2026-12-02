@@ -580,7 +580,7 @@ rt{font-size:.46em;font-weight:700;opacity:.82;letter-spacing:0;line-height:1}
 /* light theme */
 [data-theme=light]{color-scheme:light;--bg:#F5F3FB;--bg2:#FFFFFF;--card:#FFFFFF;--card2:#ECE8F7;--ink:#17123A;--mute:#59537D;--dim:#7F79A3;--fgc:23 18 58;--line:rgb(23 18 58 / .09)}
 [data-theme=light] body:before{background:radial-gradient(80% 100% at 50% 0%,rgba(110,80,230,.13),rgba(110,80,230,0))}
-[data-theme=light] :is(.hero,.cat,.phead,#session,.tile,.nb,.tool .te){--fgc:255 255 255;--ink:#fff;--mute:#EEEAFB;--dim:#D9D4EE}
+[data-theme=light] :is(.hero,.cat,.phead,#session,.tile,.nb,.tool .te,.revcard){--fgc:255 255 255;--ink:#fff;--mute:#EEEAFB;--dim:#D9D4EE;color:var(--ink)}
 [data-theme=light] .btn.ghost{box-shadow:0 3px 0 #D4CDEB}
 [data-theme=light] .seg button.on,[data-theme=light] .seg.sm button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 [data-theme=light] .toast{background:#17123A;color:#fff}
@@ -724,6 +724,26 @@ rt{font-size:.46em;font-weight:700;opacity:.82;letter-spacing:0;line-height:1}
 .fnote{margin:8px 20px 0}
 .fsteps{margin:0 0 12px;padding-left:22px;display:grid;gap:8px;font-size:15px;line-height:1.4}
 
+button.chip{cursor:pointer;color:var(--ink);font:inherit;font-weight:800;font-size:14.5px}
+.chip small{font-size:11px;font-weight:700;color:var(--dim);margin-left:1px}
+[data-theme=light] .linkbtn{color:color-mix(in srgb,var(--mango) 55%,#17123A)}
+.dinfo{display:flex;align-items:center;gap:12px;margin:12px 0}.dinfo b{display:block;font-size:16px}.dinfo .sub{font-size:13.5px;color:var(--mute);line-height:1.35}
+.dic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card2);color:var(--dim);flex:none}.dic svg{width:22px;height:22px}.dic.on{color:#FF8A3D}.dic .mini{width:24px;height:24px}
+.dweek{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 0 6px}.dweek span{display:grid;justify-items:center;gap:4px;font-size:12px;color:var(--dim);font-weight:700}
+.dweek i{width:30px;height:30px;border-radius:50%;background:var(--card2);display:grid;place-items:center;color:#fff}.dweek .on i{background:#FF8A3D}.dweek i svg{width:16px;height:16px}
+.lnote{margin:10px 0 14px;font-size:15px;line-height:1.5}.lnote table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.lnote th,.lnote td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}.lnote .tl,.lnote b.tl{color:var(--mango)}
+[data-theme=light] .lnote .tl{color:color-mix(in srgb,var(--mango) 55%,#17123A)}
+
+/* v9 polish */
+[data-theme=light] #nav button.on .ic{color:#A36B00;background:rgb(255 200 61 / .24)}
+[data-theme=light] .ring .arc,[data-theme=light] .mini .arc{stroke:#E59A00 !important}
+.btn[disabled]{opacity:1;background:rgb(var(--fgc) / .12);color:rgb(var(--fgc) / .7);box-shadow:none;cursor:default}
+.confetti{z-index:45}.confetti.fade{opacity:0;transition:opacity .7s}
+[data-theme=light] .node.locked .nb{background:#E4DFF5 !important;box-shadow:0 5px 0 #CFC8EA}
+[data-theme=light] .node.locked .ne{color:#8A83B8}
+[data-theme=light] .top{background:rgb(245 243 251 / .97)}
+.fbe .gm{opacity:.85;font-weight:600}
+
 </style>
 </head>
 <body>
@@ -796,7 +816,7 @@ baka | might; maybe | 🤔 | Baka umulan. | It might rain. | | ba-KA
 pito | seven | 7️⃣ | Pitong araw. | Seven days. | | pi-TO
 pito | whistle | 📯 | Hipan mo ang pito. | Blow the whistle. | | PI-to
 bata | child; kid | 🧒 | Masaya ang bata. | The child is happy. | Ends with a glottal catch. | BA-ta'
-hindi | no; not | ❌ | Hindi ako pagod. | I'm not tired. | Ends with a glottal catch. | hin-DI'
+hindi | no; not | 🚫 | Hindi ako pagod. | I'm not tired. | Ends with a glottal catch. | hin-DI'
 `}
 ]});
 
@@ -806,10 +826,10 @@ long: 'Ordered by how often words appear in real spoken Tagalog (film and TV sub
 units: [
 {t: 'First words', d: 'yes, no, I, you, thank you',
 items: `oo | yes | ✅ | Oo, gusto ko. | Yes, I want it. | To elders and strangers say opo. | o-O
-hindi | no; not | ❌ | Hindi ako pagod. | I'm not tired. | Polite: hindi po. | hin-DI'
+hindi | no; not | 🚫 | Hindi ako pagod. | I'm not tired. | Polite: hindi po. | hin-DI'
 ako | I; me | 🙋 | Ako si Ana. | I'm Ana. | | a-KO
-ikaw | you | 👉 | Ikaw ba si Ben? | Are you Ben? | Use ikaw at the start of a sentence; after a word use ka. | i-KAW
-siya | he; she | | Siya si Maria. | She is Maria. | One word for both he and she. Sounds like "sha". | SHA
+ikaw | you (on its own) | 👉 | Ikaw ba si Ben? | Are you Ben? | Use ikaw at the start of a sentence; after a word use ka. | i-KAW
+siya | he; she | | Siya si Maria. | She is Maria. | One word for both he and she. Careful speech: see-YA; everyday speech: almost "sha". | sya
 ito | this | 👇 | Ano ito? | What is this? | | i-TO
 ano | what | | Ano ang pangalan mo? | What is your name? | | a-NO
 salamat | thank you | 🙏 | Salamat po! | Thank you! | Maraming salamat = thank you very much. | sa-LA-mat
@@ -897,7 +917,7 @@ sige | okay; go ahead | 👍 | Sige, tara na! | Okay, let's go! |
 `},
 {t: 'Joining ideas', d: 'but, because, if, so, then',
 items: `pero | but | | Gusto ko, pero mahal. | I want it, but it's expensive. |
-kasi | because | | Pagod ako kasi nagtrabaho ako. | I'm tired because I worked. | Everyday spelling: kase.
+kasi | because | | Pagod ako kasi nagtrabaho ako. | I'm tired because I worked. | Casual texting spelling: kase.
 kung | if | | Kung gusto mo. | If you want. |
 para | for; in order to | | Para sa iyo ito. | This is for you. | Also "Para po!" = Stop! (on a jeepney)
 o | or | | Kape o tsaa? | Coffee or tea? |
@@ -929,7 +949,7 @@ pamilya | family | 👪 | Mahal ko ang pamilya ko. | I love my family. |
 anak | child (son or daughter) | 👶 | May anak ka ba? | Do you have kids? |
 nanay | mom; mother | 👩‍👧 | Nasaan si Nanay? | Where's Mom? | Formal: ina.
 tatay | dad; father | 👨‍👦 | Nasa trabaho si Tatay. | Dad is at work. | Formal: ama.
-kapatid | brother or sister; sibling | 👫 | Dalawa ang kapatid ko. | I have two siblings. |
+kapatid | brother or sister; sibling | 🧒 | Dalawa ang kapatid ko. | I have two siblings. |
 `},
 {t: 'Everyday things', d: 'house, water, food, money',
 items: `bahay | house; home | 🏠 | Nasa bahay ako. | I'm at home. |
@@ -1324,7 +1344,7 @@ Bakit ka nandito? | Why are you here?
 Paano ka nakarating dito? | How did you get here?
 Ilang taon ka na? | How old are you?
 Magkano ang isang kilo? | How much is one kilo?
-Gusto mo ba ng kape? | Do you want coffee?
+Gusto mo ba ng kape? ~ Gusto mo ng kape? | Do you want coffee?
 `},
 {t: 'Tag-along words', d: 'na, pa, lang, rin, naman, po',
 lesson: `<p>These little words sit right after the <b>first word</b> of the sentence. A short pronoun (<b class="tl">ka, ko, mo, ako</b>) usually comes before them.</p>
@@ -1336,7 +1356,7 @@ lesson: `<p>These little words sit right after the <b>first word</b> of the sent
 <tr><td>naman</td><td>softener / "on the other hand"</td><td><b class="tl">Mabuti naman.</b></td></tr>
 <tr><td>po</td><td>politeness</td><td><b class="tl">Salamat po.</b></td></tr></table>
 <p><b class="tl">na lang</b> = "just … instead": <b class="tl">Isa na lang</b> (just one more / one left).</p>`,
-items: `Kumain ka na ba? | Have you eaten yet?
+items: `Kumain ka na ba? ~ Kumain ka na? | Have you eaten yet?
 Gising pa siya. | He's still awake.
 Isa na lang. | Just one more.
 Ako rin.~Ako din. | Me too.
@@ -1485,11 +1505,11 @@ TL_COURSES.push({id: 'phr', title: 'Everyday Phrases', icon: 'chat', color: '#E0
 desc: 'Ready-made phrases for real situations.',
 long: 'What people actually say in Manila: greetings, getting around, shopping, eating out, emergencies and casual chat (including some Taglish).',
 units: [
-{t: 'Greetings', d: 'Good morning, how are you?', items: `Magandang umaga po. | Good morning.
+{t: 'Greetings', d: 'Good morning, how are you?', items: `Magandang umaga. ~ Magandang umaga po. | Good morning. | Add po to be polite to someone older: Magandang umaga po.
 Magandang hapon. | Good afternoon.
 Magandang gabi. | Good evening.
-Kumusta ka? | How are you?
-Mabuti naman. Ikaw? | I'm fine. And you?
+Kumusta ka? ~ Kumusta po kayo? | How are you?
+Mabuti naman. Ikaw? ~ Mabuti naman po. Kayo? | I'm fine. And you?
 Ayos lang. | I'm okay.
 Kita tayo mamaya. | See you later.
 Ingat ka! | Take care!
@@ -1589,7 +1609,7 @@ tito | uncle | 🧔 | Taga-Cebu si Tito. | My uncle is from Cebu. | From Spanish
 tita | aunt | 👩‍🦱 | Mabait si Tita. | My aunt is kind. | From Spanish tía.
 pinsan | cousin | 🧑‍🤝‍🧑 | Marami akong pinsan. | I have lots of cousins. |
 asawa | husband; wife; spouse | 💑 | Guro ang asawa niya. | His wife is a teacher. |
-apo | grandchild | 🍼 | Lima ang apo nila. | They have five grandchildren. |
+apo | grandchild | 🧒 | Lima ang apo nila. | They have five grandchildren. |
 pamangkin | niece; nephew | | Dumalaw ang pamangkin ko. | My niece came to visit. |
 bunso | youngest child | | Ako ang bunso. | I'm the youngest. |
 panganay | eldest child | | Siya ang panganay. | She's the eldest. |
@@ -2037,8 +2057,8 @@ palabiro | joker; funny (person) | 🤡 | Palabiro ang tatay ko. | My dad is a j
 `},
 {t: 'Looks', e: '💇', d: 'tall, thin, handsome, bald…', items: `matangkad | tall (person) | 🦒 | Matangkad ang kuya ko. | My older brother is tall. |
 pandak | short (person) | 🧍 | Medyo pandak ako. | I'm a bit short. | Can sound blunt; maliit is gentler.
-mataba | fat; chubby | 🐼 | Mataba ang pusa namin. | Our cat is fat. | Can sound blunt about people.
-payat | thin; skinny | 🥢 | Payat siya. | He's thin. |
+mataba | fat; chubby |  | Mataba ang pusa namin. | Our cat is fat. | Can sound blunt about people.
+payat | thin; skinny |  | Payat siya. | He's thin. |
 guwapo / gwapo | handsome | 😎 | Ang guwapo mo! | You're so handsome! |
 matanda | old (person); elderly | 🧓 | Matanda na ang lolo ko. | My grandfather is old now. |
 kulot | curly (hair) | ➰ | Kulot ang buhok niya. | Her hair is curly. |
@@ -2317,7 +2337,7 @@ mamili | to shop | 🛒 | Mamimili kami sa mall. | We'll go shopping at the mall
 mall | mall | 🏬 | Nasa mall kami. | We're at the mall. | Malls are where many Filipinos hang out.
 `},
 {t: 'Accessories', e: '👜', d: 'ring, watch, wallet, umbrella…', items: `singsing | ring | 💍 | Ang ganda ng singsing mo! | Your ring is beautiful! |
-kuwintas | necklace | 📿 | Regalo ito ni Lola na kuwintas. | This necklace is a gift from Grandma. |
+kuwintas | necklace | 📿 | Regalo ni Lola ang kuwintas na ito. | This necklace is a gift from Grandma. |
 relo | watch | ⌚ | Anong oras na sa relo mo? | What time is it on your watch? |
 salamin | glasses | 👓 | Suot niya ang salamin niya. | He's wearing his glasses. | salamin also means mirror.
 pitaka | wallet; purse | 👛 | Nawala ang pitaka ko! | I lost my wallet! |
@@ -2933,7 +2953,7 @@ bagaman | although | ⚖️`],
 pintuan | doorway | 🚪
 butas | hole | 🕳️
 gamit sa bahay | household things | 🧺
-ilaw ng bahay | mother of the house | 💡
+ilaw ng tahanan | mother (the light of the home) | 💡
 haligi ng tahanan | father of the house | 🏛️
 silid | room | 🛏️
 kuwadro | picture frame | 🖼️
@@ -2980,7 +3000,7 @@ lumuhod | to kneel | 🧎
 yumuko | to bow; to bend down | 🙇
 humarap | to face | 🧍`],
 ['Shopping 2', '🛍️', 'pamilihan, tindero, presyuhan', `pamilihan | marketplace | 🏪
-tindero | vendor (man) | 🧑‍🍳
+tindero | vendor (man) | 🏪
 mamimili | shopper | 🛒
 tawaran | to haggle (over) | 🤝
 ubos | sold out; used up | 🈳
@@ -3151,7 +3171,7 @@ signal | signal (phone) | 📶
 selfie | selfie | 🤳
 mag-post | to post (online) | 📲
 mag-online | to go online | 🌐`],
-['Character', '🌟', 'tapat, mayabang, mapagkumbaba', `tapat | honest; loyal | 🤞
+['Character', '🌟', 'tapat, mayabang, mapagkumbaba', `tapat | honest; loyal | 
 mayabang | arrogant; boastful | 😤
 mapagkumbaba | humble | 🙇
 malupit | cruel | 😈
@@ -3199,7 +3219,7 @@ pagkabigo | disappointment | 😩
 pag-aalala | worry | 😟
 kahihiyan | shame | 😳
 pagmamalaki | pride | 🦚
-pagod na pagod | exhausted | 🥱
+pagod na pagod | exhausted | 😩
 gaan ng loob | relief; ease | 😌`],
 ]);
 TLM('core5', 'Core Words 5', '#C92A2A', '200 richer words and expressions — sound natural, read the news', [
@@ -3225,7 +3245,7 @@ badyet | budget | 📊
 korupsiyon | corruption | 💸`],
 ['Economy', '📈', 'ekonomiya, presyo, trabaho', `ekonomiya | economy | 📈
 implasyon | inflation | 🎈
-kahirapan | poverty | 🥣
+kahirapan | poverty | 🏚️
 kayamanan | wealth; treasure | 💎
 manggagawa | worker | 👷
 sahod | wage | 💵
@@ -3322,7 +3342,7 @@ bumaba ang presyo | prices fell | 🔻
 dumami | to increase in number | ➕
 kumonti | to decrease | ➖
 gumanda | to become beautiful | 🌸
-pumangit | to become ugly | 🌧️`],
+pumangit | to become ugly | `],
 ['Time 3', '⏳', 'dekada, siglo, panahon', `dekada | decade | 🔟
 siglo | century | 💯
 henerasyon | generation | 👨‍👩‍👧
@@ -3399,17 +3419,351 @@ ingat palagi | always take care | 🛡️
 salamat sa Diyos | thank God | 🙏
 walang hiya ka | you have no shame | 😡
 ang kulit mo | you're so annoying | 🙄
-ano ba 'yan | what is this?! | 😩
+ano ba 'yan | oh, come on! | 😩
 naku po | oh my | 😱
 sige lang | go ahead; no worries | 👍
 hindi bale | never mind | 🙃`],
 ]);
 
+// ================= TAGALOG: more courses (v9) =================
+// Sentence lines: tagalog ~ accepted alternative | english | note
+// Dialogue lines: A: tagalog | english
+
+TL_COURSES.push({id: 'real', title: 'Real-Life Tagalog', icon: 'chat', color: '#2E8B57', kind: 's',
+desc: 'Texting, rides, prices, family and small talk.',
+long: 'The things people actually say every day in Manila: texting friends, getting a Grab, paying, chatting, asking for favours, life at home and sorting out problems. Taglish included, because that\'s how people talk.',
+units: [
+{t: 'Texting & chatting', d: 'Where are you? Have you eaten?', items: `Nasaan ka na? | Where are you now?
+Malapit na ako. | I'm almost there.
+Nandito na ako sa labas. | I'm outside now.
+Kumain ka na ba? ~ Kumain ka na? | Have you eaten yet? | Filipinos ask this the way others ask "How are you?"
+Hindi pa. Ikaw? | Not yet. You?
+Text mo ako mamaya. ~ I-text mo ako mamaya. | Text me later.
+Sorry, ngayon lang ako nakapag-reply. | Sorry, I'm only replying now. | Taglish is normal in texts.
+Ingat ka pauwi. | Take care on your way home.
+`},
+{t: 'Getting a ride', d: 'Grab, taxi and traffic', items: `Saan po tayo? | Where are we going? | What drivers ask when you get in.
+Sa Megamall po. | To Megamall, please.
+Nandito po ako sa may gate. | I'm here by the gate.
+Ilang minuto pa po? | How many more minutes?
+Ang traffic po ngayon. | The traffic is bad right now.
+Dito na lang po. | Right here is fine.
+Cash po o GCash? | Cash or GCash? | GCash is the phone wallet most people use.
+Keep the change na po. | Keep the change. | Taglish, very common.
+`},
+{t: 'Paying & prices', d: 'How prices are said out loud', lesson: `<p>Prices and clock times are usually said with <b>Spanish-style numbers</b>, even in the middle of a Tagalog sentence.</p>
+<table><tr><th>Number</th><th>Spoken</th></tr><tr><td>20</td><td>bente</td></tr><tr><td>50</td><td>singkwenta</td></tr><tr><td>100</td><td>isandaan / sandaan</td></tr><tr><td>3:00</td><td>alas-tres</td></tr><tr><td>7:30</td><td>alas-siyete y medya</td></tr></table>`,
+items: `Magkano po lahat? | How much is it all?
+Singkwenta pesos po. ~ Limampung piso po. | Fifty pesos.
+Bente pesos lang. ~ Dalawampung piso lang. | Just twenty pesos.
+May barya po kayo? | Do you have small change?
+Wala po akong barya. | I don't have small change.
+Heto po ang bayad ko. | Here's my payment.
+Alas-tres po ang alis. | It leaves at three o'clock.
+Alas-siyete y medya. | Half past seven.
+`},
+{t: 'Small talk', d: 'Compliments and chit-chat', items: `Ang galing mo! | You're so good at it!
+Bagay sa iyo. ~ Bagay sa 'yo. | It suits you.
+Ang ganda ng ngiti mo. | You have a beautiful smile.
+Ang init ngayon, ano? ~ Ang init ngayon, 'no? | It's so hot today, isn't it?
+Saan ka galing? | Where have you been?
+Ano ang ginagawa mo? ~ Anong ginagawa mo? | What are you doing?
+Wala lang. | Nothing much.
+Sige, kita tayo! ~ Sige, kita-kits! | Okay, see you! | "Kita-kits" is casual slang.
+`},
+{t: 'Favours & sorry', d: 'Please (paki-), thanks, sorry', lesson: `<p>Put <b class="tl">paki-</b> in front of a verb to ask nicely: <b class="tl">pakiulit</b> = please repeat, <b class="tl">pakiabot</b> = please pass.</p>`,
+items: `Pakiulit po. | Please say that again.
+Dahan-dahan lang po. | Slowly, please.
+Pakiabot po ng tubig. | Please pass the water.
+Pakihintay lang po. | Please wait a moment.
+Puwede bang magpatulong? ~ Pwede bang magpatulong? | Can you help me?
+Salamat sa tulong mo. | Thanks for your help.
+Pasensya na, na-late ako. ~ Sorry, na-late ako. | Sorry, I was late.
+Okay lang, walang problema. | It's okay, no problem.
+`},
+{t: 'At home', d: 'Life with the family', items: `Kain na! ~ Kain na tayo! | Food's ready! Let's eat!
+Gising na! | Wake up!
+Maligo ka na. | Go take a bath now.
+Nasaan ang remote? | Where's the remote?
+Tulungan mo ako dito. | Help me here.
+Patayin mo ang ilaw. | Turn off the light.
+Matulog ka na. | Go to sleep now.
+Mano po, Lola. | (Respectful greeting) Grandma. | You take an elder's hand and touch it to your forehead.
+`},
+{t: 'How you feel', d: 'Tired, hungry, nervous', items: `Pagod na ako. | I'm tired.
+Inaantok ako. | I'm sleepy.
+Gutom na ako. | I'm hungry.
+Masakit ang ulo ko. | I have a headache.
+Medyo nilalamig ako. | I feel a bit cold.
+Kinakabahan ako. | I'm nervous.
+Masaya ako para sa iyo. ~ Masaya ako para sa 'yo. | I'm happy for you.
+Okay lang ako, salamat. | I'm okay, thanks.
+`},
+{t: 'Sorting out problems', d: 'Wrong order, broken, lost', items: `Mali po ang order ko. | My order is wrong.
+Kulang po ang sukli. | The change is short.
+Sira po ito. | This is broken.
+Puwede po bang palitan ito? ~ Pwede po bang palitan ito? | Can this be exchanged?
+Walang tubig sa banyo. | There's no water in the bathroom.
+Walang signal dito. | There's no signal here.
+Nawala ang cellphone ko. | I lost my phone.
+Paano po gamitin ito? | How do you use this?
+`},
+]});
+
+TL_COURSES.push({id: 'verbs', title: 'Verbs in Action', icon: 'blocks', color: '#8E44AD', kind: 's',
+desc: 'Did it, doing it, will do it — for every kind of verb.',
+long: 'Tagalog verbs show whether an action is done, ongoing or not started yet. Each unit drills one verb pattern in all three forms with everyday sentences, plus "can", "just did" and commands.',
+units: [
+{t: 'Did, doing, will do: -um-', d: 'bumili · bumibili · bibili', lesson: `<p>Same pattern as <b class="tl">kumain</b>: put <b class="tl">-um-</b> in the root for "did", repeat the first syllable for "doing", and drop the -um- for "will do".</p>
+<table><tr><th>Root</th><th>did</th><th>doing</th><th>will do</th></tr><tr><td>bili (buy)</td><td>bumili</td><td>bumibili</td><td>bibili</td></tr><tr><td>alis (leave)</td><td>umalis</td><td>umaalis</td><td>aalis</td></tr><tr><td>tawag (call)</td><td>tumawag</td><td>tumatawag</td><td>tatawag</td></tr></table>`,
+items: `Bumili ako ng tinapay. | I bought bread.
+Bumibili ako ng tinapay. | I'm buying bread.
+Bibili ako ng tinapay. | I'll buy bread.
+Sumulat siya ng liham. | She wrote a letter.
+Tumatakbo siya tuwing umaga. | He runs every morning.
+Tatawag ako mamaya. | I'll call later.
+Umalis na sila. | They already left.
+Aalis kami bukas. | We're leaving tomorrow.
+`},
+{t: 'Did, doing, will do: mag-', d: 'nagluto · nagluluto · magluluto', lesson: `<p><b class="tl">mag-</b> verbs: <b class="tl">nag-</b> for "did", <b class="tl">nag-</b> + repeated syllable for "doing", <b class="tl">mag-</b> + repeated syllable for "will do".</p>
+<table><tr><th>Root</th><th>did</th><th>doing</th><th>will do</th></tr><tr><td>luto (cook)</td><td>nagluto</td><td>nagluluto</td><td>magluluto</td></tr><tr><td>aral (study)</td><td>nag-aral</td><td>nag-aaral</td><td>mag-aaral</td></tr></table>`,
+items: `Nagluto si Nanay ng adobo. | Mom cooked adobo.
+Nagluluto siya ngayon. | She's cooking now.
+Magluluto ako mamaya. | I'll cook later.
+Naglaro kami ng basketball. | We played basketball.
+Naglalaba ako tuwing Sabado. | I do the laundry every Saturday.
+Magtatrabaho ako bukas. | I'll work tomorrow.
+Nag-aaral ako ng Tagalog. | I'm studying Tagalog.
+Mag-aaral ako mamayang gabi. | I'll study tonight.
+`},
+{t: 'The thing is the focus: -in', d: 'kinain · kinakain · kakainin', lesson: `<p>When the <b>thing</b> is the focus, use <b class="tl">-in-</b> / <b class="tl">-in</b>. The doer takes <b class="tl">ko, mo, niya</b> or <b class="tl">ni</b>.</p>
+<table><tr><th>Root</th><th>did</th><th>doing</th><th>will do</th></tr><tr><td>kain (eat)</td><td>kinain</td><td>kinakain</td><td>kakainin</td></tr><tr><td>bili (buy)</td><td>binili</td><td>binibili</td><td>bibilhin</td></tr><tr><td>gawa (do)</td><td>ginawa</td><td>ginagawa</td><td>gagawin</td></tr></table>`,
+items: `Kinain ko ang mangga. | I ate the mango.
+Kinakain ko ang mangga. | I'm eating the mango.
+Kakainin ko ang mangga mamaya. | I'll eat the mango later.
+Binili niya ang sapatos. | He bought the shoes.
+Bibilhin ko ito. | I'll buy this.
+Niluto ni Lola ang sinigang. | Grandma cooked the sinigang.
+Ginawa ko na ang assignment ko. | I already did my homework.
+Gagawin ko bukas. | I'll do it tomorrow.
+`},
+{t: 'The person or place: -an', d: 'tinawagan · binuksan · tinulungan', lesson: `<p><b class="tl">-an</b> puts the focus on the <b>person or place</b> the action is done to: <b class="tl">tawag</b> → <b class="tl">tinawagan ko si Ana</b> (I called Ana), <b class="tl">tulong</b> → <b class="tl">tinulungan</b> (helped).</p>`,
+items: `Tinawagan ko si Ana kahapon. | I called Ana yesterday.
+Tatawagan kita mamaya. | I'll call you later.
+Binuksan ko ang pinto. | I opened the door.
+Hinugasan ko ang pinggan. | I washed the dishes.
+Tinulungan niya ako. | She helped me.
+Pinuntahan namin si Lola. | We went to see Grandma.
+Binayaran ko na ang kuryente. | I already paid the electricity bill.
+Tinuruan ako ng kapatid ko. | My sibling taught me.
+`},
+{t: 'Giving & putting: i-', d: 'ibinigay · ilagay · isara', lesson: `<p><b class="tl">i-</b> verbs are for things that get moved, given or put somewhere: <b class="tl">ibinigay</b> (gave), <b class="tl">ilagay</b> (put), <b class="tl">itapon</b> (throw away). For commands, just use <b class="tl">i-</b> + root: <b class="tl">Ilagay mo dito</b>.</p>`,
+items: `Ibinigay ko sa kanya ang regalo. | I gave her the gift.
+Ibibigay ko ito bukas. | I'll give this tomorrow.
+Isinulat ko ang pangalan ko. | I wrote my name.
+Ilagay mo dito. | Put it here.
+Itinapon niya ang basura. | He threw away the trash.
+Iluluto ko ang isda. | I'll cook the fish.
+Ipinakita niya ang litrato. | She showed the photo.
+Isara mo ang pinto. | Close the door.
+`},
+{t: 'Can & managed to', d: 'makapunta · nakita · kaya', lesson: `<p><b class="tl">maka-</b> = can / be able to, <b class="tl">naka-</b> = managed to. With a thing as focus: <b class="tl">makita</b> (can see), <b class="tl">nakita</b> (saw / found). <b class="tl">Kaya</b> = can manage it.</p>`,
+items: `Nakapunta ako sa Boracay. | I got to go to Boracay.
+Makakapunta ka ba bukas? | Can you come tomorrow?
+Hindi ako makatulog. | I can't sleep.
+Nakatulog ka ba? | Did you manage to sleep?
+Hindi ko makita ang susi. | I can't find the key.
+Nakita ko na! | I found it!
+Naiintindihan mo ba? | Do you understand?
+Kaya mo ba? | Can you manage?
+`},
+{t: 'Just did it', d: 'kakakain ko lang', lesson: `<p>"Just did" = <b class="tl">ka-</b> + repeated first syllable + root, and usually <b class="tl">lang</b>: <b class="tl">kain</b> → <b class="tl">kakakain ko lang</b> (I just ate). The doer takes <b class="tl">ko, mo, niya</b>.</p>`,
+items: `Kakakain ko lang. | I just ate.
+Kararating lang niya. ~ Kadarating lang niya. | She just arrived.
+Kagigising ko lang. | I just woke up.
+Kaaalis lang nila. | They just left.
+Kauuwi ko lang. ~ Kakauwi ko lang. | I just got home.
+Katatapos ko lang. ~ Kakatapos ko lang. | I just finished.
+Kabibili ko lang nito. ~ Kakabili ko lang nito. | I just bought this.
+Kaliligo ko lang. ~ Kakaligo ko lang. | I just showered.
+`},
+{t: 'Commands & let\'s', d: 'Kumain ka · Tara · Huwag', items: `Kumain ka na. | Go eat now.
+Umupo ka. ~ Upo ka. | Sit down.
+Tara, kain tayo! ~ Tara, kumain tayo! | Come on, let's eat!
+Tayo na! | Let's go!
+Huwag kang umiyak. | Don't cry.
+Huwag mong galawin iyan. ~ Huwag mong galawin 'yan. | Don't touch that.
+Bilisan mo! | Hurry up!
+Sandali lang. | Wait a moment.
+`},
+]});
+
+TL_COURSES.push({id: 'natural', title: 'Sound Natural', icon: 'wave', color: '#D35400', kind: 's',
+desc: 'na, pa, lang, naman, kasi, sana, pala — the words that make it sound real.',
+long: 'Small words carry a lot of feeling in Tagalog. Learn already/still, just/too, because/if, hopes and maybes, "oh, so that\'s it", everyday reactions, Taglish and respectful speech.',
+units: [
+{t: 'Already & still', d: 'na · pa', lesson: `<p><b class="tl">na</b> = already / now. <b class="tl">pa</b> = still / yet / more. <b class="tl">Tapos na</b> = done. <b class="tl">Hindi pa</b> = not yet. <b class="tl">Isa pa</b> = one more.</p>`,
+items: `Tapos na ako. | I'm done.
+Hindi pa ako tapos. | I'm not done yet.
+Gising ka pa? | Are you still awake?
+Tulog na siya. | He's already asleep.
+Ayoko na. | I don't want any more.
+Isa pa! | One more!
+Wala na. | There's none left.
+Mayroon pa? ~ Meron pa? | Is there more?
+`},
+{t: 'Just, too, though', d: 'lang · rin · naman', lesson: `<p><b class="tl">lang</b> = just / only. <b class="tl">din / rin</b> = also, too (<b class="tl">rin</b> after a vowel). <b class="tl">naman</b> softens a sentence or adds "though / on the other hand".</p>`,
+items: `Tubig lang po. | Just water, please.
+Ako rin. ~ Ako din. | Me too.
+Ikaw naman. | Your turn.
+Ganoon din ako. ~ Ganun din ako. | Same with me.
+Biro lang! | Just kidding!
+Okay lang. | It's fine.
+Mabait naman siya. | She's nice, though.
+Sige na nga. | Oh, fine then.
+`},
+{t: 'Because & if', d: 'kasi · dahil · kung · kapag', items: `Bakit ka na-late? | Why were you late?
+Kasi traffic. | Because of the traffic.
+Hindi ako sumama kasi pagod ako. | I didn't come along because I was tired.
+Walang pasok dahil sa ulan. | There's no school because of the rain.
+Kung gusto mo, sumama ka. | If you want, come along.
+Kung umulan, sa bahay na lang tayo. | If it rains, let's just stay home.
+Kung ako sa iyo, matutulog na ako. ~ Kung ako sa 'yo, matutulog na ako. | If I were you, I'd go to sleep.
+Kapag may oras ako, tatawagan kita. | When I have time, I'll call you.
+`},
+{t: 'Hopes & maybes', d: 'sana · baka · siguro · yata', items: `Sana umaraw bukas. | I hope it's sunny tomorrow.
+Sana makapasa ako. | I hope I pass.
+Baka umulan mamaya. | It might rain later.
+Baka hindi siya dumating. | He might not come.
+Siguro nasa bahay siya. | Maybe she's at home.
+Umalis na yata sila. | I think they've already left.
+Sana all! | Lucky you! | Taglish slang: "I wish that happened to all of us."
+Bahala na. | Come what may.
+`},
+{t: 'Oh! So that\'s why!', d: 'pala · daw · kaya pala', lesson: `<p><b class="tl">pala</b> = "oh, I just realised". <b class="tl">daw / raw</b> = "they say / he said" (<b class="tl">raw</b> after a vowel). <b class="tl">Kaya pala!</b> = "So that's why!"</p>`,
+items: `Ikaw pala! | Oh, it's you!
+Ganoon pala. ~ Ganun pala. | Oh, so that's how it is.
+Uuwi raw siya. ~ Uuwi daw siya. | He said he's going home.
+Masarap daw dito. | They say it's good here.
+Kaya pala! | So that's why!
+Talaga? | Really?
+Totoo ba? | Is it true?
+Hindi nga? | No way, seriously?
+`},
+{t: 'Reactions', d: 'Grabe! Sayang! Hala!', items: `Grabe! | Wow, that's intense!
+Sayang! | What a waste! Too bad!
+Ang kulit mo! | You're so annoying! | Usually playful.
+Ay naku! | Oh my!
+Ano ba! | Come on! Stop it!
+Ang cute! | So cute!
+Galing! | Awesome!
+Hala! | Uh-oh! Oh no!
+`},
+{t: 'Taglish', d: 'English verbs, Tagalog style', lesson: `<p>People mix English into Tagalog all the time. English verbs take Tagalog endings: <b class="tl">mag-shower</b> (will shower), <b class="tl">nag-text</b> (texted), <b class="tl">na-late</b> (was late), <b class="tl">i-check</b> (check it).</p>`,
+items: `Na-late ako. | I was late.
+Mag-shower muna ako. | I'll shower first.
+Nag-text ako sa iyo. ~ Nag-text ako sa 'yo. | I texted you.
+I-check mo muna. | Check it first.
+Nag-enjoy ka ba? | Did you enjoy it?
+Sobrang busy ko ngayon. | I'm super busy right now.
+Mag-break muna tayo. | Let's take a break first.
+Na-miss kita. | I missed you.
+`},
+{t: 'Respectful speech', d: 'po, opo, kayo', lesson: `<p>With older people, strangers and customers, add <b class="tl">po</b>, say <b class="tl">opo</b> for yes, and use <b class="tl">kayo / ninyo / inyo</b> instead of <b class="tl">ka / mo / iyo</b>.</p>`,
+items: `Opo, Lola. | Yes, Grandma. | Opo is the respectful yes.
+Kayo po ba si Ginang Santos? | Are you Mrs. Santos?
+Pasok po kayo. | Please come in.
+Maupo po kayo. ~ Upo po kayo. | Please sit down.
+Ano po ang pangalan ninyo? | What's your name?
+Salamat po sa inyo. | Thank you very much.
+Ingat po kayo. | Take care.
+Paalam po. | Goodbye.
+`},
+]});
+
+TL_COURSES.push({id: 'conv2', title: 'More Conversations', icon: 'chats', color: '#B03A8A', kind: 'd',
+desc: 'Grab rides, texting, dates, Lola, job interviews and Christmas.',
+long: 'More everyday mini-dialogues. Listen to the whole conversation, learn each line, then build and say the lines yourself.',
+units: [
+{t: 'Waiting for a Grab', d: 'Finding your driver', items: `A: Hello po, nasaan na po kayo? | Hello, where are you now?
+B: Malapit na po ako. Nasaan po kayo? | I'm almost there. Where are you?
+A: Nandito po ako sa harap ng botika. | I'm in front of the pharmacy.
+B: Sige po, dalawang minuto na lang. | Okay, just two more minutes.
+A: Kuya, sa Makati po tayo, di ba? | We're going to Makati, right?
+B: Opo. Medyo traffic po sa EDSA. | Yes. There's a bit of traffic on EDSA.
+A: Okay lang po, hindi ako nagmamadali. | That's okay, I'm not in a hurry.
+B: Nandito na po tayo. Salamat po! | We're here. Thank you!
+`},
+{t: 'Texting a friend', d: 'Making plans', items: `A: Uy, gising ka pa? | Hey, are you still awake?
+B: Oo, bakit? | Yeah, why?
+A: Kain tayo bukas? | Want to eat out tomorrow?
+B: Sige! Saan? | Sure! Where?
+A: Sa bagong ramen place malapit sa school. | At the new ramen place near school.
+B: Anong oras? | What time?
+A: Mga alas-dose. Libre kita. | Around twelve. My treat.
+B: Ayos! Kita tayo bukas. | Nice! See you tomorrow.
+`},
+{t: 'Running late', d: 'Stuck in traffic', items: `A: Nasaan ka na? Kanina pa ako naghihintay. | Where are you? I've been waiting a while.
+B: Sorry! Na-traffic ako. | Sorry! I got stuck in traffic.
+A: Ilang minuto pa? | How many more minutes?
+B: Mga sampung minuto pa. | About ten more minutes.
+A: Sige, mag-order na lang ako ng kape. | Okay, I'll just order a coffee.
+B: Ako na ang magbabayad. | I'll pay.
+A: Dapat lang! | You'd better!
+B: Sige na nga. Malapit na ako. | Alright, alright. I'm almost there.
+`},
+{t: 'A first date', d: 'Compliments and plans', items: `A: Ang ganda mo ngayon. | You look beautiful today.
+B: Salamat! Ang pogi mo rin. | Thanks! You look handsome too.
+A: Ano ang gusto mong kainin? | What do you want to eat?
+B: Ikaw ang bahala. | It's up to you.
+A: Pizza na lang tayo? | Shall we just get pizza?
+B: Sige, gusto ko iyan. | Sure, I like that.
+A: Masaya ako na lumabas tayo. | I'm happy we went out.
+B: Ako rin. Ulitin natin? | Me too. Let's do it again?
+`},
+{t: 'Video call with Lola', d: 'Talking to Grandma', items: `A: Hello po, Lola! Kumusta po kayo? | Hello, Grandma! How are you?
+B: Mabuti naman, apo. Kumain ka na ba? | I'm fine, dear. Have you eaten?
+A: Opo, kumain na po ako. | Yes, I've eaten.
+B: Ang payat mo! Kumain ka nang marami. | You're so thin! Eat a lot.
+A: Opo. Kayo po, umiinom po ba kayo ng gamot? | Yes. And you, are you taking your medicine?
+B: Oo naman. Kailan ka uuwi? | Of course. When are you coming home?
+A: Sa Disyembre po, para sa Pasko. | In December, for Christmas.
+B: Hihintayin kita. Mahal kita, apo. | I'll wait for you. I love you, dear.
+`},
+{t: 'Returning something', d: 'At the mall', items: `A: Magandang hapon po. Gusto ko pong ibalik ito. | Good afternoon. I'd like to return this.
+B: Ano po ang problema? | What's the problem?
+A: Masyado pong maliit. | It's too small.
+B: May resibo po ba kayo? | Do you have the receipt?
+A: Opo, heto po. | Yes, here it is.
+B: Mayroon po kaming mas malaki. | We have a bigger one.
+A: Sige po, iyon na lang. | Okay, I'll take that one instead.
+B: Heto po. Salamat po! | Here you go. Thank you!
+`},
+{t: 'Job interview', d: 'Introducing yourself at work', items: `A: Magandang umaga po. Upo po kayo. | Good morning. Please have a seat.
+B: Salamat po. | Thank you.
+A: Puwede po bang magpakilala kayo? | Could you introduce yourself?
+B: Ako po si Mark. Dalawang taon po akong nagtrabaho sa call center. | I'm Mark. I worked at a call centre for two years.
+A: Bakit po gusto ninyong magtrabaho dito? | Why do you want to work here?
+B: Gusto ko pong matuto at umasenso. | I want to learn and get ahead.
+A: Kailan po kayo puwedeng magsimula? | When can you start?
+B: Puwede na po ako sa Lunes. | I can start on Monday.
+`},
+{t: 'Christmas with family', d: 'Noche Buena and gifts', items: `A: Maligayang Pasko, Ninang! | Merry Christmas, Godmother!
+B: Maligayang Pasko rin! Ang laki mo na! | Merry Christmas to you too! You've grown so much!
+A: Mano po, Ninang. | (Takes her hand in respect) Godmother.
+B: Kaawaan ka ng Diyos. | God bless you.
+A: Ang dami pong handa! | There's so much food!
+B: Oo, may lechon at hamon. Kumain ka na. | Yes, there's lechon and ham. Go eat.
+A: Ninang, nasaan po ang regalo ko? | Godmother, where's my present?
+B: Ikaw talaga! Heto o. | Oh, you! Here you go.
+`},
+]});
+
 // ================= TAGALOG: learning order =================
 // Easy, common, concrete words first; grammar particles later next to the Sentence Builder.
 // Every unit keeps a stable id (its original position) so saved progress survives reordering.
 (function(){
-  const want = ['core', 'pron', 'gram', 'phr', 'conv', 'core2', 'core3', 'core4', 'core5'];
+  const want = ['core', 'pron', 'phr', 'real', 'gram', 'verbs', 'natural', 'conv', 'conv2', 'core2', 'core3', 'core4', 'core5'];
   TL_COURSES.sort((a, b) => (want.indexOf(a.id) + 1 || 99) - (want.indexOf(b.id) + 1 || 99));
   const core = TL_COURSES.find(c => c.id === 'core'); if (!core) return;
   core.units.forEach((u, i) => { if (u.sid == null) u.sid = i; });
@@ -3511,7 +3865,7 @@ JA_COURSES.push({id: 'hira', title: 'Hiragana', icon: 'wave', color: '#D6336C', 
 ろ | ro | | いろ | iro — colour
 りんご | apple | 🍎
 くるま | car | 🚗
-そら | sky | 🌌`},
+そら | sky | 🌤️`},
 {t: 'が・ざ', e: '🔑', d: 'Two dots (゛) make sounds voiced: k→g, s→z', lesson: `<p>Two little marks <b class="tl">゛</b> turn a sound "voiced": か→が (ka→ga), さ→ざ (sa→za). じ is "ji".</p>`, items: `が | ga | | がっこう | gakkou — school
 ぎ | gi | | かぎ | kagi — key
 ぐ | gu | | ぐあい | guai — condition
@@ -3527,9 +3881,9 @@ JA_COURSES.push({id: 'hira', title: 'Hiragana', icon: 'wave', color: '#D6336C', 
 ぞう | elephant | 🐘`},
 {t: 'だ・ば・ぱ', e: '🐷', d: 't→d, h→b, and the circle (゜) h→p', items: `だ | da | | だれ | dare — who
 で | de | | でんわ | denwa — phone
-ど | do | | まど | mado — window
+ど | do | | どうぶつ | doubutsu — animal
 ば | ba | | ばしょ | basho — place
-び | bi | | びょういん | byouin — hospital
+び | bi | | びじゅつ | bijutsu — art
 ぶ | bu | | ぶた | buta — pig
 べ | be | | たべる | taberu — eat
 ぼ | bo | | ぼうし | boushi — hat
@@ -3549,7 +3903,7 @@ JA_COURSES.push({id: 'hira', title: 'Hiragana', icon: 'wave', color: '#D6336C', 
 じゅ | ju | | じゅぎょう | jugyou — class
 しゃしん | photo | 📷
 おちゃ | tea | 🍵
-きって | stamp | ✉️
+きって | stamp | 📮
 がっこう | school | 🏫`},
 {t: 'More blends・long vowels', e: '🥒', d: 'kyu, shu, cho, nya, ja… and long sounds', lesson: `<p>Any い-column letter can take a small <b class="tl">ゃ ゅ ょ</b>: ひゃ = <b>hya</b>, りょ = <b>ryo</b>, じゃ = <b>ja</b>. Long vowels are written out: おかあさん (o-<b>kaa</b>-san), くうき, and <b class="tl">えい / おう</b> are said as a long e and o: せんせい (sen-<b>see</b>), がっこう (gak-<b>koo</b>).</p>`, items: `きゅ | kyu | | きゅうり | kyuuri — cucumber
 しゅ | shu | | しゅくだい | shukudai — homework
@@ -3636,7 +3990,7 @@ JA_COURSES.push({id: 'kata', title: 'Katakana', icon: 'wave', color: '#0B8F8F', 
 ゴ | go | | ゴルフ | gorufu — golf
 ザ | za | | ピザ | piza — pizza
 ジ | ji | | ジム | jimu — gym
-ズ | zu | | チーズ | chiizu — cheese
+ズ | zu | | ズボン | zubon — trousers
 ゼ | ze | | ゼロ | zero — zero
 ゾ | zo | | ゾンビ | zonbi — zombie
 ギター | guitar | 🎸
@@ -3732,20 +4086,20 @@ JA_COURSES.push({id: 'jcore', title: 'Core Words', icon: 'abc', color: '#1446C8'
 父[ちち] | (my) father | 👨‍🦱 | 父[ちち]は会社員[かいしゃいん]です。 | My father is an office worker. | Someone else's father: お父[とう]さん.
 兄[あに] | (my) older brother | 🧑 | 兄[あに]は東京[とうきょう]に住[す]んでいます。 | My older brother lives in Tokyo.
 姉[あね] | (my) older sister | 👩‍🦰 | 姉[あね]は先生[せんせい]です。 | My older sister is a teacher.
-弟[おとうと] | younger brother | 👦 | 弟[おとうと]はゲームが好[す]きです。 | My little brother likes games.
-妹[いもうと] | younger sister | 👧 | 妹[いもうと]は十歳[じゅっさい]です。 | My little sister is ten.
+弟[おとうと] | (my) younger brother | 👦 | 弟[おとうと]はゲームが好[す]きです。 | My little brother likes games.
+妹[いもうと] | (my) younger sister | 👧 | 妹[いもうと]は十歳[じゅっさい]です。 | My little sister is ten.
 赤[あか]ちゃん | baby | 👶 | 赤[あか]ちゃんが寝[ね]ています。 | The baby is sleeping.
 おじいさん | grandfather; old man | 👴 | おじいさんは元気[げんき]です。 | Grandpa is well.
 おばあさん | grandmother; old woman | 👵 | おばあさんの家[いえ]に行[い]きます。 | I'm going to Grandma's house.`},
 {t: 'Numbers 1–10', e: '🔢', d: 'いち, に, さん…', items: `一[いち] | one | 1️⃣ | 一[いち]、二[に]、三[さん]！ | One, two, three!
 二[に] | two | 2️⃣ | 二[に]時[じ]に会[あ]いましょう。 | Let's meet at two.
 三[さん] | three | 3️⃣ | 三[さん]年[ねん]前[まえ] | three years ago
-四[よん] | four | 4️⃣ | 四[よん]人[にん]で行[い]きます。 | Four of us will go. | Also し, but よん is safer (し sounds like "death").
+四[よん] / 四[し] | four | 4️⃣ | 四[よん]人[にん]で行[い]きます。 | Four of us will go. | Also し, but よん is safer (し sounds like "death").
 五[ご] | five | 5️⃣ | 五[ご]分[ふん]待[ま]ってください。 | Please wait five minutes.
 六[ろく] | six | 6️⃣ | 六[ろく]時[じ]に起[お]きます。 | I get up at six.
-七[なな] | seven | 7️⃣ | 七[なな]月[がつ]は暑[あつ]いです。 | July is hot. | Also しち.
-八[はち] | eight | 8️⃣ | 八[はち]百[ひゃく]円[えん]です。 | It's 800 yen.
-九[きゅう] | nine | 9️⃣ | 九[く]時[じ]に寝[ね]ます。 | I go to bed at nine. | Also く (as in 9 o'clock).
+七[なな] / 七[しち] | seven | 7️⃣ | 七[なな]月[がつ]は暑[あつ]いです。 | July is hot. | Also しち.
+八[はち] | eight | 8️⃣ | 八[はっ]百[ぴゃく]円[えん]です。 | It's 800 yen.
+九[きゅう] / 九[く] | nine | 9️⃣ | 九[く]時[じ]に寝[ね]ます。 | I go to bed at nine. | Also く (as in 9 o'clock).
 十[じゅう] | ten | 🔟 | 十[じゅう]円[えん]しかありません。 | I only have ten yen.`},
 {t: 'Money & counting', e: '💴', d: 'hundred, thousand, yen, how much', items: `百[ひゃく] | hundred | 💯 | 百[ひゃく]円[えん]ショップ | 100-yen shop
 千[せん] | thousand | 🔢 | 千[せん]円[えん]です。 | It's 1,000 yen.
@@ -3828,7 +4182,7 @@ JA_COURSES.push({id: 'jcore', title: 'Core Words', icon: 'abc', color: '#1446C8'
 多[おお]い | many; a lot | 👥 | 人[ひと]が多[おお]いですね。 | There are a lot of people.
 可愛[かわい]い | cute | 🥰 | この猫[ねこ]、可愛[かわい]い！ | This cat is so cute!`},
 {t: 'Describing: な-words', e: '❤️', d: 'like, quiet, famous, OK', lesson: `<p>Some describing words need <b class="tl">な</b> before a noun: 静か<b>な</b>部屋 = a quiet room. At the end of a sentence just add です.</p>`, items: `好[す]き | liked; to like | ❤️ | 猫[ねこ]が好[す]きです。 | I like cats.
-嫌[きら]い | disliked; to hate | 💔 | 野菜[やさい]が嫌[きら]いです。 | I don't like vegetables.
+嫌[きら]い | dislike; hate | 💔 | 野菜[やさい]が嫌[きら]いです。 | I don't like vegetables.
 元気[げんき] | well; energetic | 💪 | お元気[げんき]ですか。 | How are you?
 静[しず]か | quiet | 🤫 | 静[しず]かな町[まち]です。 | It's a quiet town.
 有名[ゆうめい] | famous | 🌟 | 有名[ゆうめい]なお寺[てら]です。 | It's a famous temple.
@@ -3859,7 +4213,7 @@ JA_COURSES.push({id: 'jcore', title: 'Core Words', icon: 'abc', color: '#1446C8'
 こちら | this way; this person | 🙌 | こちらは田中[たなか]さんです。 | This is Mr Tanaka.`},
 {t: 'Food & drink', e: '🍚', d: 'rice, water, meat, fish', items: `ご飯[はん] | rice; meal | 🍚 | ご飯[はん]を食[た]べましたか。 | Have you eaten?
 水[みず] | water | 💧 | 水[みず]をください。 | Water, please.
-お茶[ちゃ] | (green) tea | 🍵 | お茶[ちゃ]はいかがですか。 | Would you like some tea?
+お茶[ちゃ] | tea; green tea | 🍵 | お茶[ちゃ]はいかがですか。 | Would you like some tea?
 肉[にく] | meat | 🥩 | 肉[にく]が好[す]きです。 | I like meat.
 魚[さかな] | fish | 🐟 | 魚[さかな]を焼[や]きます。 | I grill fish.
 野菜[やさい] | vegetables | 🥦 | 野菜[やさい]を食[た]べてください。 | Please eat your vegetables.
@@ -3892,7 +4246,7 @@ JA_COURSES.push({id: 'jcore', title: 'Core Words', icon: 'abc', color: '#1446C8'
 目[め] | eye | 👁️ | 目[め]が青[あお]いですね。 | You have blue eyes.
 耳[みみ] | ear | 👂 | 耳[みみ]が痛[いた]いです。 | My ear hurts.
 口[くち] | mouth | 👄 | 口[くち]を開[あ]けてください。 | Please open your mouth.
-鼻[はな] | nose | 👃 | 鼻[はな]が高[たか]いです。 | He has a high nose.
+鼻[はな] | nose | 👃 | 鼻[はな]が詰[つ]まっています。 | My nose is blocked.
 手[て] | hand | ✋ | 手[て]を洗[あら]ってください。 | Please wash your hands.
 足[あし] | foot; leg | 🦶 | 足[あし]が疲[つか]れました。 | My legs are tired.
 歯[は] | tooth | 🦷 | 歯[は]を磨[みが]きます。 | I brush my teeth.
@@ -3971,7 +4325,7 @@ JA_COURSES.push({id: 'jcore', title: 'Core Words', icon: 'abc', color: '#1446C8'
 悲[かな]しい | sad | 😢 | 悲[かな]しい映画[えいが]でした。 | It was a sad movie.
 怖[こわ]い | scary; scared | 😨 | 犬[いぬ]が怖[こわ]いです。 | I'm scared of dogs.
 眠[ねむ]い | sleepy | 😪 | 眠[ねむ]いです。 | I'm sleepy.
-疲[つか]れた | tired | 😩 | 今日[きょう]は疲[つか]れた。 | I'm tired today.
+疲[つか]れた | tired | 😩 | 今日[きょう]は疲[つか]れました。 | I'm tired today.
 痛[いた]い | painful; it hurts | 🤕 | お腹[なか]が痛[いた]いです。 | My stomach hurts.
 面白[おもしろ]い | interesting; funny | 😂 | この漫画[まんが]は面白[おもしろ]い！ | This manga is funny!
 つまらない | boring | 🥱 | 授業[じゅぎょう]がつまらない。 | The class is boring.
@@ -3981,7 +4335,7 @@ JA_COURSES.push({id: 'jcore', title: 'Core Words', icon: 'abc', color: '#1446C8'
 夏[なつ] | summer | 🏖️ | 夏[なつ]休[やす]みはいつからですか。 | When does summer break start?
 秋[あき] | autumn | 🍁 | 秋[あき]が一番[いちばん]好[す]きです。 | I like autumn best.
 冬[ふゆ] | winter | ⛄ | 冬[ふゆ]は雪[ゆき]が降[ふ]ります。 | It snows in winter.
-年[とし] | year; age | 🎆 | 一年[いちねん]は十二[じゅうに]か月[げつ]です。 | A year has twelve months. | Also ねん, as in 2026年[ねん].
+年[とし] | year; age | 📅 | 一年[いちねん]は十二[じゅうに]か月[げつ]です。 | A year has twelve months. | Also ねん, as in 2026年[ねん].
 月[つき] | moon; month | 🌙 | 月[つき]が綺麗[きれい]ですね。 | The moon is beautiful tonight.
 誕生日[たんじょうび] | birthday | 🎂 | 誕生日[たんじょうび]おめでとう！ | Happy birthday!
 休[やす]み | holiday; day off | 🌴 | 明日[あした]は休[やす]みです。 | Tomorrow is a day off.
@@ -4076,7 +4430,7 @@ JA_COURSES.push({id: 'jgram', title: 'Sentence Builder', icon: 'blocks', color: 
 部屋[へや] に 誰[だれ] も いません。 | There's nobody in the room.
 トイレ は 二階[にかい] に あります。 | The toilet is on the second floor.
 猫[ねこ] が 二匹[にひき] います。 | There are two cats.`},
-{t: 'Describing things', d: 'い and な adjectives', lesson: `<p>い-adjectives go straight before nouns: <b class="tl">高い時計</b>. な-adjectives need な: <b class="tl">静かな町</b>. Not: い → <b class="tl">くない</b>.</p>`, items: `この ラーメン は おいしい です。 | This ramen is delicious.
+{t: 'Describing things', d: 'い and な adjectives', lesson: `<p>い-adjectives go straight before nouns: <b class="tl">高い時計</b>. な-adjectives need な: <b class="tl">静かな町</b>. Negative: drop the い and add <b class="tl">くない</b> (高い → 高くない).</p>`, items: `この ラーメン は おいしい です。 | This ramen is delicious.
 今日[きょう] は 寒[さむ]い です。 | It's cold today.
 高[たか]い 時計[とけい] です ね。 | That's an expensive watch.
 静[しず]か な 町[まち] です。 | It's a quiet town.
@@ -4111,7 +4465,7 @@ JA_COURSES.push({id: 'jgram', title: 'Sentence Builder', icon: 'blocks', color: 
 ]});
 
 JA_COURSES.push({id: 'jphr', title: 'Everyday Phrases', icon: 'chat', color: '#E07A00', kind: 's', desc: 'Ready-made phrases for real situations', units: [
-{t: 'Polite basics', d: 'Phrases you hear every day', items: `いただきます。 | (said before eating) | Literally "I humbly receive".
+{t: 'Polite basics', d: 'Phrases you hear every day', items: `いただきます。 | Let's eat. | Said before a meal. Literally "I humbly receive".
 ごちそうさま でした。 | Thank you for the meal. | Said after eating.
 お願[ねが]い します。 | Please. | When asking for something.
 どうぞ。 | Here you go. / Go ahead.
@@ -4214,7 +4568,7 @@ B: カード で 払[はら]えます か。 | Can I pay by card?`},
 B: この 道[みち] を まっすぐ 行[い]って ください。 | Go straight down this road.
 A: 遠[とお]い です か。 | Is it far?
 B: いいえ、 歩[ある]いて 五[ご]分[ふん] ぐらい です。 | No, about five minutes on foot.
-A: 信号[しんごう] を 右[みぎ] です か。 | Right at the traffic light?
+A: 信号[しんごう] を 右[みぎ] に 曲[ま]がります か。 | Do I turn right at the traffic light?
 B: はい、 そう です。 | Yes, that's right.
 A: ありがとう ございます。 | Thank you very much.
 B: いいえ、 気[き] を つけて。 | No problem, take care.`},
@@ -4240,6 +4594,7 @@ A: こちら へ どうぞ。 | This way, please.
 B: おすすめ は 何[なん] です か。 | What do you recommend?
 A: ラーメン が 人気[にんき] です。 | The ramen is popular.
 B: じゃあ、 ラーメン を 二[ふた]つ ください。 | Then two ramen, please.
+A: かしこまりました。 | Certainly.
 B: お会計[かいけい] お願[ねが]い します。 | The bill, please.
 A: 二千[にせん]円[えん] に なります。 | That comes to 2,000 yen.`},
 {t: 'At the station', d: 'Buying a ticket', items: `A: すみません、 京都[きょうと] まで いくら です か。 | Excuse me, how much is it to Kyoto?
@@ -4375,10 +4730,10 @@ JA_COURSES.push({id: 'jcore2', title: 'Core Words 2', icon: 'abc', color: '#0B7A
 {t: 'Body 2', e: '💪', d: 'neck, shoulder, finger, voice', items: `首[くび] | neck | 🦒 | 首[くび]が痛[いた]いです。 | My neck hurts.
 肩[かた] | shoulder | 🤷 | 肩[かた]が凝[こ]っています。 | My shoulders are stiff.
 背中[せなか] | back | 🔙 | 背中[せなか]がかゆいです。 | My back is itchy.
-お腹[なか] | stomach; belly | 🤰 | お腹[なか]が空[す]きました。 | I'm hungry.
+お腹[なか] | stomach; belly | 🍽️ | お腹[なか]が空[す]きました。 | I'm hungry.
 指[ゆび] | finger | ☝️ | 指[ゆび]を切[き]りました。 | I cut my finger.
 髪[かみ] | hair | 💇 | 髪[かみ]を切[き]りました。 | I got a haircut.
-喉[のど] | throat | 🗣️ | 喉[のど]が渇[かわ]きました。 | I'm thirsty.
+喉[のど] | throat | 🥤 | 喉[のど]が渇[かわ]きました。 | I'm thirsty.
 声[こえ] | voice | 🎤 | 大[おお]きい声[こえ]で話[はな]してください。 | Please speak in a loud voice.
 力[ちから] | strength; power | 💪 | 力[ちから]が強[つよ]いですね。 | You're strong!
 血[ち] | blood | 🩸 | 血[ち]が出[で]ています。 | It's bleeding.`},
@@ -4386,7 +4741,7 @@ JA_COURSES.push({id: 'jcore2', title: 'Core Words 2', icon: 'abc', color: '#0B7A
 辞書[じしょ] | dictionary | 📖 | 辞書[じしょ]で調[しら]べます。 | I look it up in a dictionary.
 教科書[きょうかしょ] | textbook | 📘 | 教科書[きょうかしょ]の十[じゅう]ページを開[あ]けてください。 | Please open the textbook to page ten.
 意味[いみ] | meaning | ❓ | この言葉[ことば]の意味[いみ]は何[なん]ですか。 | What does this word mean?
-漢字[かんじ] | kanji (Chinese characters) | 🈶 | 漢字[かんじ]は難[むずか]しいです。 | Kanji are difficult.
+漢字[かんじ] | kanji (Chinese characters) |  | 漢字[かんじ]は難[むずか]しいです。 | Kanji are difficult.
 文[ぶん] | sentence | ✍️ | 文[ぶん]を作[つく]ってください。 | Please make a sentence.
 問題[もんだい] | problem; question | 🧩 | 問題[もんだい]ありません。 | No problem.
 説明[せつめい] | explanation | 🧑‍🏫 | もう一度[いちど]説明[せつめい]してください。 | Please explain once more.
@@ -4400,7 +4755,7 @@ JA_COURSES.push({id: 'jcore2', title: 'Core Words 2', icon: 'abc', color: '#0B7A
 約束[やくそく] | promise; appointment | 🤙 | 約束[やくそく]を守[まも]ります。 | I keep my promises.
 用事[ようじ] | errand; something to do | 📋 | 今日[きょう]は用事[ようじ]があります。 | I have something to do today.
 書類[しょるい] | documents | 📄 | 書類[しょるい]を出[だ]してください。 | Please hand in the documents.
-残業[ざんぎょう] | overtime | 🌚 | 今日[きょう]は残業[ざんぎょう]します。 | I'm working overtime today.
+残業[ざんぎょう] | overtime | 🌃 | 今日[きょう]は残業[ざんぎょう]します。 | I'm working overtime today.
 経験[けいけん] | experience | 📈 | いい経験[けいけん]になりました。 | It was a good experience.`},
 {t: 'Weather & nature 2', e: '🌀', d: 'cloudy, typhoon, forest, season', items: `季節[きせつ] | season | 🍂 | 一番[いちばん]好[す]きな季節[きせつ]は秋[あき]です。 | My favourite season is autumn.
 気温[きおん] | temperature (air) | 🌡️ | 今日[きょう]の気温[きおん]は三十度[さんじゅうど]です。 | It's thirty degrees today.
@@ -4508,7 +4863,7 @@ JA_COURSES.push({id: 'jlpt5', title: 'JLPT N5 Words', icon: 'abc', color: '#2F9E
 橋[はし] | bridge
 番号[ばんごう] | number; series of digits`},
 {t: 'N5 · Set 5', d: '一日, かぶる, カメラ', items: `一日[いちにち] | one day (duration)
-かぶる | to wear; to put on (e.g.; a hat on the head)
+かぶる | to wear; to put on (a hat on the head)
 カメラ | camera
 四[よっ]つ | four things
 大使館[たいしかん] | embassy
@@ -4555,9 +4910,9 @@ JA_COURSES.push({id: 'jlpt5', title: 'JLPT N5 Words', icon: 'abc', color: '#2F9E
 どうぞ | please; kindly; by all means
 晩御飯[ばんごはん] | dinner; evening meal
 赤[あか]い | red
-掛[か]ける | to put on (e.g.; glasses); to hang (e.g.
+掛[か]ける | to put on (glasses); to hang
 小[ちい]さな | small; little`},
-{t: 'N5 · Set 10', d: '差す, お皿, 一昨日', items: `差[さ]す | to raise (stretch out) hands; to raise (e.g.
+{t: 'N5 · Set 10', d: '差す, お皿, 一昨日', items: `差[さ]す | to raise (stretch out) hands; to raise
 お皿[さら] | plate; dish
 一昨日[おととい] | the day before yesterday
 新聞[しんぶん] | newspaper
@@ -4575,7 +4930,7 @@ JA_COURSES.push({id: 'jlpt5', title: 'JLPT N5 Words', icon: 'abc', color: '#2F9E
 登[のぼ]る | to climb
 スポーツ | sport(s)
 結婚[けっこん (する)] | marriage (get married)
-方[かた] | -- honorific form for 人 (ひと) --; way of doing
+方[かた] | person (honorific); way of doing
 背[せい] | (one's) height; stature`},
 {t: 'N5 · Set 12', d: '七つ, 売る, 一緒', items: `七[なな]つ | seven things
 売[う]る | to sell (v.t.)
@@ -4586,7 +4941,7 @@ JA_COURSES.push({id: 'jlpt5', title: 'JLPT N5 Words', icon: 'abc', color: '#2F9E
 段々[だんだん] | gradually; by degrees
 花瓶[かびん] | (flower) vase
 なる | to become
-かける | to dial/call (e.g.; phone); to sit down`},
+かける | to dial/call (phone); to sit down`},
 {t: 'N5 · Set 13', d: '文章, 少ない, 違う', items: `文章[ぶんしょう] | sentence; text
 少[すく]ない | a little; a few
 違[ちが]う | to be different; to differ; wrong
@@ -4642,7 +4997,7 @@ JA_COURSES.push({id: 'jlpt5', title: 'JLPT N5 Words', icon: 'abc', color: '#2F9E
 毎月[まいげつ] | every month; monthly
 大勢[おおぜい] | great number of people
 青[あお]い | blue
-お手洗[てあら]い | toilet; restroom; bathroom (lit.
+お手洗[てあら]い | toilet; restroom; bathroom
 洗濯[せんたく] | washing; laundry
 もしもし | Hello? (used on the phone)
 弾[ひ]く | to play (a string instrument or piano)
@@ -4681,8 +5036,8 @@ JA_COURSES.push({id: 'jlpt5', title: 'JLPT N5 Words', icon: 'abc', color: '#2F9E
 ポスト | mailbox; post; position
 温[ぬる]い | lukewarm
 お父[とう]さん | father (formal)
-やる | to do; to give (to pets; parents
-降[ふ]る | to precipitate; to fall (e.g.; rain
+やる | to do; to give
+降[ふ]る | to precipitate; to fall
 万年筆[まんねんひつ] | fountain pen
 今朝[けさ] | this morning
 廊下[ろうか] | corridor
@@ -4708,7 +5063,7 @@ JA_COURSES.push({id: 'jlpt5', title: 'JLPT N5 Words', icon: 'abc', color: '#2F9E
 ページ | a page
 カップ | cup`},
 {t: 'N5 · Set 25', d: 'こんな, 角, 絵', items: `こんな | such; like this
-角[かど] | corner (e.g.; desk; pavement)
+角[かど] | corner (desk; pavement)
 絵[え] | a painting; a picture; a drawing
 切手[きって] | postal (postage) stamps
 晴[は]れる | to be sunny
@@ -4722,7 +5077,7 @@ JA_COURSES.push({id: 'jlpt5', title: 'JLPT N5 Words', icon: 'abc', color: '#2F9E
 本棚[ほんだな] | bookshelf
 生徒[せいと] | student; pupil
 歌[うた] | a song
-半[はん] | half (e.g.; にじはん / half-past two)
+半[はん] | half (にじはん / half-past two)
 曲[まが]る | to turn; to bend
 白[しろ]い | white
 ない | there isn't; doesn't have
@@ -4748,7 +5103,7 @@ JA_COURSES.push({id: 'jlpt5', title: 'JLPT N5 Words', icon: 'abc', color: '#2F9E
 JA_COURSES.push({id: 'jlpt4', title: 'JLPT N4 Words', icon: 'abc', color: '#1971C2', kind: 'w', jlpt: 4, desc: 'Upper-beginner words — JLPT N4 (504 words)', units: [
 {t: 'N4 · Set 1', d: 'ワープロ, 育てる, 召し上がる', items: `ワープロ | word processor
 育[そだ]てる | to raise (v.t.); to bring up
-召[め]し上[あ]がる | -- honorific form of 食べる (たべる) and 飲む (のむ) --
+召[め]し上[あ]がる | honorific form of 食べる (たべる) and 飲む (のむ)
 貿易[ぼうえき] | trade
 ハンバーグ | hamburger steak
 はっきり | clearly; distinctly
@@ -4766,7 +5121,7 @@ JA_COURSES.push({id: 'jlpt4', title: 'JLPT N4 Words', icon: 'abc', color: '#1971
 伝[つた]える | to convey (a message); to tell; to report
 テキスト | text; text book
 文法[ぶんぽう] | grammar`},
-{t: 'N4 · Set 3', d: 'なさる, 床屋, ガソリンスタンド', items: `なさる | -- honorific expression for する --
+{t: 'N4 · Set 3', d: 'なさる, 床屋, ガソリンスタンド', items: `なさる | honorific expression for する
 床屋[とこや] | barber's (shop)
 ガソリンスタンド | gas station; service station
 漬[つ]ける | to soak; to moisten; to pickle
@@ -4824,10 +5179,10 @@ JA_COURSES.push({id: 'jlpt4', title: 'JLPT N4 Words', icon: 'abc', color: '#1971
 続[つづ]く | to be continued
 市民[しみん] | citizen
 卒業[そつぎょう] | graduation
-いらっしゃる | -- honorific expression for いく; くる; and いる --
+いらっしゃる | honorific expression for いく; くる; and いる
 集[あつ]める | to collect; to gather (v.t.); to assemble`},
 {t: 'N4 · Set 9', d: 'おつり, 致す, 急', items: `おつり | change
-致[いた]す | -- extra-modest expression for する --
+致[いた]す | extra-modest expression for する
 急[きゅう] | urgent; sudden; steep
 そんな | such; like that; that sort of
 子[こ] | child
@@ -4854,7 +5209,7 @@ JA_COURSES.push({id: 'jlpt4', title: 'JLPT N4 Words', icon: 'abc', color: '#1971
 電灯[でんとう] | electric light
 通[とお]り | ~ Street; ~ Avenue
 政治[せいじ] | politics
-おる | -- extra-modest expression for いる --
+おる | extra-modest expression for いる
 亡[な]くなる | to pass away`},
 {t: 'N4 · Set 12', d: '科学, 退院, 点', items: `科学[かがく] | science
 退院[たいいんする] | leaving hospital
@@ -4882,7 +5237,7 @@ JA_COURSES.push({id: 'jlpt4', title: 'JLPT N4 Words', icon: 'abc', color: '#1971
 市[し] | city
 寄[よ]る | to stop by
 うまい | delicious; skillful; fortunate
-申[もう]す | -- extra-modest (humble) expression for 言う (いう) --
+申[もう]す | extra-modest (humble) expression for 言う (いう)
 以内[いない] | within; less (no more) than
 ベル | bell
 下[さ]げる | to lower (v.t.); to hang`},
@@ -5014,7 +5369,7 @@ JA_COURSES.push({id: 'jlpt4', title: 'JLPT N4 Words', icon: 'abc', color: '#1971
 それほど | to that degree; extent
 触[さわ]る | to touch; to feel
 なるべく | if possible; as much as possible
-いただく | -- extra-modest expression for たべる and のむ
+いただく | extra-modest expression for たべる and のむ
 会話[かいわ] | conversation`},
 {t: 'N4 · Set 28', d: '原因, 申し上げる, 気', items: `原因[げんいん] | cause; origin; source
 申[もう]し上[あ]げる | (humble)to say; to tell
@@ -5112,7 +5467,7 @@ JA_COURSES.push({id: 'jlpt4', title: 'JLPT N4 Words', icon: 'abc', color: '#1971
 ご存[ぞん]じ | knowing; acquaintance
 連絡[れんらく] | communication; contact; connection
 用[よう] | errand; task; business (to take care of)
-乗[の]り換[か]える | to transfer (trains); to change (bus; train
+乗[の]り換[か]える | to transfer (trains); to change
 空気[くうき] | air; atmosphere
 おもちゃ | a toy
 表[おもて] | surface; front; outside`},
@@ -5178,7 +5533,7 @@ JA_COURSES.push({id: 'jlpt4', title: 'JLPT N4 Words', icon: 'abc', color: '#1971
 失敗[しっぱい] | failure; mistake`},
 {t: 'N4 · Set 44', d: '特別, 品物, 差し上げる', items: `特別[とくべつ] | special
 品物[しなもの] | goods
-差[さ]し上[あ]げる | -- humble expression for あげる --
+差[さ]し上[あ]げる | humble expression for あげる
 逃[に]げる | to escape; to run away
 男性[だんせい] | man; male
 壊[こわ]す | to break; to break down
@@ -5215,9 +5570,9 @@ JA_COURSES.push({id: 'jlpt4', title: 'JLPT N4 Words', icon: 'abc', color: '#1971
 贈[おく]り物[もの] | a gift; a present
 習慣[しゅうかん] | custom (in reference to culture)
 まず | first (of all); to start with
-熱心[ねっしん] | enthusiasm`},
+熱心[ねっしん] | eager; enthusiastic`},
 {t: 'N4 · Set 48', d: 'タイプ, おっしゃる, 人形', items: `タイプ | type; style
-おっしゃる | -- honorific expression for いう --
+おっしゃる | honorific expression for いう
 人形[にんぎょう] | doll; figure
 隅[すみ] | corner
 時代[じだい] | age; period; epoch
@@ -5300,7 +5655,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 袖[そで] | sleeve
 産[う]む | to give birth (v.t.); to deliver; to produce
 ばったり | (to meet) by chance
-駐車[ちゅうしゃ] | parking (e.g.; car)
+駐車[ちゅうしゃ] | parking (car)
 課[か] | department; division`},
 {t: 'N3 · Set 6', d: '管, 活気, 既に', items: `管[くだ] | pipe; tube
 活気[かっき] | vigor; liveliness; vitality
@@ -5329,7 +5684,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 不正[ふせい] | injustice; unfairness
 進行[しんこう] | advance
 チャンス | chance; opportunity
-端[はし] | end (e.g.; of street); edge
+端[はし] | end (of street); edge
 学者[がくしゃ] | scholar
 慣[な]らす | to accustom`},
 {t: 'N3 · Set 9', d: '一致, スター, 油', items: `一致[いっち] | agreement; conformity
@@ -5338,7 +5693,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 ますます | increasingly (same as もっと); more and more
 震[ふる]える | to shiver; to shake; to quake
 職業[しょくぎょう] | occupation; business
-清[す]む | to clear (e.g.; weather)
+清[す]む | to clear (weather)
 掴[つか]む | to seize; to catch; to grasp
 地下[ちか] | basement; underground
 加減[かげん] | adjustment; addition and subtraction`},
@@ -5392,7 +5747,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 埃[ほこり] | dust
 夜明[よあ]け | dawn; daybreak
 直接[ちょくせつ] | direct; immediate; firsthand`},
-{t: 'N3 · Set 15', d: '散る, 進める, 殻', items: `散[ち]る | to fall; to scatter (e.g.; blossoms)
+{t: 'N3 · Set 15', d: '散る, 進める, 殻', items: `散[ち]る | to fall; to scatter (blossoms)
 進[すす]める | to advance; to promote; to hasten
 殻[から] | shell; husk; hull
 速度[そくど] | speed; velocity; rate
@@ -5467,7 +5822,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 刀[かたな] | sword; saber
 同一[どういつ] | identity; sameness; similarity
 徐々[じょじょ]に | slowly; little by little
-越[こ]す | to go over (e.g.; with audience)
+越[こ]す | to go over (with audience)
 野[の] | field
 順[じゅん] | order; turn
 温暖[おんだん] | warmth
@@ -5476,7 +5831,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 断[た]つ | to sever; to cut off
 上達[じょうたつ] | improvement; advance
 丘[おか] | hill; height
-捜査[そうさ] | search (esp. in criminal investigations
+捜査[そうさ] | search
 世紀[せいき] | century
 換[か]える | to exchange; to interchange; to substitute
 成人[せいじん] | adult
@@ -5528,7 +5883,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 球[きゅう] | globe; sphere; ball
 景気[けいき] | condition; state; business (condition)
 検査[けんさ] | inspection; examination
-刺[さ]す | to sting; to bite (e.g.; bug)
+刺[さ]す | to sting; to bite (bug)
 広告[こうこく] | advertisement
 芽[め] | sprout
 徹夜[てつや] | staying up all night; sleepless night`},
@@ -5572,7 +5927,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 いずれ | where; which; who
 投票[とうひょう] | voting; poll
 恐[おそ]ろしい | terrible; dreadful`},
-{t: 'N3 · Set 33', d: '人生, ブレーキ, 友', items: `人生[じんせい] | (human) life (e.g.; conception to death)
+{t: 'N3 · Set 33', d: '人生, ブレーキ, 友', items: `人生[じんせい] | (human) life (conception to death)
 ブレーキ | a brake
 友[とも] | friend; companion; pal
 思想[しそう] | thought; idea
@@ -5645,7 +6000,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 {t: 'N3 · Set 40', d: 'トラック, 会員, マッサージ', items: `トラック | truck; (running) track
 会員[かいいん] | member; the membership
 マッサージ | massage
-季刊[きかん] | quarterly (e.g.; magazine)
+季刊[きかん] | quarterly (magazine)
 お互[たが]い | mutual; reciprocal; each other
 興奮[こうふん] | excitement; stimulation
 借[か]り | borrowing; debt; loan
@@ -5655,7 +6010,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 {t: 'N3 · Set 41', d: '歩道, 息, 態度', items: `歩道[ほどう] | walkway
 息[いき] | breath
 態度[たいど] | attitude; manner
-埋[う]める | to bury; to fill up; to fill (a seat
+埋[う]める | to bury; to fill up; to fill
 止[よ]す | to cease; to give up
 あちこち | here and there
 満[み]ちる | to be full; to mature
@@ -5915,7 +6270,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 {t: 'N3 · Set 67', d: '製造, 底, 振興', items: `製造[せいぞう] | manufacture; production
 底[そこ] | bottom; sole
 振興[しんこう] | promotion; encouragement
-マスター | bar owner; master (e.g.; arts
+マスター | bar owner; master
 幕[まく] | curtain; act (in play)
 擦[す]る | to rub; to chafe
 大陸[たいりく] | continent
@@ -5983,7 +6338,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 温[あたた]かい | warm
 尊重[そんちょう] | respect; esteem; regard`},
 {t: 'N3 · Set 74', d: '志望, 局, 素', items: `志望[しぼう] | wish; desire; ambition
-局[きょく] | office; bureau; station(TV
+局[きょく] | office; bureau; station
 素[もと] | prime
 炒[いた]める | to stir-fry
 ホーム | platform; home
@@ -6020,7 +6375,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 生理[せいり] | physiology; menses
 金属[きんぞく] | metal
 印象[いんしょう] | impression
-鬼[おに] | ogre; demon; 'it' (e.g.
+鬼[おに] | ogre; demon; 'it'
 支配[しはい] | rule; control; direction`},
 {t: 'N3 · Set 78', d: 'しばしば, 済ませる, 腹', items: `しばしば | often; again and again; frequently
 済[す]ませる | to be finished
@@ -6158,7 +6513,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 男子[だんし] | young man
 欠[か]く | to lack; to crack
 歌謡[かよう] | song; ballad
-独立[どくりつ] | independence (e.g.; Ind. Day); self-support
+独立[どくりつ] | independence (Ind. Day); self-support
 生[しょう]じる | to occur; to arise; to be generated
 幸運[こううん] | good luck; fortune
 脳[のう] | brain; memory`},
@@ -6264,8 +6619,8 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 できれば | if possible…`},
 {t: 'N3 · Set 102', d: '強調, 大使, 針', items: `強調[きょうちょう] | emphasis; stress; stressed point
 大使[たいし] | ambassador
-針[はり] | needle; hand (e.g.; clock)
-対象[たいしょう] | target; object (of worship; study
+針[はり] | needle; hand (clock)
+対象[たいしょう] | target; object
 ミス | miss (mistake; error; failure)
 住民[じゅうみん] | inhabitants; residents
 捕[つか]まる | to be arrested; to be caught
@@ -6275,7 +6630,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 {t: 'N3 · Set 103', d: '始まり, 得る, 発射', items: `始[はじ]まり | origin; beginning
 得[え]る | to get; to gain; to win
 発射[はっしゃ] | firing; shooting; discharge
-急速[きゅうそく] | rapid (e.g.; progress)
+急速[きゅうそく] | rapid (progress)
 注[さ]す | to pour (drink); to serve (drinks)
 笛[ふえ] | flute; whistle
 新興[しんこう] | rising; developing; emergent
@@ -6305,7 +6660,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 {t: 'N3 · Set 106', d: '差別, 小屋, 情報', items: `差別[さべつ] | discrimination; differentiation
 小屋[こや] | hut; cabin; shed
 情報[じょうほう] | information; (military) intelligence
-実行[じっこう] | practice; execution (e.g.; program)
+実行[じっこう] | practice; execution (program)
 呼吸[こきゅう] | breath; respiration
 毛布[もうふ] | blanket
 納[おさ]める | to store to pay; to supply
@@ -6315,7 +6670,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 {t: 'N3 · Set 107', d: '父親, 腰, 婦人', items: `父親[ちちおや] | father
 腰[こし] | hip; waist
 婦人[ふじん] | woman (same as 女性 (じょせい)、女の人 (おんなのひと))
-ちょうだい | -- colloquial form of ください
+ちょうだい | colloquial form of ください
 疑問[ぎもん] | question; problem; doubt
 章[しょう] | chapter; section; medal
 誤解[ごかい] | misunderstanding
@@ -6342,12 +6697,12 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 刺[さ]さる | to stick; to be stuck
 機能[きのう] | function; faculty
 場[ば] | place; field (physics)`},
-{t: 'N3 · Set 110', d: '澄む, 重なる, 感謝', items: `澄[す]む | to clear (e.g.; weather)
+{t: 'N3 · Set 110', d: '澄む, 重なる, 感謝', items: `澄[す]む | to clear (weather)
 重[かさ]なる | to be piled up; lie on top of one another
 感謝[かんしゃ] | thanks; gratitude
 順調[じゅんちょう] | doing well
 嗅[か]ぐ | to sniff; to smell
-決行[けっこう] | doing (with resolve); carrying out (e.g.
+決行[けっこう] | doing (with resolve); carrying out
 敵[てき] | enemy; rival
 満足[まんぞく] | satisfaction
 自然[しぜん] | nature; spontaneous
@@ -6397,7 +6752,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 異[こと]なる | to differ; to vary
 貝[かい] | shell; shellfish
 請求[せいきゅう] | claim; demand; request
-渋滞[じゅうたい] | congestion (e.g.; traffic); delay
+渋滞[じゅうたい] | congestion (traffic); delay
 効[き]く | to be effective
 載[の]せる | to place on (something); to publish
 申[もう]し訳[わけ] | apology; excuse
@@ -6419,7 +6774,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 年寄[としより] | old people; the aged
 入場[にゅうじょう] | entrance; admission; entering
 いたずら | trick; practical joke
-管理[かんり] | control; management (e.g.; of a business)
+管理[かんり] | control; management (of a business)
 青年[せいねん] | youth; young man
 酒[さけ] | alcohol; sake`},
 {t: 'N3 · Set 118', d: '地位, 暮らす, 極', items: `地位[ちい] | (social) position; status
@@ -6427,10 +6782,10 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 極[ごく] | quite; very
 人工[じんこう] | artificial; man made; human work
 劇場[げきじょう] | theater; playhouse
-棟[とう] | ridge (of roof
+棟[とう] | ridge
 水準[すいじゅん] | level; standard
 訓練[くんれん] | practice; training
-閉[と]じる | to close (e.g.; book; eyes)
+閉[と]じる | to close (book; eyes)
 禁止[きんし] | prohibition; ban`},
 {t: 'N3 · Set 119', d: '減る, ビデオ, 私用', items: `減[へ]る | to decrease (in size or number); to diminish
 ビデオ | video tape; VCR
@@ -6453,7 +6808,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 アウト | out
 灰[はい] | ash`},
 {t: 'N3 · Set 121', d: '金, 横切る, 負う', items: `金[かね] | gold; metal; money
-横切[よこぎ]る | to cross (e.g.; arms); to traverse
+横切[よこぎ]る | to cross (arms); to traverse
 負[お]う | to bear; to owe
 我慢[がまん] | patience; endurance; perseverance
 とんでもない | outrageous; No way!
@@ -6597,7 +6952,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 設計[せっけい] | plan; design
 積極的[せっきょくてき] | positive; active; proactive
 愛[あい]する | to love
-すなわち | that is; namely; e.g.
+すなわち | that is; namely
 向[む]く | to face
 臨[のぞ]む | to look out on; to face; to attend (function)
 育[そだ]つ | to be brought up; to grow (up)
@@ -6611,13 +6966,13 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 姓[せい] | surname; family name
 健康[けんこう] | health(y)
 加[くわ]わる | to join in; to accede to
-親[した]しい | intimate; close (e.g.; friend)`},
+親[した]しい | intimate; close (friend)`},
 {t: 'N3 · Set 137', d: '植物, 保証, 今回', items: `植物[しょくぶつ] | plant; vegetation
 保証[ほしょう] | guarantee; assurance; warranty
 今回[こんかい] | now; this time; lately
 案[あん] | plan; scheme; proposal
 位置[いち] | place; position
-偉大[いだい] | greatness
+偉大[いだい] | great; grand
 越[こ]える | to exceed; to cross over; to cross
 命令[めいれい] | order; command; decree
 挿[さ]す | to insert; to put in; to graft
@@ -6676,7 +7031,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 賭[か]ける | to bet; to risk; to gamble
 役割[やくわり] | assigning (allotment of) parts; role; duties
 商品[しょうひん] | commodity; merchandise
-雰囲気[ふんいき] | atmosphere (e.g.; musical); mood
+雰囲気[ふんいき] | atmosphere (musical); mood
 碗[わん] | bowl
 繋[つな]げる | to connect
 裸[はだか] | naked; nude
@@ -6703,7 +7058,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 煮[に]る | to boil; to cook
 冗談[じょうだん] | a joke`},
 {t: 'N3 · Set 146', d: '切り, 並, 手間', items: `切[き]り | limits; place to leave off
-並[なみ] | medium (e.g.; food serving size; quality
+並[なみ] | medium
 手間[てま] | time; labor
 流[なが]れる | to flow; to be washed away
 起[お]こる | to occur; to happen
@@ -6830,7 +7185,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 はさみ | scissors
 両替[りょうがえ] | change; money exchange
 首都[しゅと] | capital city
-継[つ]ぐ | to succeed (someone in a business or inheritance
+継[つ]ぐ | to succeed
 経緯[けいい] | sequence of events; course`},
 {t: 'N3 · Set 159', d: '維持, 範囲, 喜び', items: `維持[いじ] | maintenance; preservation
 範囲[はんい] | extent; scope; range
@@ -6864,7 +7219,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 度[たび] | counter for occurrences`},
 {t: 'N3 · Set 162', d: '溶く, 面, 場面', items: `溶[と]く | to dissolve (paint)
 面[めん] | face; mug; surface
-場面[ばめん] | scene; setting (e.g.; of novel)
+場面[ばめん] | scene; setting (of novel)
 宇宙[うちゅう] | universe; cosmos; space
 現[あらわ]れ | expression; indication; sign
 デザイン | design
@@ -6966,7 +7321,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 石油[せきゆ] | oil; petroleum; kerosene
 農業[のうぎょう] | agriculture
 例[たと]え | example; even though
-作物[さくもつ] | produce (e.g.; agricultural); crops
+作物[さくもつ] | produce (agricultural); crops
 女優[じょゆう] | actress
 党[とう] | party (political)
 訪問[ほうもん] | call; visit
@@ -6988,7 +7343,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 候補[こうほ] | candidacy
 筆[ふで] | writing brush
 河[かわ] | river; stream
-合格[ごうかく] | success; passing (e.g.; exam)
+合格[ごうかく] | success; passing (exam)
 周囲[しゅうい] | surroundings; circumference; environs
 最低[さいてい] | least; lowest; worst
 有機[ゆうき] | organic`},
@@ -7044,7 +7399,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 何[なん]でも | by all means; everything`},
 {t: 'N3 · Set 180', d: '誤り, 容易, そのまま', items: `誤[あやま]り | error
 容易[ようい] | easy; simple; plain
-そのまま | without change; as it is (e.g.; now)
+そのまま | without change; as it is (now)
 非行[ひこう] | delinquency; misconduct
 逆[さか]らう | to go against; to oppose; to disobey
 保障[ほしょう] | guarantee; security; warranty
@@ -7177,7 +7532,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 付[つ]ける | to attach; to join; to add
 大[たい]した | significant; great; considerable
 掃[は]く | to sweep; to brush; to gather up
-流[なが]す | to drain; to float; to shed (e.g.
+流[なが]す | to drain; to float; to shed
 余裕[よゆう] | excess; surplus
 塔[とう] | tower; pagoda
 したがって | therefore; consequently
@@ -7203,7 +7558,7 @@ JA_COURSES.push({id: 'jlpt3', title: 'JLPT N3 Words', icon: 'abc', color: '#7048
 貴重[きちょう] | precious; valuable
 左右[さゆう] | left and right; influence`},
 {t: 'N3 · Set 196', d: '有利, 外れる, 日中', items: `有利[ゆうり] | advantageous; better
-外[はず]れる | to be disconnected; to be out (e.g.; of gear)
+外[はず]れる | to be disconnected; to be out (of gear)
 日中[にっちゅう] | daytime; broad daylight
 叩[たた]く | to strike; to beat
 備[そな]える | to prepare; to furnish; to store
@@ -7273,7 +7628,7 @@ JA_COURSES.push({id: 'jlpt2', title: 'JLPT N2 Words', icon: 'abc', color: '#C225
 送料[そうりょう] | postage; carriage
 ペンチ | pliers (lit: pinchers)
 矢印[やじるし] | directing arrow
-よこす | to send; to forward; to hand over (e.g.
+よこす | to send; to forward; to hand over
 電波[でんぱ] | electro-magnetic wave
 都心[としん] | heart (of city)
 原稿[げんこう] | manuscript; copy`},
@@ -7286,7 +7641,7 @@ JA_COURSES.push({id: 'jlpt2', title: 'JLPT N2 Words', icon: 'abc', color: '#C225
 剃[そ]る | to shave
 かけざん | multiplication
 心当[こころあ]たり | having some knowledge of; happening to know
-短編[たんぺん] | short (e.g.; story; film)`},
+短編[たんぺん] | short (story; film)`},
 {t: 'N2 · Set 3', d: 'あくび, 酒場, 採点', items: `あくび | yawn
 酒場[さかば] | bar; bar-room
 採点[さいてん] | marking; grading
@@ -7330,7 +7685,7 @@ JA_COURSES.push({id: 'jlpt2', title: 'JLPT N2 Words', icon: 'abc', color: '#C225
 {t: 'N2 · Set 7', d: '性別, 再三, 偉い', items: `性別[せいべつ] | sex; gender
 再三[さいさん] | again and again; repeatedly
 偉[えら]い | great; celebrated; remarkable
-乗換[のりかえ] | a transfer (e.g.; trains; buses)
+乗換[のりかえ] | a transfer (trains; buses)
 吊[つ]る | to hang
 便箋[びんせん] | writing paper; stationery
 手帳[てちょう] | notebook
@@ -7353,7 +7708,7 @@ JA_COURSES.push({id: 'jlpt2', title: 'JLPT N2 Words', icon: 'abc', color: '#C225
 凭[もた]れる | to lean against; to lean on; to recline on
 ビニール | vinyl
 タイア | tire; tyre
-編集[へんしゅう] | editing; compilation; editorial (e.g.
+編集[へんしゅう] | editing; compilation; editorial
 煙突[えんとつ] | chimney
 飽[あ]くまで | to the end; to the last; stubbornly
 ビルディング | building`},
@@ -7377,7 +7732,7 @@ JA_COURSES.push({id: 'jlpt2', title: 'JLPT N2 Words', icon: 'abc', color: '#C225
 逆様[さかさま] | reverse; upside down
 狙[ねら]い | aim
 姪[めい] | niece`},
-{t: 'N2 · Set 12', d: '盆地, 出入り口, 出入口', items: `盆地[ぼんち] | basin (e.g.; between mountains)
+{t: 'N2 · Set 12', d: '盆地, 出入り口, 出入口', items: `盆地[ぼんち] | basin (between mountains)
 出入[でい]り口[ぐち] | exit and entrance
 出入口[でいりぐち] | exit and entrance
 自宅[じたく] | one's own home (same as 自分の家 (じぶんのいえ))
@@ -7612,7 +7967,7 @@ JA_COURSES.push({id: 'jlpt2', title: 'JLPT N2 Words', icon: 'abc', color: '#C225
 サラリーマン | salaryman; company employee
 快晴[かいせい] | good weather
 在学[ざいがく] | (enrolled) in school
-可決[かけつ] | approval; adoption (e.g.; motion
+可決[かけつ] | approval; adoption
 頭脳[ずのう] | head; brains; intellect
 ジャーナリスト | journalist
 鈴[すず] | bell
@@ -7620,7 +7975,7 @@ JA_COURSES.push({id: 'jlpt2', title: 'JLPT N2 Words', icon: 'abc', color: '#C225
 {t: 'N2 · Set 36', d: '架空, 消毒, 売買', items: `架空[かくう] | imaginary; fiction; fanciful
 消毒[しょうどく] | disinfection
 売買[ばいばい] | trade; buying and selling
-カバー | cover (e.g.; book)
+カバー | cover (book)
 圧縮[あっしゅく] | compression; condensation; pressure
 工員[こういん] | factory worker
 初級[しょきゅう] | elementary level
@@ -7718,7 +8073,7 @@ JA_COURSES.push({id: 'jlpt2', title: 'JLPT N2 Words', icon: 'abc', color: '#C225
 会館[かいかん] | meeting hall; assembly hall
 溶[と]かす | to melt; to dissolve`},
 {t: 'N2 · Set 46', d: '植木, ばね, 動作', items: `植木[うえき] | garden shrubs; trees; potted plant
-ばね | spring (e.g.; coil; leaf)
+ばね | spring (coil; leaf)
 動作[どうさ] | action; movements; motions
 基盤[きばん] | foundation; basis
 驚[おどろ]かす | to surprise; to frighten
@@ -7811,7 +8166,7 @@ JA_COURSES.push({id: 'jlpt2', title: 'JLPT N2 Words', icon: 'abc', color: '#C225
 地下水[ちかすい] | underground water
 学年[がくねん] | year in school; grade in school
 陽射[ひざし] | sunlight; rays of the sun
-呼[よ]び出[だ]す | to summon; to call (e.g.; phone)
+呼[よ]び出[だ]す | to summon; to call (phone)
 静[しず]まる | to quieten down; to calm down
 重量[じゅうりょう] | heavyweight
 加熱[かねつ] | heating
@@ -7822,7 +8177,7 @@ JA_COURSES.push({id: 'jlpt2', title: 'JLPT N2 Words', icon: 'abc', color: '#C225
 こないだ | the other day; lately; recently
 プログラム | program
 個体[こたい] | an individual
-停車[ていしゃ] | stopping (e.g.; train)
+停車[ていしゃ] | stopping (train)
 複写[ふくしゃ] | copy; duplicate
 白髪[しらが] | white or grey hair; trendy hair bleaching
 思[おも]い掛[が]けない | unexpected; casual
@@ -7869,11 +8224,11 @@ JA_COURSES.push({id: 'jlpt2', title: 'JLPT N2 Words', icon: 'abc', color: '#C225
 換気[かんき] | ventilation`},
 {t: 'N2 · Set 61', d: 'やかん, スリッパ, 欄', items: `やかん | kettle
 スリッパ | slippers
-欄[らん] | column of text (e.g.; as in a newspaper)
+欄[らん] | column of text (as in a newspaper)
 心得[こころえ]る | to understand; to have thorough knowledge
 儲[もう]かる | to be profitable; to yield a profit
 遡[さかのぼ]る | to go back; to date back; ascend
-鈍[にぶ]い | dull (e.g.; a knife); thickheaded
+鈍[にぶ]い | dull (a knife); thickheaded
 利害[りがい] | advantages and disadvantages; interest
 感[かん]ずる | to feel; to sense
 真[ま]っ白[しろ] | pure white`},
@@ -8131,7 +8486,7 @@ JA_COURSES.push({id: 'jlpt2', title: 'JLPT N2 Words', icon: 'abc', color: '#C225
 日[ひ]の入[い]り | sunset
 役者[やくしゃ] | actor
 噴水[ふんすい] | water fountain
-漢和[かんわ] | Chinese Character-Japanese (e.g.; dictionary)
+漢和[かんわ] | Chinese Character-Japanese (dictionary)
 日課[にっか] | daily work; daily routine
 看病[かんびょう] | nursing (a patient)
 惜[お]しい | regrettable; disappointing
@@ -8159,11 +8514,11 @@ JA_COURSES.push({id: 'jlpt2', title: 'JLPT N2 Words', icon: 'abc', color: '#C225
 プリント | print; handout`},
 {t: 'N2 · Set 90', d: 'ろうそく, しょうがない, サークル', items: `ろうそく | candle
 しょうがない | It is not worth ~
-サークル | circle; sports club (e.g.; at a company)
+サークル | circle; sports club (at a company)
 スマート | smart; stylish; slim
 寿命[じゅみょう] | life span
 休業[きゅうぎょう] | closure; shutdown; holiday
-発電[はつでん] | generation (e.g.; power)
+発電[はつでん] | generation (power)
 索引[さくいん] | index; indices
 日差[ひざ]し | sunlight
 丼[どんぶり] | porcelain bowl; bowl of rice with food on top`},
@@ -8216,7 +8571,7 @@ JA_COURSES.push({id: 'jlpt2', title: 'JLPT N2 Words', icon: 'abc', color: '#C225
 車掌[しゃしょう] | (train) conductor
 研修[けんしゅう] | training
 住居[じゅうきょ] | dwelling; house; residence
-発[はつ] | to depart (e.g.; on a plane; train)`},
+発[はつ] | to depart (on a plane; train)`},
 {t: 'N2 · Set 96', d: '当てはまる, 受験, 朝寝坊', items: `当[あ]てはまる | to be applicable; to come under (a category)
 受験[じゅけん] | taking an examination
 朝寝坊[あさねぼう] | oversleeping; late riser
@@ -8224,7 +8579,7 @@ JA_COURSES.push({id: 'jlpt2', title: 'JLPT N2 Words', icon: 'abc', color: '#C225
 複数[ふくすう] | plural; multiple
 力強[ちからづよ]い | powerful; strong; vigorous
 送別[そうべつ] | farewell; send-off
-制作[せいさく] | work (e.g.; film; book)
+制作[せいさく] | work (film; book)
 マラソン | marathon
 留[とど]まる | to be fixed; to abide`},
 {t: 'N2 · Set 97', d: '係わる, 苦情, 溜息', items: `係[かか]わる | to concern oneself in; to be involved in
@@ -8250,7 +8605,7 @@ JA_COURSES.push({id: 'jlpt2', title: 'JLPT N2 Words', icon: 'abc', color: '#C225
 {t: 'N2 · Set 99', d: '湯飲み, 針路, 構造', items: `湯飲[ゆの]み | teacup
 針路[しんろ] | course; direction
 構造[こうぞう] | structure; construction
-突[つ]き当[あ]たり | end (e.g.; of street)
+突[つ]き当[あ]たり | end (of street)
 ランニング | running; tank top
 加速度[かそくど] | acceleration
 物語[ものがた]る | to tell; to indicate
@@ -8479,7 +8834,7 @@ JA_COURSES.push({id: 'jlpt2', title: 'JLPT N2 Words', icon: 'abc', color: '#C225
 下駄[げた] | (Japanese footwear); wooden clogs`},
 {t: 'N2 · Set 122', d: '足跡, 群れ, 学部', items: `足跡[あしあと] | footprint
 群[む]れ | crowd; flock; herd
-学部[がくぶ] | department of a university undergraduate (course
+学部[がくぶ] | department of a university undergraduate
 待[ま]ち合[あ]わせる | to rendezvous
 割算[わりざん] | division (math)
 掘[ほ]る | to dig; to excavate
@@ -8536,7 +8891,7 @@ JA_COURSES.push({id: 'jlpt2', title: 'JLPT N2 Words', icon: 'abc', color: '#C225
 実績[じっせき] | achievements; actual results
 生意気[なまいき] | impertinent; impudent
 役人[やくにん] | government official
-追[お]い越[こ]す | to pass (e.g.; car); to outdistance`},
+追[お]い越[こ]す | to pass (car); to outdistance`},
 {t: 'N2 · Set 128', d: '防止, 月日, 製作', items: `防止[ぼうし] | prevention; check
 月日[つきひ] | time; years; days
 製作[せいさく] | manufacture; production
@@ -8694,7 +9049,7 @@ JA_COURSES.push({id: 'jlpt2', title: 'JLPT N2 Words', icon: 'abc', color: '#C225
 アクセント | accent
 学術[がくじゅつ] | science; learning; scholarship
 瀬戸物[せともの] | earthenware; crockery; china
-英和[えいわ] | English-Japanese (e.g.; dictionary)
+英和[えいわ] | English-Japanese (dictionary)
 定価[ていか] | established price
 押[お]さえる | to pin down; to hold down; to press down`},
 {t: 'N2 · Set 144', d: '定員, 周辺, 特殊', items: `定員[ていいん] | fixed number of regular personnel
@@ -8884,10 +9239,10 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 {t: 'N1 · Set 2', d: '昇進, 版画, 軍事', items: `昇進[しょうしん] | promotion
 版画[はんが] | art print
 軍事[ぐんじ] | military affairs
-干[ほ]し物[もの] | dried washing (clothes
+干[ほ]し物[もの] | dried washing
 訴訟[そしょう] | litigation; lawsuit
 地形[ちけい] | landform; geographical features; topography
-復活[ふっかつ] | revival (e.g.; musical); restoration
+復活[ふっかつ] | revival (musical); restoration
 誘惑[ゆうわく] | temptation; allurement; lure
 介抱[かいほう] | nursing; looking after
 私有[しゆう] | private ownership`},
@@ -9017,7 +9372,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 荷造[にづく]り | packing; baling; crating
 重[おも]んじる | to respect; to honor; to esteem
 辿[たど]り着[つ]く | to reach; to make it somehow
-拝啓[はいけい] | -- a formal greeting used at the beginning of a letter --
+拝啓[はいけい] | a formal greeting used at the beginning of a letter
 短気[たんき] | quick temper
 とりあえず | at once; first of all; for the time being
 禁[きん]じる | to prohibit`},
@@ -9110,7 +9465,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 主人公[しゅじんこう] | protagonist
 化合[かごう] | chemical combination
 ロープ | rope
-同封[どうふう] | enclosure (e.g.; in a letter)`},
+同封[どうふう] | enclosure (in a letter)`},
 {t: 'N1 · Set 25', d: '下取り, 滞納, 数詞', items: `下取[したど]り | trade in; part exchange
 滞納[たいのう] | non-payment; default
 数詞[すうし] | numeral
@@ -9252,7 +9607,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 心細[こころぼそ]い | helpless; hopeless; discouraging
 田園[でんえん] | country; rural districts`},
 {t: 'N1 · Set 39', d: 'いじる, 創刊, 戦力', items: `いじる | to touch; to tamper with
-創刊[そうかん] | launching (e.g.; newspaper; first issue)
+創刊[そうかん] | launching (newspaper; first issue)
 戦力[せんりょく] | war potential
 内陸[ないりく] | inland
 採掘[さいくつ] | mining
@@ -9272,7 +9627,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 酪農[らくのう] | dairy farming
 交[かわ]す | to exchange`},
 {t: 'N1 · Set 41', d: '分業, 長編, 棄権', items: `分業[ぶんぎょう] | division of labor; specialization
-長編[ちょうへん] | long (e.g.; novel; film)
+長編[ちょうへん] | long (novel; film)
 棄権[きけん] | abstain from voting; renunciation of a right
 使用人[しようにん] | employee; servant
 天[てん] | heaven; sky
@@ -9321,7 +9676,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 つぶら | round; rotund
 背景[はいけい] | background; scenery; setting
 語源[ごげん] | word root; word derivation; etymology`},
-{t: 'N1 · Set 46', d: '営む, 配偶者, 正解', items: `営[いとな]む | to carry on (e.g.; in ceremony)
+{t: 'N1 · Set 46', d: '営む, 配偶者, 正解', items: `営[いとな]む | to carry on (in ceremony)
 配偶者[はいぐうしゃ] | spouse
 正解[せいかい] | correct; right answer; solution
 集計[しゅうけい] | totalization; aggregate
@@ -9385,7 +9740,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 予感[よかん] | presentiment; premonition
 基金[ききん] | fund; foundation
 下火[したび] | burning low; waning; declining
-片言[かたこと] | broken (in reference to speaking style; e.g.
+片言[かたこと] | broken
 限定[げんてい] | limit; restriction
 滞[とどこお]る | to stagnate; to be delayed
 夕暮[ゆうぐ]れ | evening; (evening) twilight
@@ -9408,7 +9763,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 召[め]す | to call; to send for; to put on
 年輪[ねんりん] | annual tree ring
 据[す]える | to set; to lay; to place
-成[な]り立[た]つ | to consist of; to be practical (logical
+成[な]り立[た]つ | to consist of; to be practical
 雛祭[ひなまつり] | Girls' (dolls') Festival
 照合[しょうごう] | check; verification`},
 {t: 'N1 · Set 55', d: '申出, 沸騰, 蔵', items: `申出[もうしで] | request; claim; report
@@ -9444,7 +9799,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 {t: 'N1 · Set 58', d: '新入生, 反乱, 天体', items: `新入生[しんにゅうせい] | new student; first-year student; freshman
 反乱[はんらん] | rebellion; revolt; uprising
 天体[てんたい] | heavenly body
-特集[とくしゅう] | feature (e.g.; newspaper; special edition
+特集[とくしゅう] | feature
 あくどい | gaudy vicious
 絶版[ぜっぱん] | out of print
 びっしょり | wet through; drenched
@@ -9676,7 +10031,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 発言[はつげん] | utterance; speech; proposal
 議題[ぎだい] | topic of discussion; agenda
 担架[たんか] | stretcher; litter
-傍[かたわ]ら | beside(s; while; nearby
+傍[かたわ]ら | beside
 異性[いせい] | the opposite sex
 反発[はんぱつ] | repelling; rebound; oppose
 軌道[きどう] | orbit; track
@@ -9747,7 +10102,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 職務[しょくむ] | professional duties
 就業[しゅうぎょう] | employment; starting work
 立方[りっぽう] | cube
-主催[しゅさい] | organization; sponsorship; to host
+主催[しゅさい] | sponsorship; hosting
 受[う]け継[つ]ぐ | to inherit; to succeed
 隔[へだ]たる | to be distant
 ファイル | file; portfolio`},
@@ -9793,7 +10148,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 脆[もろ]い | brittle; fragile; tender-hearted`},
 {t: 'N1 · Set 93', d: '監視, 振り返る, 竿', items: `監視[かんし] | observation; guarding; surveillance
 振[ふ]り返[かえ]る | to turn head; to turn around; to look back
-竿[さお] | rod; pole (e.g.; for drying laundry)
+竿[さお] | rod; pole (for drying laundry)
 待[ま]ち望[のぞ]む | to look anxiously for; to wait eagerly for
 だぶだぶ | loose; baggy
 運賃[うんちん] | freight rates; shipping expenses
@@ -10089,7 +10444,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 悲観[ひかん] | pessimism; disappointment
 大金[たいきん] | large amount of money
 凝[こ]らす | to concentrate; to devote; to peer into
-走行[そうこう] | running a wheeled vehicle (e.g.; car
+走行[そうこう] | running a wheeled vehicle
 革命[かくめい] | revolution`},
 {t: 'N1 · Set 123', d: 'レディー, 時折, 雑木', items: `レディー | lady
 時折[ときおり] | sometimes
@@ -10309,7 +10664,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 ジャンプ | jump
 光沢[こうたく] | luster; glossy finish (of photographs)
 罰[ばつ] | punishment; penalty
-配給[はいきゅう] | distribution (e.g.; films; rice
+配給[はいきゅう] | distribution
 冒頭[ぼうとう] | beginning; start; outset`},
 {t: 'N1 · Set 145', d: 'びり, 緊急, 報ずる', items: `びり | last on the list; at the bottom
 緊急[きんきゅう] | urgent; pressing; emergency
@@ -10397,7 +10752,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 休[やす]める | to rest; to suspend; to give relief
 概念[がいねん] | general idea; concept; notion
 安静[あんせい] | rest
-ナイター | game under lights (e.g.; baseball); night game
+ナイター | game under lights (baseball); night game
 乳[ちち] | milk; breast; loop
 主[ぬし] | owner; master; god
 偽造[ぎぞう] | forgery; fabrication; counterfeiting`},
@@ -10593,7 +10948,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 着色[ちゃくしょく] | coloring`},
 {t: 'N1 · Set 173', d: '汽船, 登録, 固定', items: `汽船[きせん] | steamship
 登録[とうろく] | registration; register; record
-固定[こてい] | fixation; fixing (e.g.; salary
+固定[こてい] | fixation; fixing
 移民[いみん] | emigrant; immigrant
 一見[いっけん] | a look; a glimpse; glance
 メディア | media
@@ -10637,7 +10992,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 堤防[ていぼう] | bank; weir
 連休[れんきゅう] | consecutive holidays
 仕上[しあ]がり | finish; end; completion
-伝達[でんたつ] | transmission (e.g.; news; communication
+伝達[でんたつ] | transmission
 夜更[よふか]し | staying up late; keeping late hours
 ポット | pot
 しかしながら | however; nevertheless`},
@@ -10652,7 +11007,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 強烈[きょうれつ] | strong; intense; severe
 財源[ざいげん] | source of funds; resources; finances`},
 {t: 'N1 · Set 179', d: '受持ち, 呆気ない, 飲み込む', items: `受持[うけも]ち | charge (of something); matter in one's charge
-呆気[あっけ]ない | not enough; too quick (short; long
+呆気[あっけ]ない | not enough; too quick
 飲[の]み込[こ]む | to gulp down; to swallow deeply; to understand
 悪化[あっか] | deterioration; worsen
 打撃[だげき] | blow; damage; batting (baseball)
@@ -10702,7 +11057,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 漁船[ぎょせん] | fishing boat
 生死[せいし] | life and death`},
 {t: 'N1 · Set 184', d: '痛切, 脚色, 内乱', items: `痛切[つうせつ] | keen; deep
-脚色[きゃくしょく] | dramatization (e.g.; film
+脚色[きゃくしょく] | dramatization
 内乱[ないらん] | civil war; domestic conflict
 制定[せいてい] | enactment; establishment; creation
 すがすがしい | fresh; refreshing
@@ -10768,7 +11123,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 浮気[うわき] | affair; to cheat
 屈折[くっせつ] | bending; indentation; refraction
 外観[がいかん] | appearance; exterior; facade
-腫[は]れる | to swell (from inflammation
+腫[は]れる | to swell
 慣例[かんれい] | custom; precedent; of convention
 婉曲[えんきょく] | euphemistic; indirect; insinuating`},
 {t: 'N1 · Set 191', d: 'いたわる, 資金, 交える', items: `いたわる | to sympathize with; to console; to care for
@@ -10815,7 +11170,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 盛大[せいだい] | grand; prosperous; magnificent
 該当[がいとう] | corresponding; answering to; coming under
 捩[ねじ]れる | twist; strain
-掲載[けいさい] | appearance (e.g.; article in paper)
+掲載[けいさい] | appearance (article in paper)
 メーカー | manufacturer
 登校[とうこう] | attendance (at school)
 タイム | time
@@ -10919,7 +11274,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 所持[しょじ] | possession; owning
 地獄[じごく] | hell
 民族[みんぞく] | people; race
-踏[ふ]み込[こ]む | to step into (someone else's territory
+踏[ふ]み込[こ]む | to step into
 一部分[いちぶぶん] | a part; a portion`},
 {t: 'N1 · Set 206', d: '統治, おまけ, 危機', items: `統治[とうち] | rule; reign; governing
 おまけ | a discount; something additional
@@ -10934,7 +11289,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 {t: 'N1 · Set 207', d: '引き上げる, 静止, 自我', items: `引[ひ]き上[あ]げる | to withdraw; to leave; to pull out
 静止[せいし] | stillness; repose; standing still
 自我[じが] | self; ego
-式場[しきじょう] | ceremonial hall; place of ceremony (e.g.
+式場[しきじょう] | ceremonial hall; place of ceremony
 紛失[ふんしつ] | losing something
 占領[せんりょう] | occupation; possession; have a room to oneself
 わざわざ | take the trouble (to do)
@@ -11111,7 +11466,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 城下[じょうか] | land near the castle
 心強[こころづよ]い | heartening; reassuring
 消去[しょうきょ] | elimination; erasing`},
-{t: 'N1 · Set 225', d: 'ストロボ, あやふや, くっきり', items: `ストロボ | stroboscope (literally: strobo; strobe lamp
+{t: 'N1 · Set 225', d: 'ストロボ, あやふや, くっきり', items: `ストロボ | stroboscope
 あやふや | uncertain; vague; ambiguous
 くっきり | distinctly; clearly; boldly
 アマチュア | amateur
@@ -11173,7 +11528,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 同情[どうじょう] | sympathy; compassion; sympathize`},
 {t: 'N1 · Set 231', d: '成果, 返還, 捜索', items: `成果[せいか] | results; fruits
 返還[へんかん] | return; restoration
-捜索[そうさく] | search (esp. for someone or something missing
+捜索[そうさく] | search
 カクテル | cocktail
 傾[かたむ]ける | to incline; to tilt; to bend
 満場[まんじょう] | unanimous; whole audience
@@ -11182,11 +11537,11 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 文書[ぶんしょ] | document; writing
 察[さっ]する | to guess; to sense; to judge`},
 {t: 'N1 · Set 232', d: '元首, 煙る, もめる', items: `元首[げんしゅ] | ruler; sovereign
-煙[けむ]る | to smoke (e.g.; fire)
+煙[けむ]る | to smoke (fire)
 もめる | to disagree; to dispute
 かなわない | be beyond one's power; be unable
 悪[あ]しからず | don't take me wrong; but...; I'm sorry
-入賞[にゅうしょう] | winning a prize or place (in a contest
+入賞[にゅうしょう] | winning a prize or place
 政策[せいさく] | political measures; policy
 負担[ふたん] | burden; load
 開催[かいさい] | holding a meeting; open an exhibition
@@ -11251,7 +11606,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 余暇[よか] | leisure; leisure time; spare time
 灌漑[かんがい] | irrigation
 凶作[きょうさく] | bad harvest; poor crop`},
-{t: 'N1 · Set 239', d: '破棄, トーン, 衝撃', items: `破棄[はき] | revocation; annulment; breaking (e.g.
+{t: 'N1 · Set 239', d: '破棄, トーン, 衝撃', items: `破棄[はき] | revocation; annulment; breaking
 トーン | tone
 衝撃[しょうげき] | shock; crash; impact
 卑[いや]しい | greedy; vulgar; shabby
@@ -11275,7 +11630,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 反感[はんかん] | antipathy; revolt; animosity
 丸[まる]ごと | in its entirety; whole; wholly
 断面[だんめん] | cross section
-大部[たいぶ] | most (e.g.; most part; greater
+大部[たいぶ] | most
 共鳴[きょうめい] | resonance; sympathy
 きらびやか | gorgeous; gaudy; dazzling
 とって | handle; grip; knob
@@ -11285,7 +11640,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 嘘[うそ]つき | liar
 いやに | awfully; terribly
 油絵[あぶらえ] | oil painting
-電源[でんげん] | source of electricity; power (e.g.
+電源[でんげん] | source of electricity; power
 良心[りょうしん] | conscience
 申[もう]し分[ぶん] | objection; shortcomings
 切[せつ]ない | painful; trying; sad
@@ -11406,7 +11761,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 打[う]ち消[け]し | (gram) negation; denial; negative
 いびき | snoring
 碁盤[ごばん] | Go board
-霰[あられ] | hail (e.g.; falling ice balls)
+霰[あられ] | hail (falling ice balls)
 発病[はつびょう] | attack; to become sick
 情深[なさけぶか]い | tender-hearted; compassionate
 てっぺん | top; summit; apex
@@ -11419,7 +11774,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 飽和[ほうわ] | saturation
 つかの間[ま] | moment; brief time
 ヤング | young
-平方[へいほう] | square (e.g.; meter; square)
+平方[へいほう] | square (meter; square)
 対談[たいだん] | talk; dialogue`},
 {t: 'N1 · Set 256', d: '直感, 年頃, 晩年', items: `直感[ちょっかん] | intuition; instinct
 年頃[としごろ] | age; marriageable age; adolescence
@@ -11455,7 +11810,7 @@ JA_COURSES.push({id: 'jlpt1', title: 'JLPT N1 Words', icon: 'abc', color: '#E859
 清[きよ]らか | clean; pure; chaste
 内緒[ないしょ] | secrecy; privacy; secret
 名付[なづ]ける | to name
-発掘[はっくつ] | excavation; exhumation; discovery (e.g.
+発掘[はっくつ] | excavation; exhumation; discovery
 エンジニア | engineer
 凝[こ]る | to stiffen; to harden
 梅干[うめぼ]し | dried plum
@@ -11660,7 +12015,7 @@ JAX_T('describe', [
 ]);
 JAX_T('time', [
 {t: 'Months', e: '🗓️', d: 'January to December', items: `一月[いちがつ] | January | 🎍
-二月[にがつ] | February | 👹
+二月[にがつ] | February | ❄️
 三月[さんがつ] | March | 🎎
 四月[しがつ] | April | 🌸
 五月[ごがつ] | May | 🎏
@@ -11845,7 +12200,7 @@ function pickEx(it, level, caps){
   let o;
   if (it.kind === 'w'){
     if (level === 'recog') o = P ? ['corners', 'corners', 'pword', 'swipe', A ? 'lpic' : 'pword', 'tl2en', 'en2tl'] : ['tl2en', 'en2tl', A ? 'listen' : 'tl2en'];
-    else if (level === 'prod') o = canLetters(it) ? ['spell', 'spell', 'type', A ? 'dict' : 'spell', A ? 'dict' : 'type', M ? 'speak' : 'type'] : ['type', 'type', A ? 'dict' : 'type', A ? 'dict' : 'type', M ? 'speak' : 'type'];
+    else if (level === 'prod') o = canLetters(it) ? ['spell', 'spell', 'type', A ? 'dict' : 'spell', 'type', M ? 'speak' : 'type'] : ['type', 'type', A ? 'dict' : 'type', 'type', M ? 'speak' : 'type'];
     else if (level === 'test') o = ['type', 'type', A ? 'dict' : 'type', A ? 'dict' : 'type', MR ? 'speak' : 'type'];
     else if (level === 'quiz') o = P ? ['corners', 'pword', 'swipe', 'tl2en', 'en2tl'] : ['tl2en', 'en2tl', 'tl2en'];
     else o = P && A ? ['lpic', 'listen'] : [A ? 'listen' : 'tl2en', 'tl2en'];
@@ -11873,17 +12228,21 @@ function clozeWord(it){
 // distractors: different meaning AND different Tagalog
 // one round never shows the same word twice, or two words with the same meaning or picture
 function uniqMatch(list){ const t = new Set(), e = new Set(), m = new Set(), out = []; for (const x of list){ const a = norm(x.tl), b = norm(x.en); if (t.has(a) || e.has(b) || (x.emo && m.has(x.emo))) continue; t.add(a); e.add(b); if (x.emo) m.add(x.emo); out.push(x); } return out; }
+// English gloss without bracketed hints, for 'same meaning' checks: "to help (someone)" ~ "to help"
+const gcore = e => norm(String(e || '').replace(/\([^)]*\)/g, ' ')).replace(/\s+/g, ' ').trim();
 function distractors(it, pool, n, field){
   const seen = new Set([norm(it[field])]);
   const other = field === 'en' ? 'tl' : 'en';
   const meIt = norm(it[other]);
-  const c = shuffle(pool.filter(x => x !== it && x.kind === it.kind)).sort((a, b) => (b.unit === it.unit) - (a.unit === it.unit));
+  // prefer options the learner has already met, then the same unit, so beginners aren't shown strangers
+  const met = x => (typeof DSEEN === 'function' && DSEEN(x)) ? 1 : 0, rank = x => (x.unit === it.unit ? 2 : 0) + met(x) * 1.5;
+  const c = shuffle(pool.filter(x => x !== it && x.kind === it.kind)).sort((a, b) => rank(b) - rank(a));
   const out = [];
   for (const x of c){
     if (!!x.snd !== !!it.snd) continue;
     const k = norm(x[field]); if (seen.has(k) || norm(x[other]) === meIt) continue;
-    if (field === 'tl' && norm(x.en) === norm(it.en)) continue;
-    if (field === 'en' && norm(x.tl) === norm(it.tl)) continue;
+    if (field === 'tl' && (norm(x.en) === norm(it.en) || gcore(x.en) === gcore(it.en))) continue;
+    if (field === 'en' && (norm(x.tl) === norm(it.tl) || gcore(x.en) === gcore(it.en))) continue;
     seen.add(k); out.push(x); if (out.length >= n) break;
   }
   return out;
@@ -11892,7 +12251,7 @@ function picDistractors(it, pool, n){
   const seen = new Set([it.emo]), tls = new Set([norm(it.tl)]), out = [];
   const c = shuffle(pool.filter(x => x !== it && x.emo && x.kind === 'w')).sort((a, b) => (b.unit === it.unit) - (a.unit === it.unit));
   for (const x of c){
-    if (seen.has(x.emo) || norm(x.en) === norm(it.en) || tls.has(norm(x.tl))) continue;
+    if (seen.has(x.emo) || norm(x.en) === norm(it.en) || gcore(x.en) === gcore(it.en) || tls.has(norm(x.tl))) continue;
     seen.add(x.emo); tls.add(norm(x.tl)); out.push(x); if (out.length >= n) break;
   }
   return out;
@@ -12005,7 +12364,10 @@ const JA = (() => {
   const RK = {};
   for (const r in T) if (!RK[T[r]] && !/^(si|zi|ti|tu|hu|di|du|la|li|lu|le|lo|sy|cy|ty|jy|zy|dy|ly|x|ltsu|thi|dhi)/.test(r)) RK[T[r]] = r;
   Object.assign(RK, {'し': 'shi', 'じ': 'ji', 'ち': 'chi', 'つ': 'tsu', 'ふ': 'fu', 'ぢ': 'ji', 'づ': 'zu', 'を': 'o', 'しゃ': 'sha', 'しゅ': 'shu', 'しょ': 'sho', 'ちゃ': 'cha', 'ちゅ': 'chu', 'ちょ': 'cho', 'じゃ': 'ja', 'じゅ': 'ju', 'じょ': 'jo', 'てぃ': 'ti', 'でぃ': 'di', 'ぁ': 'a', 'ぃ': 'i', 'ぅ': 'u', 'ぇ': 'e', 'ぉ': 'o', 'ゃ': 'ya', 'ゅ': 'yu', 'ょ': 'yo'});
+  // greetings that end in the particle は (read "wa")
+  const WA_END = {'こんにちは': 'konnichiwa', 'こんばんは': 'konbanwa'};
   function romaji(kana, particles){
+    if (WA_END[K2H(kana)]) return WA_END[K2H(kana)];
     const s = K2H(kana); let out = '', i = 0, dbl = false;
     while (i < s.length){
       const c = s[i];
@@ -12022,7 +12384,7 @@ const JA = (() => {
   }
   // romaji for a marked-up sentence: tokens are spaced; standalone particles read wa / e / o
   function romajiMarked(m){
-    return String(m).trim().split(/\s+/).map(t => { const r = reading(t).replace(PUNCT, ''); if (!r) return ''; if (r === 'は') return 'wa'; if (r === 'へ') return 'e'; if (r === 'を') return 'o'; return romaji(r); }).filter(Boolean).join(' ');
+    return String(m).trim().split(/\s+/).map(t => { const r = reading(t).replace(PUNCT, ''); if (!r) return ''; if (WA_END[K2H(r)]) return WA_END[K2H(r)]; if (r === 'は') return 'wa'; if (r === 'へ') return 'e'; if (r === 'を') return 'o'; return romaji(r); }).filter(Boolean).join(' ');
   }
   const normKana = s => K2H(String(s).normalize('NFKC')).replace(PUNCT, '').toLowerCase();
   // loose comparison: long vowels / particle spellings don't break an answer
@@ -12038,7 +12400,9 @@ const JAX = {
   item(it, raw, exraw){
     const plain = JA.plain(raw), kana = JA.reading(raw);
     it.mark = raw; it.tl = plain; it.kana = kana.replace(/[。、！？!?.,\s]/g, ''); it.rom = it.kind === 'w' ? JA.romaji(it.kana) : JA.romajiMarked(raw);
-    it.acc = [plain, kana];
+    // keep accepted alternatives (" / " on word lines, "~" on sentences) as both kanji and kana forms
+    const alts = (it.acc || []).slice(1).flatMap(a => [JA.plain(a), JA.reading(a).replace(/[。、！？!?.,\s]/g, '')]);
+    it.acc = [...new Set([plain, kana].concat(alts).filter(Boolean))];
     if (JA.hasKanji(raw)) this.RUBY[plain] = JA.ruby(raw);
     if (it.kind === 'w') this.SAY[plain] = kana;
     this.ROM[plain] = it.rom;
@@ -12216,7 +12580,7 @@ function exWrite(task, ex, foot){
   ex.innerHTML = `${head((task.proof ? 'Prove it — ' : '') + (A ? 'Listen and write it in ' : 'Write it in ') + scriptName(it.kana))}<div class="wtop ${it.snd ? 'snd' : ''}">${prompt}</div><div class="wpad" id="wpad"></div>`;
   if (A) setTimeout(() => Audio.say(it.tl), 200);
   const pk = $('#w-peek'); if (pk) pk.onclick = () => { pk.outerHTML = `<div class="mean">${esc(it.en)}</div>`; };
-  makeWriter($('#wpad'), chars, 'write', r => { if (!SES || SES.locked) return; const g = writeGrade(r); answer(task, {ok: g.ok, hint: g.hint, given: g.ok ? '' : 'needed hints'}); });
+  makeWriter($('#wpad'), chars, 'write', r => { if (!SES || SES.locked) return; const g = writeGrade(r); answer(task, {ok: g.ok, hint: g.hint, given: g.ok ? '' : '(needed a hint)'}); });
   foot.innerHTML = `<div class="row"><button class="btn line grow" id="w-hint">Show me</button><button class="btn line" id="w-off" title="Turn off writing for 15 minutes">Can't write now</button></div>`;
   $('#w-hint').onclick = () => WR.cur && WR.cur.hint();
   $('#w-off').onclick = () => { S.noWriteUntil = Date.now() + 15 * 60000; save(); toast('Writing paused for 15 minutes'); task.t = canLetters(it) ? 'spell' : 'type'; foot.innerHTML = ''; ex.innerHTML = ''; EX[task.t](task, ex, foot); emojify(ex); };
@@ -12412,7 +12776,7 @@ document.addEventListener('change', e => { if (e.target && e.target.id === 'f-sh
 // ---------- languages ----------
 const LANGS_INFO = {
   tl: {code: 'tl', name: 'Tagalog', native: 'Tagalog', flag: '🇵🇭', bcp: 'fil-PH', claude: 'tl', ls: 'salita.v1', doc: 'progress', courses: TL_COURSES, cats: TL_CATEGORIES,
-    cemo: {pron: '👄', core: '🔤', core2: '🔤', core3: '🔤', core4: '🔤', core5: '🔤', gram: '🧩', phr: '💬', conv: '🤝'}, voice: {fil: 100, tl: 100, id: 40, ms: 38, es: 20, it: 14, pt: 12}, vname: /filipino|tagalog/i, x: null,
+    cemo: {pron: '👄', core: '🔤', core2: '🔤', core3: '🔤', core4: '🔤', core5: '🔤', gram: '🧩', phr: '💬', conv: '🤝', real: '📱', verbs: '🏃', natural: '🗣️', conv2: '🎬'}, voice: {fil: 100, tl: 100, id: 40, ms: 38, es: 20, it: 14, pt: 12}, vname: /filipino|tagalog/i, x: null,
     levels: [[0, 'Starter', 'A0', []], [150, 'Beginner', 'A1', ['pron', 'core', 'phr']], [600, 'Elementary', 'A2', ['core', 'gram', 'phr', 'conv', 'top']], [1200, 'Intermediate', 'B1', ['core2', 'gram', 'conv', 'food', 'people', 'home', 'health', 'nature', 'travel', 'shop', 'work', 'fun', 'action', 'describe', 'time']], [2000, 'Upper intermediate', 'B2', ['core3', 'core4']], [3500, 'Advanced', 'C1', ['core4', 'core5']]], goal: 2000, goalWhy: 'About 2,000–3,000 words cover 95% of everyday conversation; C1 takes 3,500+ plus lots of listening'},
   ja: {code: 'ja', name: 'Japanese', native: '日本語', flag: '🇯🇵', bcp: 'ja-JP', claude: 'ja', ls: 'salita.ja.v1', doc: 'progress-ja', courses: JA_COURSES, cats: JA_CATEGORIES,
     cemo: {hira: '🌸', kata: '🗾', jcore: '🔤', jcore2: '🔤', jlpt5: '📗', jlpt4: '📘', jlpt3: '📙', jlpt2: '📕', jlpt1: '📓', jgram: '🧩', jphr: '💬', jconv: '🤝'}, voice: {ja: 100}, vname: /japanese|日本語|kyoko|otoya|o-ren|nanami|keita|ayumi|haruka|ichiro/i, x: JAX,
@@ -12478,9 +12842,9 @@ const FLAG = '<svg viewBox="0 0 40 40" aria-hidden="true"><clipPath id="fc"><cir
 // ---------- state ----------
 const RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const DEF = {engine: 'auto', voice: '', rate: 0.9, autoplay: true, speak: true, listen: true, gate: true, gateN: 25, pass: 90, revSize: 25, ret: 0.9, goal: 100, sfx: true};
+const DEF = {engine: 'auto', voice: '', rate: 0.9, autoplay: true, speak: true, listen: true, gate: true, gateN: 25, pass: 80, revSize: 25, ret: 0.9, goal: 100, sfx: true};
 function fresh(){ return {v: 2, cards: {}, units: {}, cps: {}, xp: 0, days: {}, settings: Object.assign({}, DEF), updated: 0, lastCourse: null, lastUnit: null, noSpeakUntil: 0, quizBest: 0, claimed: {}}; }
-function migrate(st){ const f = fresh(); st = Object.assign(f, st || {}); st.settings = Object.assign({}, DEF, st.settings || {}); for (const k of ['cards', 'units', 'cps', 'days', 'claimed']) if (!st[k] || typeof st[k] !== 'object') st[k] = {}; return st; }
+function migrate(st){ const f = fresh(); st = Object.assign(f, st || {}); st.settings = Object.assign({}, DEF, st.settings || {}); if (!st.settings.v9){ st.settings.v9 = 1; if (st.settings.pass === 90) st.settings.pass = 80; } for (const k of ['cards', 'units', 'cps', 'days', 'claimed']) if (!st[k] || typeof st[k] !== 'object') st[k] = {}; return st; }
 function lsGet(code){ try { const r = localStorage.getItem((LANGS_INFO[code] || LI).ls); return r ? JSON.parse(r) : null; } catch (e){ return null; } }
 let S = migrate(lsGet());
 function compact(){
@@ -12822,7 +13186,7 @@ function loadSheet(a){ if (SHEETS[a]) return; const i = new Image(); SHEETS[a] =
 function preload(list){ list.forEach(e => { const k = e && eKey(e); if (k) loadSheet(k[0]); }); }
 // ---------- little helpers ----------
 const sayBtn = (t, slow, cls) => `<button class="say ${cls || ''}" data-say="${esc(t)}"${slow ? ' data-slow="1"' : ''} aria-label="${slow ? 'Play slowly' : 'Play audio'}">${slow ? '<span class="turtle" aria-hidden="true">🐢</span>' : ICON.speaker}</button>`;
-const ring = (p, cls) => { const C = 2 * Math.PI * 16; return `<svg class="${cls || 'ring'}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" style="stroke:rgb(var(--fgc) / .18)" stroke-width="6"/><circle cx="20" cy="20" r="16" fill="none" style="stroke:var(--mango)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - Math.min(1, Math.max(0, p)))}" transform="rotate(-90 20 20)"/></svg>`; };
+const ring = (p, cls) => { const C = 2 * Math.PI * 16; return `<svg class="${cls || 'ring'}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" style="stroke:rgb(var(--fgc) / .18)" stroke-width="6"/><circle class="arc" cx="20" cy="20" r="16" fill="none" style="stroke:var(--mango)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - Math.min(1, Math.max(0, p)))}" transform="rotate(-90 20 20)"/></svg>`; };
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const unitWord = u => u.kind === 'w' ? 'word' : u.kind === 'd' ? 'line' : 'sentence';
 const unitLabel = u => u.course.free ? (CATEGORIES.find(c => c.id === u.cat) || {}).title || 'Topic' : `Unit ${u.idx + 1} · ${u.course.title}`;
@@ -12862,7 +13226,7 @@ function confetti(){
     if (i % 3 === 0) s.style.borderRadius = '50%';
     box.appendChild(s);
   }
-  document.body.appendChild(box); setTimeout(() => box.remove(), 2800);
+  document.body.appendChild(box); setTimeout(() => box.classList.add('fade'), 1600); setTimeout(() => box.remove(), 2400);
 }
 
 // ---------- toast & sheets ----------
@@ -12921,7 +13285,25 @@ function pathCourse(){
 // ---------- shared bits ----------
 function chips(){
   const st = streak(), t = today();
-  return `<span class="chip fire ${st ? 'on' : ''}" title="Day streak">${ICON.flame}<b>${st}</b></span><span class="chip xp" title="XP today (goal ${S.settings.goal})">${ring(t.xp / S.settings.goal, 'mini')}<b>${t.xp}</b></span>`;
+  return `<button class="chip fire ${st ? 'on' : ''}" data-act="dayinfo" aria-label="${st}-day streak">${ICON.flame}<b>${st}</b></button><button class="chip xp" data-act="dayinfo" aria-label="${t.xp} of ${S.settings.goal} XP today">${ring(t.xp / S.settings.goal, 'mini')}<b>${t.xp}<small>/${S.settings.goal}</small></b></button>`;
+}
+// After a wrong pick, say what the picked word actually means ("You: hindi = no; not")
+function givenMeaning(g, it){
+  const k = norm(g); if (!k || k === norm(it.tl) || k === norm(it.en)) return '';
+  const byTl = ALL.find(x => x.kind === it.kind && norm(x.tl) === k);
+  if (byTl) return ` <span class="gm">= ${esc(byTl.en)}</span>`;
+  const byEn = ALL.find(x => x.kind === it.kind && norm(x.en) === k);
+  return byEn ? ` <span class="gm">= ${esc(byEn.tl)}</span>` : '';
+}
+function DSEEN(x){ const c = S.cards[x.key]; if (c && c.s != null) return true; const w = SES && SES.work && SES.work.get && SES.work.get(x.key); return !!(w && w.seen > 0); }
+function dayInfo(){
+  const st = streak(), t = today(), g = S.settings.goal, now = Date.now(), wk = [];
+  for (let i = 6; i >= 0; i--){ const k = dayKey(now - i * DAY), d = S.days[k]; wk.push({on: !!(d && d.xp > 0), l: new Date(now - i * DAY).toLocaleDateString(undefined, {weekday: 'narrow'})}); }
+  openSheet(`<h2>Your day</h2>
+    <div class="dinfo"><span class="dic fire ${st ? 'on' : ''}">${ICON.flame}</span><div class="grow"><b>${st}-day streak</b><span class="sub">${st ? 'Days in a row you\'ve practised. Do any lesson today to keep it going.' : 'Practise today to start a streak. Each day in a row adds one.'}</span></div></div>
+    <div class="dweek">${wk.map(d => `<span class="${d.on ? 'on' : ''}"><i>${d.on ? ICON.flame : ''}</i>${d.l}</span>`).join('')}</div>
+    <div class="dinfo"><span class="dic">${ring(t.xp / g, 'mini')}</span><div class="grow"><b>${t.xp} / ${g} XP today</b><span class="sub">${t.xp >= g ? 'Daily goal done — nice work!' : `Your daily goal. You earn XP for every answer; ${g - t.xp} XP to go.`}</span></div></div>
+    <button class="btn line wide" id="d-goal">Change daily goal</button>`, el => { $('#d-goal', el).onclick = () => { closeSheet(); VIEW.tab = 'me'; VIEW.stack = []; go({p: 'settings'}); }; });
 }
 function unitState(u){ const s = US(u); return !unitOpen(u) ? 'locked' : s.passed ? 'done' : s.learned ? 'test' : 'open'; }
 function trow(u){
@@ -12942,7 +13324,7 @@ function pathHTML(co){
   co.units.forEach((u, i) => {
     if (i % 5 === 0 && co.units.length > 5) html += `<div class="psec"><span>Section ${i / 5 + 1}</span></div>`;
     const state = unitState(u), s = US(u), cur = u.id === curId, st = unitStats(u);
-    const inner = `<span class="ne">${state === 'locked' ? ICON.lock : uemo(u)}</span>${s.passed ? `<i class="tk">${ICON.check}</i>` : ''}${cur ? `<span class="here">${s.learned ? 'TEST' : st.seen ? 'CONTINUE' : 'START'}</span>` : ''}`;
+    const inner = `<span class="ne">${state === 'locked' ? ICON.lock : uemo(u)}</span>${s.passed ? `<i class="tk">${ICON.check}</i>` : ''}${cur && state !== 'locked' ? `<span class="here">${s.learned ? 'TEST' : st.seen ? 'CONTINUE' : 'START'}</span>` : ''}`;
     html += node(`${state}${cur ? ' cur' : ''}`, inner, `data-sheet="${u.id}" aria-label="${esc(u.t)}"`, esc(u.t), state === 'locked' ? '#2E2858' : ucolor(u), s.passed ? 1 : st.seen / st.n);
     if ((i + 1) % 5 === 0){
       const b = (i + 1) / 5 - 1, c = CP(co, b), o = cpOpen(co, b), cur2 = b === curCp;
@@ -13343,12 +13725,12 @@ function voiceSheet(){
   const drow = ({v, m}) => row('v:' + v.voiceURI, m.name, [m.native ? m.lang + (m.reg ? ' · ' + m.reg : '') : m.lang + ' accent' + (m.reg ? ' (' + m.reg + ')' : ''), m.g === 'F' ? 'female' : m.g === 'M' ? 'male' : ''].filter(Boolean).join(' · '), st.engine === 'device' && st.voice === v.voiceURI, Audio.quality(v) >= 3);
   if (nat.length) secs.push(`<h3 class="vh">${esc(LI.name)} voices on this device</h3><div class="vlist">${nat.map(drow).join('')}</div>`);
   if (oth.length) secs.push(`<h3 class="vh">Other accents</h3><p class="tiny dim vnote" style="margin-top:-4px">Voices from similar-sounding languages. Handy if your device has no ${esc(LI.name)} voice.</p><div class="vlist">${oth.map(drow).join('')}</div>`);
-  if (!metas.length) secs.push(`<p class="mute small">No ${esc(LI.name)} voices found on this device yet.</p>`);
+  if (!metas.length && !REC.ready()) secs.push(`<p class="mute small">No ${esc(LI.name)} voices found on this device yet.</p>`);
   const pct = Math.round((st.rate || 0.9) / 0.9 * 100);
   secs.splice(1, 0, `<h3 class="vh">Speed</h3><div class="spd"><span class="dim small">🐢</span><input type="range" id="v-spd" min="50" max="130" step="5" value="${pct}" aria-label="Speech speed"><span class="dim small">🐇</span><b id="v-spdl">${pct}%</b></div><p class="tiny dim vnote">100% is natural speed. The 🐢 button on exercises plays it slower still.</p>`);
   const pitch = st.pitch || 1;
   if (metas.length) secs.push(`<h3 class="vh">Pitch <span class="dim">(device voices)</span></h3><div class="seg sm wide">${[[0.8, 'Lower'], [1, 'Normal'], [1.2, 'Higher']].map(([v, l]) => `<button data-pitch="${v}" class="${pitch === v ? 'on' : ''}">${l}</button>`).join('')}</div>`);
-  const note = LANG === 'ja' ? (PLAT === 'ios' ? `<p class="small mute">iPhone has Japanese voices built in (Kyoko, Otoya). For more: Settings → Accessibility → Spoken Content → Voices → Japanese, and download an "Enhanced" or "Premium" voice.</p>` : `<p class="small mute">Most devices include a Japanese voice. On a computer, Microsoft Edge has natural Japanese voices (Nanami, Keita).</p>`)
+  const note = REC.ready() ? '' : LANG === 'ja' ? (PLAT === 'ios' ? `<p class="small mute">iPhone has Japanese voices built in (Kyoko, Otoya). For more: Settings → Accessibility → Spoken Content → Voices → Japanese, and download an "Enhanced" or "Premium" voice.</p>` : `<p class="small mute">Most devices include a Japanese voice. On a computer, Microsoft Edge has natural Japanese voices (Nanami, Keita).</p>`)
     : PLAT === 'ios' ? `<p class="small mute">On iPhone, Apple only lets web apps use its built-in voices. For natural Filipino audio, open Salita in Microsoft Edge on a computer (Blessica and Angelo) or Chrome on Android.</p>`
     : PLAT === 'android' ? `<p class="small mute">Best on Android: Settings → Text-to-speech → Google → Install voice data → Filipino. Then pick it here.</p>`
     : `<p class="small mute">Most natural on a computer: Microsoft Edge has natural Filipino voices (Blessica and Angelo).</p>`;
@@ -13441,6 +13823,7 @@ function act(a, id){
   if (a === 'voices') return voiceSheet();
   if (a === 'settings') return go({p: 'settings'});
   if (a === 'langs') return langSheet();
+  if (a === 'dayinfo') return dayInfo();
   if (a === 'fadd') return addFriendSheet();
   if (a === 'finvite') return inviteSheet();
   if (a === 'fshare') return shareProgress();
@@ -13495,9 +13878,15 @@ document.addEventListener('click', e => {
 // ---------- sessions ----------
 let SES = null;
 // Continuous, Drops-style learning: new words arrive one at a time, every answer is saved, stop any time.
-function startLearn(u){
+function startLearn(u, noted){
   if (!u) return;
   if (!unitOpen(u)) return toast(lockReason(u));
+  // grammar units: show the short lesson the first time, before the exercises
+  if (u.lesson && !noted && !US(u).noted && !US(u).learned){
+    return openSheet(`<p class="tiny dim" style="margin:0;letter-spacing:.08em;text-transform:uppercase;font-weight:800">Before you start</p><h2 style="margin-top:4px">${esc(u.t)}</h2><div class="notes lnote">${u.lesson}</div><button class="btn wide" id="ln-go">Let's go</button>`, el => {
+      $('#ln-go', el).onclick = () => { setUS(u, {noted: 1}); save(); closeSheet(); setTimeout(() => startLearn(u, true), 260); };
+    });
+  }
   S.lastCourse = u.course.id; S.lastUnit = u.id;
   const fresh = u.items.filter(it => !(S.cards[it.key] && S.cards[it.key].s != null));
   const gate = gateBlocked();
@@ -13618,7 +14007,7 @@ function setProg(){
   const n = SES.kind === 'learn' ? SES.target - (SES.base || 0) : SES.queue.length, i = SES.kind === 'learn' ? SES.steps - 1 - (SES.base || 0) : SES.i;
   SES.pmax = Math.max(SES.pmax, Math.min(1, i / n));
   $('#s-bar').style.width = Math.round(SES.pmax * 100) + '%';
-  if (SES.kind !== 'quiz') $('#s-count').innerHTML = SES.combo >= 3 ? `<span class="combo">🔥${SES.combo}</span>` : SES.kind === 'learn' && SES.learnedNow.length ? `<span class="newc">+${SES.learnedNow.length}</span>` : '';
+  if (SES.kind !== 'quiz') $('#s-count').innerHTML = SES.combo >= 3 ? `<span class="combo">🔥${SES.combo}</span>` : SES.kind === 'learn' && SES.learnedNow.length ? `<span class="newc">+${SES.learnedNow.length} new</span>` : '';
   emojify($('#s-count'));
 }
 function step(first){
@@ -13659,7 +14048,7 @@ function answer(task, res){
         if (multi){ if (!ok){ w.miss++; w.stage = Math.max(0, w.stage - 1); w.wait = 2; SES.missed.set(it.key, it); } return; }
         w.seen++;
         if (ok){ if (res.typo || res.hint) w.soft = true; w.stage++; w.wait = w.stage === 1 ? 2 : 3; if (w.ws === task.t && !res.typo && !res.hint) w.ws = null; if (w.known || w.stage >= (w.need || 3)) graduate(w); }
-        else { SES.missed.set(it.key, it); w.miss++; w.need = 3 + Math.min(2, w.miss >> 1); if (PRODSKILL.has(task.t)) w.ws = task.t; if (w.known){ w.known = false; w.stage = 0; w.relearn = true; } else { w.stage = Math.max(0, w.stage - 1); if (w.miss >= 2 && !w.relearned){ w.relearn = true; w.relearned = true; } } w.wait = 2; }
+        else { SES.missed.set(it.key, it); w.miss++; w.need = 3 + Math.min(1, w.miss >> 1); if (PRODSKILL.has(task.t)) w.ws = task.t; if (w.known){ w.known = false; w.stage = 0; w.relearn = true; } else { w.stage = Math.max(0, w.stage - 1); if (w.miss >= 2 && !w.relearned){ w.relearn = true; w.relearned = true; } } w.wait = 2; }
       } else if (task.rev){
         const c = S.cards[it.key]; bumpWeak(c, ok, res, task.t);
         if (task.maint){ if (!ok && c && c.s != null){ schedule(c, 1, now, ret); SES.missed.set(it.key, it); SES.revQ.push(it); } return; }
@@ -13678,7 +14067,7 @@ function answer(task, res){
     else if (!ok && c && c.s != null) schedule(c, 1, now, ret);
     if (!ok && !SES.isTest && SES.kind !== 'quiz'){
       const n = (SES.retries.get(it.key) || 0) + 1; SES.retries.set(it.key, n);
-      if (n <= 2) SES.queue.splice(Math.min(SES.i + 3, SES.queue.length), 0, mkTask(it, n === 1 ? 'recog' : 'prod', caps(), {retry: true}));
+      if (n <= 1) SES.queue.splice(Math.min(SES.i + 6, SES.queue.length), 0, mkTask(it, 'recog', caps(), {retry: true}));
     }
   });
   if (SES.kind === 'quiz' && !okAll){ SES.queue.push(mkTask(task.it || items[0], 'quiz', caps())); }
@@ -13697,7 +14086,7 @@ function showFeedback(task, res, ok){
   } else if (ok && res.typo){ cls = 'typo'; head = 'Close — mind the spelling'; body = `<div class="fba">${esc(it.tl)}</div><div class="fbe">${esc(it.en)}</div>`; }
   else if (ok && res.alt){ cls = 'good'; head = 'Tama! That works too.'; body = `<div class="fbe">This unit's word: <b>${esc(it.tl)}</b></div>`; }
   else if (ok){ cls = 'good'; head = SES.combo >= 5 && SES.combo % 5 === 0 ? `${SES.combo} in a row! 🔥` : praise(); }
-  else { cls = 'bad'; head = res.skipped ? 'Here it is' : 'Correct answer'; body = `<div class="fba">${it.emo ? `<span class="fbemo">${it.emo}</span>` : ''}${esc(it.tl)}${sayBtn(it.tl)}</div>${it.pr ? `<div class="fbe rom">${esc(it.pr)}</div>` : ''}<div class="fbe">${esc(it.en)}</div>${res.given ? `<div class="fbe you">You: “${esc(res.given)}”</div>` : ''}${res.heard ? `<div class="fbe you">Heard: “${esc(res.heard)}”</div>` : ''}`; }
+  else { cls = 'bad'; head = res.skipped ? 'Here it is' : 'Correct answer'; body = `<div class="fba">${it.emo ? `<span class="fbemo">${it.emo}</span>` : ''}${esc(it.tl)}${sayBtn(it.tl)}</div>${it.pr ? `<div class="fbe rom">${esc(it.pr)}</div>` : ''}<div class="fbe">${esc(it.en)}</div>${res.given ? `<div class="fbe you">You: “${esc(res.given)}”${givenMeaning(res.given, it)}</div>` : ''}${res.heard ? `<div class="fbe you">Heard: “${esc(res.heard)}”</div>` : ''}`; }
   ok ? SFX.good() : SFX.bad(); buzz(ok);
   setProg();
   if (ok && !res.typo && !res.alt){
@@ -13832,7 +14221,7 @@ const EX = {
   match(task, ex){ matchEx(task, ex, false); },
   tl2en(task, ex){
     const it = task.it;
-    ex.innerHTML = `${head('What does this mean?')}<div class="stage"><div class="bigword ${it.kind === 's' ? 's' : ''}">${esc(it.tl)}</div>${Audio.ok() ? `<div class="aud">${sayBtn(it.tl)}${sayBtn(it.tl, true)}</div>` : ''}</div>`;
+    ex.innerHTML = `${head(it.snd ? 'Which sound is this?' : 'What does this mean?')}<div class="stage"><div class="bigword ${it.kind === 's' ? 's' : ''}">${esc(it.tl)}</div>${Audio.ok() ? `<div class="aud">${sayBtn(it.tl)}${sayBtn(it.tl, true)}</div>` : ''}</div>`;
     autoplay(it.tl);
     const opts = shuffle([it, ...distractors(it, poolFor(it), 3, 'en')]);
     mcq(task, ex, it, opts, (o, html) => html ? `${o.emo && it.kind === 'w' ? `<span class="e">${o.emo}</span>` : ''}${esc(o.en)}` : o.en, false);
@@ -13846,7 +14235,7 @@ const EX = {
   pic(task, ex){ return EX.pword(task, ex); },
   listen(task, ex){
     const it = task.it; if (!Audio.ok()) return EX.tl2en(task, ex);
-    ex.innerHTML = `${head('Listen. What does it mean?')}<div class="stage"><div class="aud">${sayBtn(it.tl, false, 'big pulse')}${sayBtn(it.tl, true)}</div></div>`;
+    ex.innerHTML = `${head(it.snd ? 'Listen. Which sound is it?' : 'Listen. What does it mean?')}<div class="stage"><div class="aud">${sayBtn(it.tl, false, 'big pulse')}${sayBtn(it.tl, true)}</div></div>`;
     setTimeout(() => Audio.say(it.tl), 150);
     const opts = shuffle([it, ...distractors(it, poolFor(it), 3, 'en')]);
     mcq(task, ex, it, opts, (o, html) => html ? `${o.emo && it.kind === 'w' ? `<span class="e">${o.emo}</span>` : ''}${esc(o.en)}` : o.en, false);
@@ -13962,7 +14351,7 @@ function typeEx(task, ex, foot, audio){
   const check = () => {
     if (SES.locked) return; const v = inp.value; if (!v.trim()) return inp.focus();
     let r = checkTyped(v, it.acc);
-    if (!r.ok && !audio){ const other = ALL.find(x => x !== it && x.kind === it.kind && norm(x.en) === norm(it.en) && checkTyped(v, x.acc).exact); if (other) r = {ok: true, alt: true}; }
+    if (!r.ok && !audio){ const other = ALL.find(x => x !== it && x.kind === it.kind && gcore(x.en) === gcore(it.en) && checkTyped(v, x.acc).exact); if (other) r = {ok: true, alt: true}; }
     inp.disabled = true; answer(task, Object.assign({given: v, hint: task.hint}, r));
   };
   inp.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); check(); } });
