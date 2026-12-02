@@ -12943,7 +12943,7 @@ const RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: redu
 
 const DEF = {engine: 'auto', voice: '', rate: 0.9, autoplay: true, speak: true, listen: true, gate: true, gateN: 25, pass: 80, revSize: 25, ret: 0.9, goal: 100, sfx: true};
 function fresh(){ return {v: 2, cards: {}, units: {}, cps: {}, xp: 0, days: {}, settings: Object.assign({}, DEF), updated: 0, lastCourse: null, lastUnit: null, noSpeakUntil: 0, quizBest: 0, claimed: {}}; }
-function migrate(st){ const f = fresh(); st = Object.assign(f, st || {}); st.settings = Object.assign({}, DEF, st.settings || {}); if (!st.settings.v9){ st.settings.v9 = 1; if (st.settings.pass === 90) st.settings.pass = 80; } for (const k of ['cards', 'units', 'cps', 'days', 'claimed']) if (!st[k] || typeof st[k] !== 'object') st[k] = {}; return st; }
+function migrate(st){ const f = fresh(); st = Object.assign(f, st || {}); st.settings = Object.assign({}, DEF, st.settings || {}); if (!st.settings.v9){ st.settings.v9 = 1; if (st.settings.pass === 90) st.settings.pass = 80; } if (!st.settings.v10){ st.settings.v10 = 1; if (['auto', 'rec', ''].includes(st.settings.engine || '')) st.settings.rvoice = 'joy'; } for (const k of ['cards', 'units', 'cps', 'days', 'claimed']) if (!st[k] || typeof st[k] !== 'object') st[k] = {}; return st; }
 function lsGet(code){ try { const r = localStorage.getItem((LANGS_INFO[code] || LI).ls); return r ? JSON.parse(r) : null; } catch (e){ return null; } }
 let S = migrate(lsGet());
 function compact(){
@@ -13028,7 +13028,7 @@ const vlang = v => (/filipino|tagalog/i.test(v.name) ? 'fil' : String(v.lang || 
 const isFilV = v => !!v && (LI.voice[vlang(v)] || 0) >= 100;
 // ---------- built-in Tagalog voice: pre-rendered neural speech clips, packed into a few files ----------
 // Several voices; each has an index (text -> [file, offset, length]) and a few MP3 files.
-const RVOICES = {dora: ['Dora', 'Female · clear and bright'], alex: ['Alex', 'Male · calm'], sara: ['Sara', 'Female · soft'], nico: ['Nico', 'Male · deeper']};
+const RVOICES = {joy: ['Joy', 'Female · most natural · more lines each month'], dora: ['Dora', 'Female · clear and bright'], alex: ['Alex', 'Male · calm'], sara: ['Sara', 'Female · soft'], nico: ['Nico', 'Male · deeper']};
 // Change speed without changing pitch (WSOLA time-stretch), so slow speech still sounds natural.
 function stretchBuf(ctx, buf, f){
   const x = buf.getChannelData(0), sr = buf.sampleRate, N = Math.round(sr * 0.032) & ~1, H = N >> 1, tol = Math.round(sr * 0.006);
@@ -13048,13 +13048,14 @@ function stretchBuf(ctx, buf, f){
   for (let i = 0; i < end; i++) if (ws[i] > 0.05) y[i] /= ws[i];
   const out = ctx.createBuffer(1, Math.max(1, end), sr); out.getChannelData(0).set(y.subarray(0, Math.max(1, end))); return out;
 }
+const RFALL = {joy: 'dora'}; // voices still being recorded borrow missing lines from a complete one
 const REC = {
   list: null, idx: {}, ip: {}, raw: {}, dec: new Map(), ctx: null, src: null, tok: 0, unlocked: false,
   cur(){ const v = S.settings.rvoice, l = this.list || []; return l.includes(v) ? v : l[0]; },
-  init(){ if (LANG !== 'tl' || this.p) return; this.p = fetch('a/voices.json').then(r => r.ok ? r.json() : []).then(l => { this.list = (Array.isArray(l) ? l : []).filter(v => RVOICES[v]); return this.load(this.cur()); }).then(() => { this.warm(this.cur()); if (!SES) render(); }).catch(() => { this.list = []; }); },
+  init(){ if (LANG !== 'tl' || this.p) return; this.p = fetch('a/voices.json').then(r => r.ok ? r.json() : []).then(l => { this.list = (Array.isArray(l) ? l : []).filter(v => RVOICES[v]); return Promise.all([this.load(this.cur()), this.load(RFALL[this.cur()])]); }).then(() => { this.warm(this.cur()); if (RFALL[this.cur()]) this.warm(RFALL[this.cur()]); if (!SES) render(); }).catch(() => { this.list = []; }); },
   load(v){ if (!v) return Promise.resolve(null); if (this.idx[v]) return Promise.resolve(this.idx[v]); if (!this.ip[v]) this.ip[v] = fetch('a/' + v + '.json').then(r => r.ok ? r.json() : null).then(j => (this.idx[v] = j && Object.keys(j).length ? j : null), () => null); return this.ip[v]; },
   ready(){ const v = this.cur(); return LANG === 'tl' && !!(v && this.idx[v]); },
-  has(t){ return this.ready() && !!this.idx[this.cur()][String(t).trim()]; },
+  has(t){ if (!this.ready()) return false; const k = String(t).trim(), f = this.idx[RFALL[this.cur()]]; return !!(this.idx[this.cur()][k] || (f && f[k])); },
   speed(slow){ return Math.round(clamp((S.settings.rate || 0.9) / 0.9 * (slow ? 0.7 : 1), 0.4, 1.6) * 100) / 100; },
   chunk(v, n){ const k = v + n, c = this.raw[k]; if (c) return Promise.resolve(c); return (this.raw[k] = fetch('a/' + v + n + '.mp3').then(r => { if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); }).then(b => (this.raw[k] = b), e => { delete this.raw[k]; throw e; })); },
   unlock(){
@@ -13073,7 +13074,7 @@ const REC = {
   },
   memo(k, b){ this.dec.set(k, b); if (this.dec.size > 90) this.dec.delete(this.dec.keys().next().value); return b; },
   async play(text, slow, voice){
-    const v = voice || this.cur(), I = this.idx[v] || await this.load(v), t = String(text).trim(), e = I && I[t]; if (!e) return false;
+    const v = voice || this.cur(), I = this.idx[v] || await this.load(v), t = String(text).trim(), e = I && I[t]; if (!e) return RFALL[v] && RFALL[v] !== v && this.list.includes(RFALL[v]) ? this.play(text, slow, RFALL[v]) : false;
     this.unlock(); if (!this.ctx) return false;
     this.stop(); const my = this.tok; try { if (Audio.synth) Audio.synth.cancel(); } catch (er){}
     const f = this.speed(slow), key = v + '|' + t;
@@ -13104,6 +13105,7 @@ const Audio = {
     if (st.engine === 'rec' && !noRec && REC.ready()) return {k: 'rec'};
     if (st.engine === 'claude' && this.tts && !this.ttsBad) return {k: 'claude'};
     if (st.engine === 'device' && st.voice){ const v = this.voices.find(x => x.voiceURI === st.voice); if (v) return {k: 'dev', v}; }
+    if (!noRec && REC.ready() && RFALL[REC.cur()]) return {k: 'rec'}; // the natural recorded voice beats device voices
     const best = this.cands[0];
     if (best && isFilV(best) && this.quality(best) >= 3) return {k: 'dev', v: best};
     if (!noRec && REC.ready()) return {k: 'rec'};
@@ -13838,7 +13840,7 @@ function voiceSheet(){
     $$('[data-v]', el).forEach(b => b.onclick = () => {
       const id = b.dataset.v;
       if (id === 'auto'){ st.engine = 'auto'; st.voice = ''; }
-      else if (id.startsWith('r:')){ st.engine = 'rec'; st.rvoice = id.slice(2); REC.load(st.rvoice).then(() => REC.warm(st.rvoice)); }
+      else if (id.startsWith('r:')){ st.engine = 'rec'; st.rvoice = id.slice(2); REC.load(st.rvoice).then(() => REC.warm(st.rvoice)); if (RFALL[st.rvoice]) REC.load(RFALL[st.rvoice]).then(() => REC.warm(RFALL[st.rvoice])); }
       else if (id.startsWith('c:')){ st.engine = 'claude'; st.cvoice = id.slice(2); }
       else { st.engine = 'device'; st.voice = id.slice(2); }
       save(); Audio.say(sample); voiceSheet(); render();

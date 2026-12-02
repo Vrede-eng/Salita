@@ -12,6 +12,6 @@ Kana stroke order: [KanjiVG](https://kanjivg.tagaini.net) by Ulrich Apel, CC BY-
 
 JLPT word lists: [open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks) (MIT), based on lists by Jonathan Waller (tanos.co.uk, CC BY). Tagalog word frequencies: [FrequencyWords](https://github.com/hermitdave/FrequencyWords) by Hermit Dave (OpenSubtitles 2018, CC BY-SA 4.0).
 
-Built-in Tagalog voice: recorded offline with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) by hexgrad (Apache 2.0), via the [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) export (Apache 2.0), from Salita's own Tagalog pronunciation rules. The clips are in `a/`.
+Built-in Tagalog voice: recorded offline with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) by hexgrad (Apache 2.0), via the [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) export (Apache 2.0), from Salita's own Tagalog pronunciation rules. The clips are in `a/`. The Joy voice (`a/joy*`) was recorded with [Cartesia](https://cartesia.ai) Sonic on its free plan, for personal, non-commercial use.
 
 Friends: tap Share my progress to send a link; nothing is uploaded anywhere — the link itself carries your stats.
