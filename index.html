@@ -13074,7 +13074,7 @@ const REC = {
   },
   memo(k, b){ this.dec.set(k, b); if (this.dec.size > 90) this.dec.delete(this.dec.keys().next().value); return b; },
   async play(text, slow, voice){
-    const v = voice || this.cur(), I = this.idx[v] || await this.load(v), t = String(text).trim(), e = I && I[t]; if (!e) return RFALL[v] && RFALL[v] !== v && this.list.includes(RFALL[v]) ? this.play(text, slow, RFALL[v]) : false;
+    const v = voice || this.cur(), I = this.idx[v] || await this.load(v), t = String(text).trim(), e = I && I[t]; if (!e){ const fb = RFALL[v]; if (!fb || fb === v || !this.list.includes(fb)) return false; if (Date.now() - (this.ft || 0) > 45000){ this.ft = Date.now(); toast(`🎙️ ${RVOICES[v][0]} hasn't recorded this one yet, so ${RVOICES[fb][0]} is reading it`); } return this.play(text, slow, fb); }
     this.unlock(); if (!this.ctx) return false;
     this.stop(); const my = this.tok; try { if (Audio.synth) Audio.synth.cancel(); } catch (er){}
     const f = this.speed(slow), key = v + '|' + t;
@@ -13977,7 +13977,7 @@ document.addEventListener('click', e => {
 }, true);
 
 // ---------- sessions ----------
-let SES = null;
+let SES = null; try { Object.defineProperty(window, '__busy', {get: () => !!SES}); } catch (e){} // don't auto-reload for an app update mid-lesson
 // Continuous, Drops-style learning: new words arrive one at a time, every answer is saved, stop any time.
 function startLearn(u, noted){
   if (!u) return;
@@ -14608,6 +14608,6 @@ importFriendFromURL();
 
 }
 </script>
-<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){var had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(had&&!window.__busy)location.reload();});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){})})}</script>
 </body>
 </html>
