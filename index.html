@@ -744,6 +744,12 @@ button.chip{cursor:pointer;color:var(--ink);font:inherit;font-weight:800;font-si
 [data-theme=light] .top{background:rgb(245 243 251 / .97)}
 .fbe .gm{opacity:.85;font-weight:600}
 
+.fjoin{display:flex;align-items:center;gap:6px;margin:14px 0 10px}.fjoin .tin{flex:1;margin:0}
+.fsearch{display:flex;align-items:center;gap:8px;margin:12px 16px 0;padding:0 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}.fsearch svg{width:18px;height:18px;color:var(--dim);flex:none}.fsearch .tin{border:0;background:transparent;margin:0;flex:1;padding-left:0}
+#f-res{margin:6px 16px 0}#f-res .frow{padding:8px 10px}
+.fcd{letter-spacing:.06em;color:var(--ink)}
+.lbseg{margin:6px 16px 4px}
+
 </style>
 </head>
 <body>
@@ -12654,89 +12660,129 @@ const ago = t => { const d = Math.floor((Date.now() - t) / DAY); return d <= 0 ?
 function weekXP(sn){ const off = Math.floor((Date.now() - sn.t) / DAY); return Object.values(sn.L).reduce((a, x) => a + (x.wk || []).reduce((b, v, i) => b + (6 - i + off <= 6 ? v : 0), 0), 0); }
 function bars(wk){ const m = Math.max(10, ...wk); return `<span class="fbars">${wk.map(v => `<i style="height:${Math.max(6, Math.round(v / m * 100))}%" class="${v ? 'on' : ''}"></i>`).join('')}</span>`; }
 function langLine(code, x){ const L = LANGS_INFO[code]; return `<div class="flang"><span class="noemo">${L.flag}</span><b>${x.w.toLocaleString()}</b><em>words</em><span class="tag">${esc(x.lv)}</span>${x.s ? `<span class="fst">${ICON.flame}${x.s}</span>` : ''}${bars(x.wk)}</div>`; }
-// ---------- automatic friends (in Claude): everyone who has this app shares stats through its database ----------
-const FS = {state: 'off', db: null, uid: null, owner: false, can: null, list: {}, loaded: false, slow: false, denied: false, busy: false, again: false, last: '', timer: null};
-async function initFriendSync(){
-  if (FS.state !== 'off' || !(window.claude && typeof window.claude.use === 'function')) return;
-  FS.state = 'starting';
-  try {
-    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
-    const id = db && user ? await user.id() : null;
-    if (!id){ FS.state = 'none'; return refreshFriends(); }
-    FS.db = db; FS.uid = id;
-    try { FS.owner = !!(await user.isOwner()); } catch (e){}
-    try { FS.can = await user.can('data.write'); } catch (e){ FS.can = null; }
-    FS.state = 'on'; refreshFriends();
-    const to = setTimeout(() => { if (!FS.loaded){ FS.slow = true; refreshFriends(); } }, 10000);
-    db.collection('players').onSnapshot(qs => {
-      if (!qs.metadata || !qs.metadata.fromCache){ clearTimeout(to); FS.slow = false; }
-      const m = {}; qs.docs.forEach(d => { if (d.id === FS.uid || !d.exists) return; const sn = playerSnap(d.id, d.data()); if (sn && !(PREFS.fmute || {})[sn.id]) m[sn.id] = sn; });
-      FS.list = m; FS.loaded = true; refreshFriends();
-    }, e => { clearTimeout(to); FS.err = e && e.code; FS.loaded = true; refreshFriends(); });
-    pushPlayer();
-  } catch (e){ FS.state = 'none'; refreshFriends(); }
+// ---------- Friends: free online server (Supabase) — friend codes, username search, automatic updates ----------
+const CF_URL = 'https://trgyxsuonucuuxefbqyg.supabase.co/rest/v1/rpc/', CF_KEY = 'sb_publishable_tecQfYiD9HJ8GM3fzM-O3Q_V7fdw5yk';
+const FS = {lb: {}, lbKind: 'week', lbWho: 'friends', list: [], loaded: false, err: '', busy: false, again: false, last: '', timer: null, poll: null, results: null, q: ''};
+async function cf(fn, body){
+  const r = await fetch(CF_URL + fn, {method: 'POST', headers: {apikey: CF_KEY, 'Content-Type': 'application/json'}, body: JSON.stringify(body || {})});
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((j && j.message) || ('HTTP ' + r.status));
+  return j;
 }
-function refreshFriends(){ if (VIEW.tab === 'friends' && !SES && !document.getElementById('scrim')) render(); }
-function playerSnap(id, d){ try { const o = JSON.parse(String((d && d.json) || '')); o.v = 1; o.id = 'p:' + id; return cleanSnap(o); } catch (e){ return null; } }
-const syncOn = () => FS.state === 'on' || FS.state === 'starting';
-const canPost = () => FS.state === 'on' && FS.can !== false && !FS.denied;
-async function pushPlayer(){
-  if (!canPost()) return;
+function totals(sn){ const v = Object.values(sn.L); return {w: v.reduce((a, x) => a + (x.w || 0), 0), x: v.reduce((a, x) => a + (x.x || 0), 0), s: Math.max(0, ...v.map(x => x.s || 0)), wx: weekXP(sn)}; }
+const me = () => PREFS.cf && PREFS.cf.id ? PREFS.cf : null;
+const auth = () => ({p_id: me().id, p_secret: me().secret});
+function newSecret(){ const a = new Uint8Array(24); crypto.getRandomValues(a); return Array.from(a, b => b.toString(16).padStart(2, '0')).join(''); }
+function cfSnap(r){ const st = r.stats || {}; return cleanSnap({v: 1, id: 'c:' + r.code, n: r.name || r.username, a: r.avatar, t: Date.parse(r.updated_at) || 0, L: st.L || {}}); }
+function refreshFriends(){ if (VIEW.tab === 'friends' && !SES && !document.getElementById('scrim')){ const a = document.activeElement, typing = a && a.id === 'f-q'; if (typing) return; render(); drawResults(); } }
+async function loadBoard(){
+  try { FS.lb[FS.lbKind] = await cf('leaderboard', {p_kind: FS.lbKind}); } catch (e){}
+  refreshFriends();
+}
+async function loadFriends(){
+  if (!me()) return;
+  try { const rows = await cf('my_friends', auth()); FS.list = (rows || []).map(r => Object.assign(cfSnap(r), {code: r.code, username: r.username})).filter(Boolean); FS.err = ''; }
+  catch (e){ FS.err = navigator.onLine === false ? 'You\'re offline — showing the last update.' : 'Can\'t reach the friends server right now.'; }
+  FS.loaded = true; refreshFriends();
+}
+async function pushPlayer(force){
+  if (!me()) return;
   if (FS.busy){ FS.again = true; return; }
-  const ref = FS.db.doc('players/' + FS.uid);
+  const sn = mySnap(), body = Object.assign(auth(), {p_username: null, p_name: PREFS.name || null, p_avatar: PREFS.avatar || null, p_stats: Object.assign({L: sn.L}, totals(sn)), p_hidden: !!PREFS.fhide});
+  const cmp = JSON.stringify([body.p_name, body.p_avatar, body.p_hidden, sn.L]);
+  if (!force && cmp === FS.last) return;
   FS.busy = true;
-  try {
-    if (PREFS.fhide){ if (FS.last !== 'hidden'){ await ref.delete(); FS.last = 'hidden'; } }
-    else {
-      const sn = mySnap(); delete sn.id; const cmp = JSON.stringify(Object.assign({}, sn, {t: dayKey(sn.t)}));
-      if (cmp !== FS.last){ await ref.set({json: JSON.stringify(sn), t: sn.t}); FS.last = cmp; }
-    }
-  } catch (e){ if (e && e.code === 'invalid_argument'){ FS.denied = true; refreshFriends(); } }
+  try { await cf('update_player', body); FS.last = cmp; } catch (e){}
   FS.busy = false; if (FS.again){ FS.again = false; setTimeout(pushPlayer, 1500); }
 }
-function pushPlayerSoon(){ if (!canPost()) return; clearTimeout(FS.timer); FS.timer = setTimeout(pushPlayer, 8000); }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && canPost()){ clearTimeout(FS.timer); pushPlayer(); } });
-function inviteSheet(){
-  openSheet(`<h2>Add friends</h2><p class="small mute" style="margin:4px 0 12px">Friends who use this Salita show up here by themselves, and their words, streaks and XP update automatically.</p>
-    <ol class="fsteps"><li>At the top of Salita in the Claude app, tap <b>Share</b>.</li><li>Type your friend's email and invite them with <b>Can edit</b>, so the app can save their progress.</li><li>They open Salita from the invite email, signed in to Claude. You'll both appear here.</li></ol>
-    <p class="small mute">"Can edit" also lets them change the app itself, so only invite people you trust. They need a Claude account with that email.</p>
-    <button class="btn wide" id="f-ok">Got it</button>`, el => { $('#f-ok', el).onclick = closeSheet; });
+function pushPlayerSoon(){ if (!me()) return; clearTimeout(FS.timer); FS.timer = setTimeout(pushPlayer, 6000); }
+function initFriendSync(){
+  if (!me()) return;
+  pushPlayer(); loadFriends();
+  clearInterval(FS.poll); FS.poll = setInterval(() => { if (document.visibilityState === 'visible' && VIEW.tab === 'friends' && !SES){ loadFriends(); if (FS.lbWho === 'all') loadBoard(); } }, 15000);
 }
+document.addEventListener('visibilitychange', () => { if (!me()) return; if (document.visibilityState === 'hidden'){ clearTimeout(FS.timer); pushPlayer(); } else loadFriends(); });
+async function cfJoin(username){
+  const u = String(username || '').trim().toLowerCase();
+  if (!/^[a-z0-9_.]{3,20}$/.test(u)) return toast('3–20 letters, numbers, _ or .');
+  try {
+    if (!(await cf('username_free', {p_username: u}))) return toast('That username is taken — try another');
+    const secret = newSecret(), r = (await cf('register_player', {p_secret: secret, p_username: u, p_name: PREFS.name || u, p_avatar: PREFS.avatar || '🦊'}))[0];
+    PREFS.cf = {id: r.id, secret, code: r.code, username: u}; if (!PREFS.name) PREFS.name = u; savePrefs();
+    toast('You\'re in! Your friend code is ' + r.code); initFriendSync(); render();
+  } catch (e){ toast('Couldn\'t reach the friends server — check your internet'); }
+}
+async function cfSearch(q){
+  FS.q = q; q = q.trim();
+  if (q.length < 2){ FS.results = null; return drawResults(); }
+  try { const rows = await cf('search_players', {p_q: q}); if (FS.q.trim() !== q) return; FS.results = (rows || []).filter(r => !me() || r.code !== me().code); }
+  catch (e){ FS.results = []; }
+  drawResults();
+}
+function drawResults(){
+  const el = document.getElementById('f-res'); if (!el) return;
+  if (FS.results == null){ el.innerHTML = ''; return; }
+  const have = new Set(FS.list.map(f => f.code));
+  el.innerHTML = FS.results.length ? FS.results.map(r => `<div class="frow"><span class="fav sm">${esc(r.avatar)}</span><span class="grow"><b>${esc(r.name || r.username)}</b><span class="sub">@${esc(r.username)}</span></span>${have.has(r.code) ? '<span class="tag ok">Friends</span>' : `<button class="btn sm" data-addc="${esc(r.code)}">Add</button>`}</div>`).join('') : '<p class="small mute" style="margin:6px 4px">Nobody found. Try their exact username or 6-letter code.</p>';
+  $$('[data-addc]', el).forEach(b => b.onclick = () => cfAdd(b.dataset.addc));
+}
+async function cfAdd(code){
+  try { const n = await cf('add_friend', Object.assign(auth(), {p_code: code})); if (n === null) return toast('No one has that code'); if (n === '') return toast('That\'s your own code 🙂'); toast('You and ' + n + ' are now friends'); FS.results = null; FS.q = ''; await loadFriends(); }
+  catch (e){ toast('Couldn\'t add — check your internet'); }
+}
+function copyText(t, msg){ const done = () => toast(msg); if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else done(); }
+async function shareProgress(){
+  if (!me()) return;
+  const t = `Add me on Salita! My friend code is ${me().code} (or search @${me().username}).`;
+  if (navigator.share){ try { await navigator.share({title: 'Salita', text: t}); return; } catch (e){ if (e && e.name === 'AbortError') return; } }
+  copyText(t, 'Copied — paste it to your friend');
+}
+function inviteSheet(){ shareProgress(); }
+function addFriendSheet(){ VIEW.tab = 'friends'; render(); setTimeout(() => { const i = document.getElementById('f-q'); if (i) i.focus(); }, 50); }
 function friendsPage(){
-  const sync = syncOn(), me = mySnap();
-  const synced = Object.values(FS.list), linked = Object.values(PREFS.friends || {}).map(f => f.snap);
-  const F = synced.concat(linked).sort((a, b) => weekXP(b) - weekXP(a));
-  const board = [Object.assign({me: true}, me)].concat(F).map(sn => ({sn, xp: weekXP(sn)})).sort((a, b) => b.xp - a.xp), top = Math.max(1, ...board.map(b => b.xp));
-  const last = PREFS.lastShare, stale = !last || Date.now() - last > 3 * DAY;
-  const upd = sn => sn.id.startsWith('p:') ? (Date.now() - sn.t < 10 * 60e3 ? 'Active now' : 'Active ' + ago(sn.t)) : 'Updated ' + ago(sn.t);
-  const status = !sync ? (last ? 'Progress shared ' + ago(last) : 'You haven\'t shared your progress yet')
-    : PREFS.fhide ? 'Hidden — friends can\'t see your progress'
-    : (FS.can === false || FS.denied) ? 'Your progress can\'t be shared from here'
-    : 'Friends see your progress automatically';
-  const head = `<header class="top"><h1 class="ttl">Friends</h1>${sync ? (FS.owner ? '<button class="btn sm ghost" data-act="finvite">＋ Add</button>' : '') : '<button class="btn sm ghost" data-act="fadd">＋ Add</button>'}</header>
-  <section class="fme"><button class="fav" data-act="fprofile" aria-label="Edit name and picture">${me.a}</button><div class="grow"><b>${esc(PREFS.name ? me.n : 'Add your name')}</b><span class="sub">${esc(status)}</span></div><button class="btn sm ghost" data-act="fprofile">Edit</button></section>
-  ${sync ? `${canPost() || FS.state !== 'on' ? `<div class="fsync"><div class="grow"><b>Show my progress to friends</b><span class="sub">Name, picture, words, streak and XP</span></div><input type="checkbox" class="sw" id="f-show"${PREFS.fhide ? '' : ' checked'} aria-label="Show my progress to friends"></div>` : ''}
-    ${(FS.can === false || FS.denied) && !PREFS.fhide ? `<p class="small mute fnote">To share your own progress here, ask the person who shared Salita with you to invite your email with <b>Can edit</b>.</p>` : ''}
-    ${FS.slow && !FS.loaded ? '<p class="small mute fnote">Can\'t reach your friends right now — check your connection.</p>' : ''}`
-  : `<div class="fbtns"><button class="btn wide" data-act="fshare">${stale && last ? 'Send an update' : 'Share my progress'}</button></div>`}`;
-  if (!F.length){
-    if (sync) return head + `<section class="fempty"><div class="fe-art">👋</div><h2>Learn together</h2>${FS.owner
-      ? `<p>Invite friends to this Salita and they'll show up here by themselves. Their words, streaks and weekly XP update automatically — no links to send.</p><button class="btn wide" data-act="finvite">How to add friends</button>`
-      : `<p>Friends who use this Salita show up here by themselves, with their words, streaks and weekly XP. ${FS.loaded ? 'Nobody else is here yet.' : 'Loading…'}</p>`}</section>`;
-    return head + `<section class="fempty"><div class="fe-art">👋</div><h2>Learn together</h2><p>Tap <b>Share my progress</b> and send the link to a friend. When they open it, you show up in their Friends tab. Ask them to send theirs back, and you'll see each other's words, levels, streaks and weekly XP.</p><p class="small mute">Send a new link every few days to update your stats. No account needed.</p><button class="btn line wide" data-act="fadd">I have a friend's link or code</button></section>`;
-  }
-  return head + `<h3 class="sh">This week <span>XP, last 7 days</span></h3><div class="list fboard">${board.map((b, i) => `<div class="frow ${b.sn.me ? 'me' : ''}" ${b.sn.me ? '' : `data-act="fview" data-id="${esc(b.sn.id)}"`} role="${b.sn.me ? '' : 'button'}"><span class="frk">${['🥇', '🥈', '🥉'][i] || i + 1}</span><span class="fav sm">${esc(b.sn.a)}</span><span class="grow"><b>${b.sn.me ? 'You' : esc(b.sn.n)}</b><span class="fbar"><i style="width:${Math.round(b.xp / top * 100)}%"></i></span></span><b class="fxp">${b.xp.toLocaleString()}</b></div>`).join('')}</div>
-  <h3 class="sh">Your friends</h3>${F.map(sn => `<section class="fcard" data-act="fview" data-id="${esc(sn.id)}" role="button"><div class="row"><span class="fav">${esc(sn.a)}</span><div class="grow"><b>${esc(sn.n)}</b><span class="sub">${upd(sn)}</span></div><span class="chev">${ICON.chev}</span></div>${Object.entries(sn.L).map(([c, x]) => langLine(c, x)).join('') || '<p class="small mute">No progress yet</p>'}</section>`).join('')}`;
+  const head = `<header class="top"><h1 class="ttl">Friends</h1></header>`;
+  if (!me()) return head + `<section class="fempty"><div class="fe-art">👋</div><h2>Learn with friends</h2>
+    <p>Pick a username. Friends can then find you by searching it or by typing your friend code, and you'll see each other's words, streaks and XP — updating automatically.</p>
+    <div class="fjoin"><span class="mute">@</span><input id="f-user" class="tin sm" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="username" value="${esc((PREFS.name || '').toLowerCase().replace(/[^a-z0-9_.]/g, ''))}"></div>
+    <button class="btn wide" data-act="fjoin">Create my friend profile</button>
+    <p class="small mute">No password or email. Only your username, name, picture and learning stats are shared.</p></section>`;
+  const sn = mySnap(), F = FS.list.slice().sort((a, b) => weekXP(b) - weekXP(a));
+  const board = [Object.assign({me: true}, sn)].concat(F).map(s => ({sn: s, xp: weekXP(s)})).sort((a, b) => b.xp - a.xp), top = Math.max(1, ...board.map(b => b.xp));
+  const upd = s => Date.now() - s.t < 10 * 60e3 ? 'Active now' : 'Active ' + ago(s.t);
+  return head + `<section class="fme"><button class="fav" data-act="fprofile" aria-label="Edit name and picture">${esc(sn.a)}</button><div class="grow"><b>${esc(PREFS.name || me().username)}</b><span class="sub">@${esc(me().username)} · code <b class="fcd">${esc(me().code)}</b></span></div><button class="btn sm ghost" data-act="fshare">Share</button></section>
+  <div class="fsearch">${ICON.search || ''}<input id="f-q" class="tin sm" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Add friends: search username or code" value="${esc(FS.q)}"></div><div id="f-res" class="list"></div>
+  <div class="fsync"><div class="grow"><b>Show my progress to friends</b><span class="sub">Turn off to hide your stats and stay out of search</span></div><input type="checkbox" class="sw" id="f-show"${PREFS.fhide ? '' : ' checked'} aria-label="Show my progress to friends"></div>
+  ${FS.err ? `<p class="small mute fnote">${esc(FS.err)}</p>` : ''}
+  ${boardHTML(sn, F)}
+  ${F.length ? `  <h3 class="sh">Your friends</h3>${F.map(f => `<section class="fcard" data-act="fview" data-id="${esc(f.id)}" role="button"><div class="row"><span class="fav">${esc(f.a)}</span><div class="grow"><b>${esc(f.n)}</b><span class="sub">${upd(f)}</span></div><span class="chev">${ICON.chev}</span></div>${Object.entries(f.L).map(([c, x]) => langLine(c, x)).join('') || '<p class="small mute">No progress yet</p>'}</section>`).join('')}`
+  : `<section class="fempty"><p>${FS.loaded ? 'No friends yet. Search for a friend\'s username above, or tap <b>Share</b> to send them your code.' : 'Loading…'}</p></section>`}`;
 }
+const LBK = [['week', 'This week', 'XP'], ['streak', 'Streak', 'days'], ['words', 'Words', 'words']];
+function scoreOf(s, k){ const t = totals(s); return k === 'streak' ? t.s : k === 'words' ? t.w : t.wx; }
+function boardHTML(sn, F){
+  const k = FS.lbKind, unit = LBK.find(x => x[0] === k)[2];
+  let rows;
+  if (FS.lbWho === 'all'){
+    const L = FS.lb[k]; if (!L) { loadBoard(); rows = null; }
+    else rows = L.map(r => ({me: me() && r.code === me().code, a: r.avatar, n: r.name || r.username, v: r.score, id: 'c:' + r.code}));
+  } else rows = [{me: true, a: sn.a, n: 'You', v: scoreOf(sn, k)}].concat(F.map(f => ({a: f.a, n: f.n, v: scoreOf(f, k), id: f.id})));
+  if (rows) rows.sort((a, b) => b.v - a.v);
+  const top = rows ? Math.max(1, ...rows.map(r => r.v)) : 1;
+  return `<h3 class="sh">Leaderboard</h3>
+  <div class="seg sm wide lbseg">${[['friends', 'Friends'], ['all', 'Everyone']].map(([v, l]) => `<button data-lbw="${v}" class="${FS.lbWho === v ? 'on' : ''}">${l}</button>`).join('')}</div>
+  <div class="seg sm wide lbseg">${LBK.map(([v, l]) => `<button data-lbk="${v}" class="${k === v ? 'on' : ''}">${l}</button>`).join('')}</div>
+  <div class="list fboard">${!rows ? '<p class="small mute" style="margin:8px">Loading…</p>' : rows.length < 2 && FS.lbWho === 'friends' ? '<p class="small mute" style="margin:8px">Add friends to compete with them here.</p>' : rows.slice(0, 50).map((r, i) => `<div class="frow ${r.me ? 'me' : ''}" ${!r.me && FS.list.some(f => f.id === r.id) ? `data-act="fview" data-id="${esc(r.id)}"` : ''}><span class="frk">${['🥇', '🥈', '🥉'][i] || i + 1}</span><span class="fav sm">${esc(r.a)}</span><span class="grow"><b>${r.me ? 'You' : esc(r.n)}</b><span class="fbar"><i style="width:${Math.round(r.v / top * 100)}%"></i></span></span><b class="fxp">${r.v.toLocaleString()} <small class="dim">${unit}</small></b></div>`).join('')}</div>`;
+}
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-lbw],[data-lbk]'); if (!t) return; if (t.dataset.lbw) FS.lbWho = t.dataset.lbw; if (t.dataset.lbk) FS.lbKind = t.dataset.lbk; if (FS.lbWho === 'all') loadBoard(); render(); });
 function friendSheet(id){
-  const synced = String(id).startsWith('p:'), f = synced ? null : (PREFS.friends || {})[id], sn = synced ? FS.list[id] : f && f.snap; if (!sn) return;
-  openSheet(`<div class="exhead"><span class="fav big">${esc(sn.a)}</span><div><h2>${esc(sn.n)}</h2><p class="small mute" style="margin:2px 0 0">Updated ${ago(sn.t)} · ${weekXP(sn).toLocaleString()} XP this week</p></div></div>
+  const sn = FS.list.find(f => f.id === id); if (!sn) return;
+  openSheet(`<div class="exhead"><span class="fav big">${esc(sn.a)}</span><div><h2>${esc(sn.n)}</h2><p class="small mute" style="margin:2px 0 0">@${esc(sn.username)} · ${weekXP(sn).toLocaleString()} XP this week</p></div></div>
     ${Object.entries(sn.L).map(([c, x]) => `<div class="card fdet"><div class="row"><span class="noemo fflag">${LANGS_INFO[c].flag}</span><b class="grow">${esc(LANGS_INFO[c].name)}</b><span class="tag">${esc(x.lv)}</span></div>
       <div class="fstats"><div><b>${x.w.toLocaleString()}</b><em>words</em></div><div><b>${x.x.toLocaleString()}</b><em>total XP</em></div><div><b>${x.s}</b><em>day streak</em></div></div>
-      <div class="fweek">${bars(x.wk)}<span class="small mute">last 7 days (as of ${ago(sn.t)})</span></div>${x.ex.length ? `<p class="small" style="margin:8px 0 0">Passed tests: ${x.ex.map(e => `<span class="tag ok">✓ ${esc(e)}</span>`).join(' ')}</p>` : ''}</div>`).join('')}
-    <p class="small mute">${synced ? `Updates automatically whenever ${esc(sn.n)} practises.` : `Ask ${esc(sn.n)} to send a new link to see their latest progress.`}</p>
-    <button class="btn line wide danger" id="f-rm">${synced ? 'Hide from my list' : 'Remove friend'}</button>`, el => {
-    $('#f-rm', el).onclick = () => { if (synced){ (PREFS.fmute || (PREFS.fmute = {}))[id] = 1; delete FS.list[id]; } else delete PREFS.friends[id]; savePrefs(); closeSheet(); render(); toast(synced ? 'Hidden' : 'Friend removed'); };
+      <div class="fweek">${bars(x.wk)}<span class="small mute">last 7 days</span></div>${x.ex.length ? `<p class="small" style="margin:8px 0 0">Passed tests: ${x.ex.map(e => `<span class="tag ok">✓ ${esc(e)}</span>`).join(' ')}</p>` : ''}</div>`).join('') || '<p class="small mute">No progress shared yet.</p>'}
+    <p class="small mute">Updates automatically whenever ${esc(sn.n)} practises.</p>
+    <button class="btn line wide danger" id="f-rm">Remove friend</button>`, el => {
+    $('#f-rm', el).onclick = async () => { try { await cf('remove_friend', Object.assign(auth(), {p_friend_code: sn.code})); } catch (e){ return toast('Couldn\'t remove — check your internet'); } FS.list = FS.list.filter(f => f !== sn); closeSheet(); render(); toast('Friend removed'); };
   });
 }
 function profileSheet(then){
@@ -12746,31 +12792,12 @@ function profileSheet(then){
     <p class="small mute" style="margin:14px 0 6px">Picture</p><div class="avgrid">${AVATARS.map(a => `<button class="avb ${a === av ? 'on' : ''}" data-av="${a}">${a}</button>`).join('')}</div>
     <button class="btn wide" id="f-save" style="margin-top:14px">Save</button>`, el => {
     $$('[data-av]', el).forEach(b => b.onclick = () => { av = b.dataset.av; $$('[data-av]', el).forEach(x => x.classList.toggle('on', x === b)); });
-    $('#f-save', el).onclick = () => { const n = $('#f-name', el).value.trim().slice(0, 24); if (!n) return toast('Add your name first'); PREFS.name = n; PREFS.avatar = av; savePrefs(); closeSheet(); render(); pushPlayerSoon(); if (then) setTimeout(then, 280); };
+    $('#f-save', el).onclick = () => { const n = $('#f-name', el).value.trim().slice(0, 24); if (!n) return toast('Add your name first'); PREFS.name = n; PREFS.avatar = av; savePrefs(); closeSheet(); render(); pushPlayer(true); if (then) setTimeout(then, 280); };
   });
 }
-async function shareProgress(){
-  if (!PREFS.name) return profileSheet(shareProgress);
-  const code = b64u(JSON.stringify(mySnap())), url = FBASE() + '#f=' + code;
-  const langs = Object.keys(mySnap().L).map(c => LANGS_INFO[c].name).join(' & ') || 'a new language';
-  PREFS.lastShare = Date.now(); savePrefs();
-  if (navigator.share){ try { await navigator.share({title: 'My Salita progress', text: `${PREFS.name} is learning ${langs} on Salita. Open this link to add me as a friend:`, url}); render(); return; } catch (e){ if (e && e.name === 'AbortError') return; } }
-  openSheet(`<h2>Share your progress</h2><p class="small mute" style="margin:4px 0 12px">Send this link to a friend. If they use Salita somewhere without links, they can paste the code under Friends → Add.</p>
-    <textarea class="tin sm fcode" id="f-link" readonly rows="3">${esc(url)}</textarea><button class="btn wide" id="f-copy">Copy link</button>
-    <button class="btn line wide" id="f-copy2" style="margin-top:8px">Copy code only</button>`, el => {
-    const cp = (t, msg) => { const done = () => toast(msg); if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => { $('#f-link', el).select(); document.execCommand('copy'); done(); }); else { $('#f-link', el).select(); document.execCommand('copy'); done(); } };
-    $('#f-copy', el).onclick = () => cp(url, 'Link copied — paste it in a message');
-    $('#f-copy2', el).onclick = () => cp(code, 'Code copied');
-  });
-  render();
-}
-function addFriendSheet(){
-  openSheet(`<h2>Add a friend</h2><p class="small mute" style="margin:4px 0 12px">Paste the link or code your friend sent you.</p>
-    <textarea class="tin sm fcode" id="f-in" rows="3" placeholder="https://…#f=…  or the code"></textarea><button class="btn wide" id="f-go">Add friend</button>`, el => {
-    $('#f-go', el).onclick = () => { if (addFriend(parseFriendCode($('#f-in', el).value))){ closeSheet(); VIEW.tab = 'friends'; render(); } };
-  });
-}
-document.addEventListener('change', e => { if (e.target && e.target.id === 'f-show'){ PREFS.fhide = !e.target.checked; savePrefs(); clearTimeout(FS.timer); pushPlayer(); render(); toast(PREFS.fhide ? 'Friends can\'t see your progress now' : 'Friends can see your progress'); } });
+document.addEventListener('change', e => { if (e.target && e.target.id === 'f-show'){ PREFS.fhide = !e.target.checked; savePrefs(); clearTimeout(FS.timer); pushPlayer(true); toast(PREFS.fhide ? 'Hidden — friends can\'t see your progress' : 'Friends can see your progress'); } });
+document.addEventListener('input', e => { if (e.target && e.target.id === 'f-q'){ clearTimeout(FS.st); const v = e.target.value; FS.st = setTimeout(() => cfSearch(v), 300); } });
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-act="fjoin"]'); if (b){ e.stopPropagation(); cfJoin((document.getElementById('f-user') || {}).value); } }, true);
 
 // ================= UI v3 (compact) =================
 // ---------- languages ----------
@@ -14492,12 +14519,12 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && remote.ref){ clearTimeout(remote.timer); pushRemote(); } });
 Audio.load();
+initFriendSync();
 if (Audio.synth){ try { Audio.synth.addEventListener('voiceschanged', () => { Audio.load(); if (!SES) render(); }); } catch (e){} }
 if (window.claude && typeof window.claude.use === 'function'){
   claude.use('tts').then(t => { if (t){ Audio.tts = t; if (!SES) render(); } }).catch(() => {});
   claude.use('dictation').then(d => { if (d){ Mic.initDict(d); if (!SES) render(); } }).catch(() => {});
   initRemote();
-  initFriendSync();
 }
 applyLook();
 REC.init();
