@@ -14636,6 +14636,6 @@ importFriendFromURL();
 
 }
 </script>
-<script>if("serviceWorker" in navigator){addEventListener("load",function(){var had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(had&&!window.__busy)location.reload();});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){})})}</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){var had=!!navigator.serviceWorker.controller,need=false,reg=null,last=Date.now();function go(){if(need&&!window.__busy&&!document.getElementById("scrim"))location.reload();}navigator.serviceWorker.addEventListener("controllerchange",function(){if(had){need=true;go();}had=true;});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){reg=r;}).catch(function(){});function chk(){if(reg&&navigator.onLine!==false){last=Date.now();reg.update().catch(function(){});}}document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"){go();if(Date.now()-last>15000)chk();}});addEventListener("pageshow",function(e){if(e.persisted)chk();});addEventListener("focus",function(){if(Date.now()-last>60000)chk();});setInterval(function(){go();if(document.visibilityState==="visible"&&Date.now()-last>1800000)chk();},4000)})}</script>
 </body>
 </html>
