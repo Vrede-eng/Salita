@@ -811,6 +811,14 @@ button.chip{cursor:pointer;color:var(--ink);font:inherit;font-weight:800;font-si
 .twpr{font-size:.82rem;font-weight:700;letter-spacing:.04em;color:var(--mute,#9a93b8);margin-top:4px;text-align:center}
 .swipe .twpr{position:relative;z-index:1}
 
+.fph .fpav{position:relative;font-size:2.1rem;display:grid;place-items:center}
+.fph .fpav .fdot{position:absolute;right:2px;bottom:2px}
+.fph b{font-size:1.25rem}
+.fpl{display:flex;align-items:center;gap:8px}.fpl i{font-style:normal}
+.fph .fpav{background:var(--card2);box-shadow:none;border:none}
+.fph .fpav{overflow:visible;font-size:2rem}
+.btn.fdanger{background:#E5484D;color:#fff;box-shadow:none}
+
 </style>
 </head>
 <body>
@@ -12691,13 +12699,19 @@ function langStats(code){
   const wk = []; for (let i = 6; i >= 0; i--){ const k = dayKey(now - i * DAY); wk.push(st.days[k] ? st.days[k].xp || 0 : 0); }
   const L = LANGS_INFO[code].levels; let li = 0; while (li + 1 < L.length && w >= L[li + 1][0]) li++;
   const ex = Object.keys(st.exams || {}).filter(k => st.exams[k].passed);
-  return {w, x: st.xp || 0, s, wk, lv: L[li][2], ex};
+  const cs = Object.entries(st.cards).filter(([k, c]) => c && c.s != null), m = cs.filter(([k, c]) => c.s >= 21).length, ph = cs.filter(([k]) => !k.startsWith('w:')).length;
+  const wn = []; for (let i = 6; i >= 0; i--){ const k = dayKey(now - i * DAY); wn.push(st.days[k] ? st.days[k].n || 0 : 0); }
+  const dk = Object.keys(st.days).filter(k => st.days[k] && st.days[k].xp > 0).sort(); let bs = 0, run = 0, prev = null;
+  dk.forEach(k => { const t = Date.parse(k + 'T12:00:00'); run = prev != null && Math.round((t - prev) / DAY) === 1 ? run + 1 : 1; prev = t; bs = Math.max(bs, run); });
+  const mn = Math.round(Object.values(st.days).reduce((a, d) => a + ((d && d.ms) || 0), 0) / 60000), tp = Object.values(st.units || {}).filter(u => u && u.passed).length;
+  return {w, x: st.xp || 0, s, wk, lv: L[li][2], ex, m, ph, wn, bs: Math.max(bs, s), mn, tp};
 }
 function mySnap(){ const L = {}; Object.keys(LANGS_INFO).forEach(c => { const x = langStats(c); if (x.w || x.x) L[c] = x; }); return {v: 1, id: myId(), n: PREFS.name || 'Learner', a: PREFS.avatar || '🦊', t: Date.now(), L}; }
 function cleanSnap(o){
   if (!o || o.v !== 1 || typeof o.id !== 'string' || !o.L || typeof o.L !== 'object') return null;
   const num = x => Math.max(0, Math.min(1e7, Math.round(+x || 0))), L = {};
-  Object.keys(o.L).filter(c => LANGS_INFO[c]).forEach(c => { const x = o.L[c] || {}; L[c] = {w: num(x.w), x: num(x.x), s: num(x.s), wk: (Array.isArray(x.wk) ? x.wk : []).slice(0, 7).map(num), lv: String(x.lv || '').slice(0, 8), ex: (Array.isArray(x.ex) ? x.ex : []).slice(0, 10).map(e => String(e).slice(0, 8))}; });
+  Object.keys(o.L).filter(c => LANGS_INFO[c]).forEach(c => { const x = o.L[c] || {}; L[c] = {w: num(x.w), x: num(x.x), s: num(x.s), wk: (Array.isArray(x.wk) ? x.wk : []).slice(0, 7).map(num), lv: String(x.lv || '').slice(0, 8), ex: (Array.isArray(x.ex) ? x.ex : []).slice(0, 10).map(e => String(e).slice(0, 8)),
+    m: x.m == null ? null : num(x.m), ph: x.ph == null ? null : num(x.ph), wn: Array.isArray(x.wn) ? x.wn.slice(0, 7).map(num) : null, bs: x.bs == null ? null : num(x.bs), mn: x.mn == null ? null : num(x.mn), tp: x.tp == null ? null : num(x.tp)}; });
   return {v: 1, id: o.id.slice(0, 24), n: String(o.n || 'Friend').slice(0, 24), a: [...String(o.a || '🙂')].slice(0, 2).join(''), t: Math.min(Date.now(), Math.max(0, Math.round(+o.t || 0))), L};
 }
 function parseFriendCode(txt){ const m = String(txt || '').match(/(?:[#&?]f=)?([A-Za-z0-9_-]{20,})/); if (!m) return null; try { return cleanSnap(JSON.parse(ub64u(m[1]))); } catch (e){ return null; } }
@@ -12723,7 +12737,7 @@ function bars(wk){ const m = Math.max(10, ...wk); return `<span class="fbars">${
 function langLine(code, x){ const L = LANGS_INFO[code]; return `<div class="flang"><span class="noemo">${L.flag}</span><b>${x.w.toLocaleString()}</b><em>words</em><span class="tag">${esc(x.lv)}</span>${x.s ? `<span class="fst">${ICON.flame}${x.s}</span>` : ''}${bars(x.wk)}</div>`; }
 // ---------- Friends: free online server (Supabase) — friend codes, username search, automatic updates ----------
 const CF_URL = 'https://trgyxsuonucuuxefbqyg.supabase.co/rest/v1/rpc/', CF_KEY = 'sb_publishable_tecQfYiD9HJ8GM3fzM-O3Q_V7fdw5yk';
-const FS = {lb: {}, lbKind: 'week', lbWho: 'friends', list: [], loaded: false, err: '', busy: false, again: false, last: '', timer: null, poll: null, results: null, q: ''};
+const FS = {lb: {}, lbKind: 'words', lbWho: 'friends', list: [], loaded: false, err: '', busy: false, again: false, last: '', timer: null, poll: null, results: null, q: ''};
 async function cf(fn, body){
   const r = await fetch(CF_URL + fn, {method: 'POST', headers: {apikey: CF_KEY, 'Content-Type': 'application/json'}, body: JSON.stringify(body || {})});
   const j = await r.json().catch(() => null);
@@ -12802,28 +12816,24 @@ function inviteSheet(){ shareProgress(); }
 function friendsPage(){
   const head = `<header class="top"><h1 class="ttl">Friends</h1>${me() ? `<button class="iconbtn fadd" data-act="fadd" aria-label="Add friends">${ICON.addp}</button>` : ''}</header>`;
   if (!me()) return head + `<section class="fj"><div class="fj-art">🏆</div><h2>Learn with friends</h2>
-    <p>Make a profile, add friends by username or code, and compete on a weekly leaderboard. Everything updates live.</p>
+    <p>Make a profile, add friends by username or code, and see who knows the most words. Everything updates live.</p>
     <label class="fj-in"><span>@</span><input id="f-user" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="choose a username" value="${esc((PREFS.name || '').toLowerCase().replace(/[^a-z0-9_.]/g, ''))}"></label>
     <button class="btn wide" data-act="fjoin">Create profile</button>
     <p class="fj-note">No email or password needed. Friends only see your name, picture and learning stats.</p></section>`;
   const sn = mySnap(), t = totals(sn), F = FS.list.slice();
-  const meRow = {me: true, a: sn.a, n: PREFS.name || me().username, s: t.s, v: t.wx};
+  const meRow = {me: true, a: sn.a, n: PREFS.name || me().username, s: t.s, v: t.w};
   let rows;
-  if (FS.lbWho === 'all'){ const L = FS.lb.week; if (!L) loadBoard(); rows = L ? L.filter(r => r.score > 0 || r.code === me().code).map(r => r.code === me().code ? meRow : {a: r.avatar, n: r.name || r.username, v: r.score, s: null, id: 'c:' + r.code}) : null; if (rows && !rows.some(r => r.me)) rows.push(meRow); }
-  else rows = [meRow].concat(F.map(f => { const x = totals(f); return {a: f.a, n: f.n, v: x.wx, s: x.s, id: f.id, live: Date.now() - f.t < 15 * 60e3}; }));
+  if (FS.lbWho === 'all'){ const L = FS.lb.words; if (!L) loadBoard(); rows = L ? L.filter(r => r.score > 0 || r.code === me().code).map(r => r.code === me().code ? meRow : {a: r.avatar, n: r.name || r.username, v: r.score, s: null, id: 'c:' + r.code}) : null; if (rows && !rows.some(r => r.me)) rows.push(meRow); }
+  else rows = [meRow].concat(F.map(f => { const x = totals(f); return {a: f.a, n: f.n, v: x.w, s: x.s, id: f.id, live: Date.now() - f.t < 15 * 60e3}; }));
   if (rows) rows.sort((x, y) => y.v - x.v || (x.me ? -1 : 1));
   const tap = r => r.id && FS.list.some(f => f.id === r.id) ? `data-act="fview" data-id="${esc(r.id)}" role="button"` : '';
   const myI = rows ? rows.findIndex(r => r.me) : -1, ahead = myI > 0 ? rows[myI - 1] : null;
-  const lb = !rows ? '<div class="fl-empty">Loading…</div>' : rows.length < 2 ? `<div class="fl-empty">${FS.lbWho === 'all' ? 'Nobody else has practised this week yet.' : 'Add friends to see who learns the most this week.'}</div>`
+  const lb = !rows ? '<div class="fl-empty">Loading…</div>' : rows.length < 2 ? `<div class="fl-empty">${FS.lbWho === 'all' ? 'Nobody else has learned any words yet.' : 'Add friends to see who knows the most words.'}</div>`
     : rows.slice(0, 50).map((r, i) => `<div class="lrow ${r.me ? 'me' : ''} ${i < 3 && r.v > 0 ? 'top' + (i + 1) : ''}" ${r.me ? '' : tap(r)}>
         <span class="lrk">${i + 1}</span><span class="lav">${esc(r.a)}${r.live ? '<i class="fdot"></i>' : ''}</span>
         <span class="lnm"><b>${r.me ? 'You' : esc(r.n)}</b>${r.s != null ? `<span class="lst ${r.s ? 'on' : ''}">${ICON.flame}${r.s}</span>` : ''}</span>
-        <span class="lxp">${r.v.toLocaleString()}<small> XP</small></span></div>`).join('');
-  const tip = !rows || rows.length < 2 ? '' : ahead ? `${(ahead.v - meRow.v + 1).toLocaleString()} XP to pass ${esc(ahead.me ? 'yourself' : ahead.n)}` : meRow.v > 0 ? 'You’re in first place' : 'Do a lesson to take the lead';
-  // friend quest: a shared weekly goal
-  const team = [meRow].concat(F.map(f => ({a: f.a, v: totals(f).wx}))), goal = Math.max(300, 250 * team.length), sum = team.reduce((x, r) => x + r.v, 0), pct = Math.min(100, Math.round(sum / goal * 100));
-  const quest = F.length ? `<section class="fcard3 fq"><div class="fq-h"><div><span class="fk">Friend quest</span><b>Earn ${goal.toLocaleString()} XP together</b></div><span class="fq-n">${Math.min(sum, goal).toLocaleString()}<small>/${goal.toLocaleString()}</small></span></div>
-    <div class="fq-bar"><i style="width:${pct}%"></i></div><div class="fq-av">${team.slice(0, 6).map(r => `<span title="${r.v} XP">${esc(r.a)}</span>`).join('')}<em>${pct >= 100 ? 'Quest complete 🎉' : 'Last 7 days'}</em></div></section>` : '';
+        <span class="lxp">${r.v.toLocaleString()}<small> words</small></span></div>`).join('');
+  const tip = !rows || rows.length < 2 ? '' : ahead ? `Learn ${(ahead.v - meRow.v + 1).toLocaleString()} more ${ahead.v - meRow.v + 1 === 1 ? 'word' : 'words'} to pass ${esc(ahead.n)}` : meRow.v > 0 ? 'You’re in first place' : 'Learn some words to take the lead';
   const flist = F.length ? `<h3 class="fsec">Friends <span>${F.length}</span></h3><section class="fcard3 flist">${F.slice().sort((x, y) => y.t - x.t).map(f => { const x = totals(f), live = Date.now() - f.t < 15 * 60e3;
       return `<div class="frow3" data-act="fview" data-id="${esc(f.id)}" role="button"><span class="lav">${esc(f.a)}${live ? '<i class="fdot"></i>' : ''}</span>
         <span class="lnm"><b>${esc(f.n)}</b><span class="fsub">${live ? 'Learning now' : 'Active ' + ago(f.t)}${Object.keys(f.L).length ? ' · ' + Object.keys(f.L).map(c => `<span class="noemo">${LANGS_INFO[c].flag}</span>`).join('') : ''}</span></span>
@@ -12832,9 +12842,8 @@ function friendsPage(){
       <button class="lav big" data-act="fprofile" aria-label="Edit profile">${esc(sn.a)}</button>
       <div class="lnm"><b>${esc(PREFS.name || me().username)}</b><span class="fsub">@${esc(me().username)}</span></div>
       <button class="fcode3" data-act="fshare"><span>Your code</span><b>${esc(me().code)}</b></button></section>
-    <div class="fstat3">${[[t.wx.toLocaleString(), 'XP · 7 days'], [t.s, 'Day streak'], [t.w.toLocaleString(), 'Words'], [rows && F.length ? '#' + (myI + 1) : '–', 'Rank']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+    <div class="fstat3">${[[t.w.toLocaleString(), 'Words'], [t.s, 'Day streak'], [t.wx.toLocaleString(), 'XP · 7 days'], [rows && F.length ? '#' + (myI + 1) : '–', 'Rank']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
     ${FS.err ? `<p class="fnote">${esc(FS.err)}</p>` : ''}
-    ${quest}
     <div class="fsec"><span>Leaderboard</span><div class="ftog">${[['friends', 'Friends'], ['all', 'Everyone']].map(([v, l]) => `<button data-lbw="${v}" class="${FS.lbWho === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
     <section class="fcard3 lbd">${lb}${tip ? `<div class="ltip">${tip}</div>` : ''}</section>
     ${flist}
@@ -12848,15 +12857,30 @@ function addFriendSheet(){
     $('#f-sh', el).onclick = shareProgress; setTimeout(() => { const i = $('#f-q', el); if (i) i.focus(); }, 250);
   });
 }
-function friendSheet(id){
+function friendPage(id){
+  const sn = FS.list.find(f => f.id === id);
+  if (!sn) return backBar('Friend') + '<div class="fl-empty">This friend isn\'t in your list any more.</div>';
+  const t = totals(sn), live = Date.now() - sn.t < 15 * 60e3, langs = Object.entries(sn.L);
+  const lab = []; for (let i = 6; i >= 0; i--) lab.push(i ? new Date(Date.now() - i * DAY).toLocaleDateString(undefined, {weekday: 'short'}) : 'Today');
+  const off = Math.max(0, Math.floor((Date.now() - sn.t) / DAY)), shift = a => a ? lab.map((_, i) => a[i + off] || 0) : null; // their week, lined up with today
+  const tile = (v, l) => v == null ? '' : `<div class="st"><b>${typeof v === 'number' ? v.toLocaleString() : v}</b><span>${l}</span></div>`;
+  const rank = [{me: true, v: totals(mySnap()).w}].concat(FS.list.map(f => ({id: f.id, v: totals(f).w}))).sort((a, b) => b.v - a.v).findIndex(r => r.id === id) + 1;
+  return backBar(esc(sn.n)) + `<section class="mehead fph"><span class="avatar fpav">${esc(sn.a)}${live ? '<i class="fdot"></i>' : ''}</span><div class="grow"><b>${esc(sn.n)}</b><span class="sub">@${esc(sn.username || '')}</span><span class="sub">${live ? 'Learning now' : 'Active ' + ago(sn.t)}</span></div></section>
+    <div class="fstat3">${[[t.w.toLocaleString(), 'Words'], [t.s, 'Day streak'], [t.x.toLocaleString(), 'Total XP'], ['#' + rank, 'With friends']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+    ${langs.map(([c, x]) => { const L = LANGS_INFO[c], wk = shift(x.wk), wn = shift(x.wn);
+      return `<h3 class="sh"><b class="fpl"><i class="noemo">${L.flag}</i> ${esc(L.name)}</b><span>Level ${esc(x.lv)}</span></h3>
+      ${wn ? chartCard('fw' + c, 'Words learned', `${wn.reduce((a, b) => a + b, 0)} in 7 days`, colChart(wn, lab, wn.map((v, i) => `${lab[i]}: ${plural(v, 'new word')}`), 'Words')) : ''}
+      ${chartCard('fx' + c, 'XP earned', `${wk.reduce((a, b) => a + b, 0).toLocaleString()} XP in 7 days`, colChart(wk, lab, wk.map((v, i) => `${lab[i]}: ${v} XP`), 'XP'))}
+      <div class="alltime">${tile(x.ph == null ? x.w : x.w - x.ph, 'words')}${tile(x.ph, 'phrases & sentences')}${tile(x.m, 'mastered')}${tile(x.tp != null ? x.tp : x.ex.length, 'tests passed')}${tile(x.bs, 'best streak')}${tile(x.mn == null ? null : x.mn >= 120 ? (x.mn / 60).toFixed(1) : x.mn, x.mn >= 120 ? 'hours studied' : 'minutes studied')}</div>`; }).join('') || '<div class="fl-empty">No progress yet.</div>'}
+    ${langs.some(([c, x]) => x.m == null) ? `<p class="small dim" style="margin:10px 16px 0">More stats appear once ${esc(sn.n)} opens the latest version of Salita.</p>` : ''}
+    <div class="pad"><button class="btn line wide danger" data-act="frm" data-id="${esc(sn.id)}" style="margin-top:18px">Remove friend</button></div><div style="height:16px"></div>`;
+}
+async function removeFriend(id){
   const sn = FS.list.find(f => f.id === id); if (!sn) return;
-  openSheet(`<div class="exhead"><span class="fav big">${esc(sn.a)}</span><div><h2>${esc(sn.n)}</h2><p class="small mute" style="margin:2px 0 0">@${esc(sn.username)} · ${weekXP(sn).toLocaleString()} XP this week</p></div></div>
-    ${Object.entries(sn.L).map(([c, x]) => `<div class="card fdet"><div class="row"><span class="noemo fflag">${LANGS_INFO[c].flag}</span><b class="grow">${esc(LANGS_INFO[c].name)}</b><span class="tag">${esc(x.lv)}</span></div>
-      <div class="fstats"><div><b>${x.w.toLocaleString()}</b><em>words</em></div><div><b>${x.x.toLocaleString()}</b><em>total XP</em></div><div><b>${x.s}</b><em>day streak</em></div></div>
-      <div class="fweek">${bars(x.wk)}<span class="small mute">last 7 days</span></div>${x.ex.length ? `<p class="small" style="margin:8px 0 0">Passed tests: ${x.ex.map(e => `<span class="tag ok">✓ ${esc(e)}</span>`).join(' ')}</p>` : ''}</div>`).join('') || '<p class="small mute">No progress shared yet.</p>'}
-    <p class="small mute">Updates automatically whenever ${esc(sn.n)} practises.</p>
-    <button class="btn line wide danger" id="f-rm">Remove friend</button>`, el => {
-    $('#f-rm', el).onclick = async () => { try { await cf('remove_friend', Object.assign(auth(), {p_friend_code: sn.code})); } catch (e){ return toast('Couldn\'t remove — check your internet'); } FS.list = FS.list.filter(f => f !== sn); closeSheet(); render(); toast('Friend removed'); };
+  openSheet(`<h2>Remove ${esc(sn.n)}?</h2><p class="small mute" style="margin:6px 0 16px">You'll stop seeing each other on the leaderboard. You can add them again any time.</p><button class="btn wide fdanger" id="f-rmy">Remove friend</button><button class="btn line wide" id="f-rmn" style="margin-top:8px">Cancel</button>`, el => {
+    $('#f-rmn', el).onclick = closeSheet; $('#f-rmy', el).onclick = async () => { closeSheet();
+  try { await cf('remove_friend', Object.assign(auth(), {p_friend_code: sn.code})); } catch (e){ return toast('Couldn\'t remove — check your internet'); }
+  FS.list = FS.list.filter(f => f !== sn); VIEW.stack.pop(); render(); toast('Friend removed'); };
   });
 }
 function profileSheet(then){
@@ -13579,9 +13603,6 @@ me(){
       <p class="small dim" style="margin:8px 0 0">Mastered = you'll still remember it 3+ weeks from now.</p></section>
     <h3 class="sh">All time</h3>
     <div class="alltime">${tile(words.toLocaleString(), 'words')}${tile(sents.toLocaleString(), 'phrases & sentences')}${tile(mastered.toLocaleString(), 'mastered')}${tile(Object.values(S.units).filter(u => u.passed).length, 'tests passed')}${tile(bestStreak(), 'best streak', 'days')}${tile(totalMin >= 120 ? (totalMin / 60).toFixed(1) : totalMin, totalMin >= 120 ? 'hours studied' : 'minutes studied')}${tile(sumDays('r').toLocaleString(), 'reviews done')}${tile(S.quizBest || 0, 'speed quiz best')}${tile(S.xp.toLocaleString(), 'total XP')}</div>
-    <h3 class="sh">Courses</h3>
-    <div class="list">${JOURNEY.map(co => { const ws = co.units.flatMap(u => u.items), n = ws.filter(it => S.cards[it.key] && S.cards[it.key].s != null).length, pct = Math.round(n / ws.length * 100); return `<button class="crow" data-pick="${co.id}"><span class="tile" style="--c:${co.color}">${CEMO[co.id] || '📘'}</span><span class="tm"><b>${esc(co.title)}</b><span class="sub">${n}/${ws.length} learned · ${courseProgress(co).p}/${co.units.length} units passed</span><span class="pbar"><i style="width:${pct}%"></i></span></span><span class="cnt">${pct}%</span></button>`; }).join('')}
-      ${(() => { const ws = COURSES.filter(c => c.free).flatMap(c => c.units).flatMap(u => u.items), n = ws.filter(it => S.cards[it.key] && S.cards[it.key].s != null).length, pct = Math.round(n / ws.length * 100); return `<button class="crow" data-tab="courses"><span class="tile" style="--c:#2F9E44">🧭</span><span class="tm"><b>Picture topics</b><span class="sub">${n}/${ws.length} learned</span><span class="pbar"><i style="width:${pct}%"></i></span></span><span class="cnt">${pct}%</span></button>`; })()}</div>
     <h3 class="sh">Achievements <span>${badges.filter(b => b.on).length}/${badges.length}</span></h3>
     <div class="badges">${badges.map(b => `<div class="bdg ${b.on ? '' : 'off'}" title="${esc(b.d)}"><span class="be">${b.e}</span><b>${esc(b.t)}</b><span>${esc(b.d)}</span></div>`).join('')}</div>
     <h3 class="sh">Last 12 weeks</h3><div class="card"><div class="heat">${cells.map(x => `<i style="${x ? `background:var(--mango);opacity:${0.25 + 0.75 * x / mx}` : ''}"></i>`).join('')}</div></div>
@@ -13736,6 +13757,7 @@ function onboarding(){
 // ---------- pages ----------
 const backBar = (title, right) => `<header class="top bk"><button class="iconbtn" data-back aria-label="Back">${ICON.back}</button><h2>${title}</h2><span class="grow"></span>${right || ''}</header>`;
 const PAGES = {
+friend({id}){ return friendPage(id); },
 cat({id}){
   const c = CATEGORIES.find(x => x.id === id), units = catUnits(id), p = catProgress(id);
   return backBar(esc(c.title)) + `<section class="phead" style="--c:${c.c}"><span class="pe">${c.e}</span><div class="grow"><p>${esc(c.d)}</p><span class="sub">${p.n} topics · ${p.words} words · ${p.seen} learned</span><span class="pbar"><i style="width:${Math.round(p.seen / Math.max(1, p.words) * 100)}%"></i></span></div></section>
@@ -13933,7 +13955,8 @@ function act(a, id){
   if (a === 'finvite') return inviteSheet();
   if (a === 'fshare') return shareProgress();
   if (a === 'fprofile') return profileSheet();
-  if (a === 'fview') return friendSheet(id);
+  if (a === 'fview') return go({p: 'friend', id});
+  if (a === 'frm') return removeFriend(id);
   if (a === 'exam') return examSheet(+id);
   if (a === 'kanaskip') return confirmSheet('Skip the alphabets?', 'Only do this if you can already read hiragana and katakana — everything else is written in kana. You can still open the kana courses and the kana chart any time.', 'I know kana', () => { S.kanaSkip = true; save(); render(); });
   if (a === 'kchart') return kanaChart(false);
