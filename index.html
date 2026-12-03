@@ -855,10 +855,10 @@ items: `aso | dog | 🐕 | Malaki ang aso. | The dog is big. | Stress on the fir
 ilaw | light; lamp | 💡 | Buksan mo ang ilaw. | Turn on the light. | | I-law
 ulo | head | 🤕 | Masakit ang ulo ko. | My head hurts. | | U-lo
 oras | time; hour | ⏰ | Anong oras na? | What time is it? | | O-ras
-eroplano | airplane | ✈️ | Malaki ang eroplano. | The plane is big. | From Spanish. | e-ro-PLA-no
+ano | what | ❓ | Ano ito? | What is this? | One of the first words you'll use. | a-NO
 lalaki | man; male | 👨 | Sino ang lalaki? | Who is the man? | Often sounds like "la-la-ke". | la-LA-ki
-tsinelas | slippers; flip-flops | 🩴 | Nasaan ang tsinelas ko? | Where are my slippers? | ts = "ch". | chi-NE-las
-radyo | radio | 📻 | Malakas ang radyo. | The radio is loud. | r is a quick tap. | RAD-yo
+tubig | water | 💧 | Gusto ko ng tubig. | I want water. | | TU-big
+bahay | house; home | 🏠 | Nasa bahay ako. | I'm at home. | "ay" sounds like English "eye". | BA-hay
 `},
 {t: 'NG, MGA & syllables', d: 'The sound English hides at the end of "sing"',
 lesson: `<p><b class="tl">ng</b> is ONE sound: the "ng" at the end of English <i>sing</i>. In Tagalog it can start a word — practise saying "sing-ayon" and then drop the "si": <b class="tl">ngayon</b> (now).</p>
@@ -868,8 +868,8 @@ lesson: `<p><b class="tl">ng</b> is ONE sound: the "ng" at the end of English <i
 <p><b class="tl">mga</b> (makes things plural) is said <b>"ma-NGA"</b>: <b class="tl">mga bata</b> = ma-NGA BA-ta (children).</p>
 <h4>Syllables</h4><p>Split words before each vowel's consonant: <b class="tl">sa-la-mat</b>, <b class="tl">ka-i-bi-gan</b>. Two vowels side by side are said separately: <b class="tl">ka-in</b>, <b class="tl">pa-a</b> (foot).</p>`,
 items: `ngayon | now; today | ⏳ | Ngayon na! | Right now! | Starts with the "ng" sound. | nga-YON
-ngipin | tooth; teeth | 🦷 | Ang puti ng ngipin mo! | Your teeth are so white! | | NGI-pin
-ngiti | smile | 😊 | Ang ganda ng ngiti mo. | Your smile is lovely. | | NGI-ti
+lang | just; only | | Isa lang. | Just one. | Ends with the "ng" sound. | LANG
+tanghalian | lunch | 🍱 | Kain tayo ng tanghalian. | Let's have lunch. | "ng" in the middle: tang-ha-li-an. | tang-ha-LI-an
 mga | (makes words plural) | | Ang mga bata. | The children. | Said "ma-NGA". | ma-NGA
 pangalan | name | 📛 | Ano ang pangalan mo? | What's your name? | | pa-NGA-lan
 salamat | thank you | 🙏 | Salamat po! | Thank you! | | sa-LA-mat
@@ -1129,7 +1129,7 @@ katawan | body | | Masakit ang katawan ko. | My body aches. |
 paa | foot; leg | 🦶 | Masakit ang paa ko. | My foot hurts. |
 buhok | hair | 💇 | Mahaba ang buhok niya. | Her hair is long. |
 bibig | mouth | 👄 | Buksan mo ang bibig mo. | Open your mouth. |
-ngipin | tooth; teeth | 🦷 | Magsipilyo ka ng ngipin. | Brush your teeth. |
+lang | just; only | | Isa lang. | Just one. | Ends with the "ng" sound. | LANG
 `},
 {t: 'Feelings', d: 'happy, sad, tired, hungry',
 items: `masaya | happy | 😄 | Masaya ako ngayon. | I'm happy today. |
@@ -3834,11 +3834,164 @@ B: Ikaw talaga! Heto o. | Oh, you! Here you go.
 `},
 ]});
 
+// ================= TAGALOG: Everyday Conversation (v10) =================
+// Sentence lines: tagalog ~ accepted alternative | english | note
+
+TL_COURSES.push({id: 'talk', title: 'Everyday Conversation', icon: 'chats', color: '#0B7A75', kind: 's',
+desc: 'The lines that keep a real conversation going.',
+long: 'Sixteen short units of the sentences people use most when they chat: meeting someone, asking how they are, making plans, talking about family, work and the weekend, and keeping the conversation going when you get stuck.',
+units: [
+{t: 'Meeting someone', d: 'Names, where you\'re from', items: `Ano'ng pangalan mo? ~ Ano ang pangalan mo? | What's your name?
+Ako si Mark. Ikaw? | I'm Mark. You?
+Ikinagagalak kitang makilala. | Nice to meet you. | Formal. Most people just say "Nice to meet you" in English.
+Taga-saan ka? | Where are you from?
+Taga-Cebu ako. | I'm from Cebu.
+Ilang taon ka na? | How old are you?
+Saan ka nakatira? | Where do you live?
+Sa Quezon City ako nakatira. | I live in Quezon City.
+`},
+{t: 'How are you?', d: 'Asking and answering', items: `Kumusta ka na? | How are you now? | Use this with someone you haven't seen for a while.
+Okay lang ako. | I'm okay.
+Mabuti naman, salamat. | I'm good, thanks.
+Medyo pagod ako ngayon. | I'm a bit tired today.
+Ayos lang. Ikaw, kumusta ka? | I'm fine. How about you?
+Matagal na tayong hindi nagkita! | It's been a long time since we saw each other!
+Ano'ng bago? ~ Ano ang bago? | What's new?
+Wala namang bago. | Nothing new, really.
+`},
+{t: 'I don\'t understand', d: 'Getting help mid-conversation', items: `Hindi ko naintindihan. | I didn't understand.
+Puwede mo bang ulitin? ~ Pakiulit nga. | Can you repeat that?
+Dahan-dahan lang, please. ~ Dahan-dahan lang po. | Slowly, please.
+Ano ang ibig sabihin ng "kilig"? | What does "kilig" mean?
+Paano sabihin ang "busy" sa Tagalog? | How do you say "busy" in Tagalog?
+Nag-aaral pa lang ako ng Tagalog. | I'm still learning Tagalog.
+Kaunti lang ang alam kong Tagalog. | I only know a little Tagalog.
+Tama ba ang sinabi ko? | Did I say it right?
+`},
+{t: 'Likes & dislikes', d: 'What you like, love and hate', items: `Ano ang paborito mong pagkain? | What's your favourite food?
+Gustong-gusto ko ang adobo. | I really love adobo.
+Ayoko ng ampalaya. | I don't like bitter gourd.
+Mahilig ka ba sa musika? | Are you into music?
+Mahilig akong manood ng pelikula. | I love watching movies.
+Hindi ako mahilig sa maanghang. | I'm not into spicy food.
+Ano ang hilig mo? | What are your hobbies?
+Ikaw, ano ang gusto mo? | How about you, what do you like?
+`},
+{t: 'Family talk', d: 'Brothers, sisters, kids', items: `Ilan kayong magkakapatid? | How many siblings are there in your family?
+Tatlo kaming magkakapatid. | There are three of us siblings.
+Ako ang panganay. | I'm the eldest.
+Ako ang bunso. | I'm the youngest.
+May asawa ka na ba? | Are you married?
+Wala pa, single pa ako. | Not yet, I'm still single.
+May anak ka ba? | Do you have kids?
+Nasa probinsya ang pamilya ko. | My family is in the province.
+`},
+{t: 'Work & school', d: 'What do you do?', items: `Ano ang trabaho mo? | What's your job?
+Nagtatrabaho ako sa isang bangko. | I work at a bank.
+Estudyante pa ako. | I'm still a student.
+Anong kurso mo? | What are you studying? | "Kurso" is your degree course.
+Saan ka nag-aaral? | Where do you study?
+Ang dami kong trabaho ngayon. | I have so much work right now.
+Anong oras ang pasok mo? | What time do you start work or school?
+Day off ko bukas. | Tomorrow is my day off.
+`},
+{t: 'Making plans', d: 'Are you free later?', items: `Ano'ng gagawin mo mamaya? | What are you doing later?
+Libre ka ba bukas? | Are you free tomorrow?
+Gusto mo bang lumabas? | Do you want to go out?
+Kain tayo sa labas. | Let's eat out.
+Saan tayo magkikita? | Where shall we meet?
+Kita tayo sa mall ng alas-sais. | Let's meet at the mall at six.
+Sige, game ako. | Sure, I'm in.
+Hindi ako puwede bukas, sa Sabado na lang. | I can't tomorrow, let's do Saturday instead.
+`},
+{t: 'What did you do?', d: 'Weekend and yesterday', items: `Ano'ng ginawa mo kahapon? | What did you do yesterday?
+Ano'ng ginawa mo noong weekend? | What did you do on the weekend?
+Nagpahinga lang ako sa bahay. | I just rested at home.
+Pumunta kami sa beach. | We went to the beach.
+Nanood kami ng sine. | We watched a movie.
+Bumisita ako sa lola ko. | I visited my grandma.
+Masaya ba? | Was it fun?
+Sobrang saya! | It was so much fun!
+`},
+{t: 'Opinions', d: 'I think, I agree', items: `Sa tingin ko, maganda ito. | I think this is nice.
+Ano sa tingin mo? | What do you think?
+Tama ka. | You're right.
+Sang-ayon ako. | I agree.
+Hindi ako sigurado. | I'm not sure.
+Parang hindi. | I don't think so.
+Depende. | It depends.
+Mas gusto ko ito. | I prefer this one.
+`},
+{t: 'Keep it going', d: 'Really? Why? And then?', items: `Talaga? | Really?
+Bakit naman? | Why's that?
+Tapos ano'ng nangyari? | Then what happened?
+Paano? | How?
+Seryoso ka? | Are you serious?
+Ah, kaya pala. | Ah, that explains it.
+Ganoon ba? | Is that so?
+Kuwentuhan mo ako. | Tell me about it.
+`},
+{t: 'Feelings', d: 'Happy, stressed, excited', items: `Masaya ako ngayon. | I'm happy today.
+Na-stress ako sa trabaho. | I'm stressed from work.
+Excited na ako! | I'm so excited!
+Nalulungkot ako. | I'm feeling sad.
+Kinakabahan ako. | I'm nervous.
+Nainis ako sa kanya. | I got annoyed at him.
+Okay ka lang ba? | Are you okay?
+Huwag kang mag-alala. | Don't worry.
+`},
+{t: 'Weather & small talk', d: 'Hot, rain, traffic', items: `Ang init ngayon! | It's so hot today!
+Mukhang uulan. | It looks like it's going to rain.
+Umuulan na naman. | It's raining again.
+May bagyo raw bukas. | They say there's a typhoon tomorrow.
+Ang lamig ng aircon dito. | The aircon here is so cold.
+Grabe ang traffic kanina. | The traffic earlier was terrible.
+Buti na lang may payong ako. | Good thing I have an umbrella.
+Ingat ka sa biyahe. | Take care on the road.
+`},
+{t: 'On the phone', d: 'Calls and messages', items: `Hello, sino 'to? ~ Hello, sino ito? | Hello, who's this?
+Si Ana ito. | This is Ana.
+Naririnig mo ba ako? | Can you hear me?
+Mahina ang signal dito. | The signal is weak here.
+Tatawagan kita mamaya. | I'll call you later.
+Busy ako ngayon, text na lang. | I'm busy now, just text me.
+Nasaan ka na? Kanina pa ako naghihintay. | Where are you? I've been waiting a while.
+Sige, bye! Ingat! | Okay, bye! Take care!
+`},
+{t: 'Thanks & compliments', d: 'Saying and taking them', items: `Maraming salamat sa tulong mo. | Thank you so much for your help.
+Walang anuman. | You're welcome.
+Wala 'yon. ~ Wala iyon. | It was nothing.
+Ang galing mo! | You're so good at it!
+Ang ganda ng damit mo. | Your outfit is nice.
+Ang sarap ng luto mo! | Your cooking is delicious!
+Salamat, nakakahiya naman. | Thanks, you're making me shy.
+Pasensya na sa abala. | Sorry for the trouble.
+`},
+{t: 'Asking for help', d: 'Can you help me?', items: `Puwede mo ba akong tulungan? | Can you help me?
+May tanong ako. | I have a question.
+Saan ang CR? | Where's the toilet? | CR (comfort room) is what Filipinos call the toilet.
+Paano pumunta sa istasyon? | How do I get to the station?
+Naliligaw ako. | I'm lost.
+Puwede bang makisuyo? | Can I ask a favour?
+Pakihintay ako sandali. | Please wait for me a moment.
+Salamat, malaking tulong ito. | Thanks, this is a big help.
+`},
+{t: 'Goodbyes', d: 'Leaving and keeping in touch', items: `Mauna na ako. | I'll go ahead now. | The usual way to say you're leaving.
+Aalis na ako. | I'm leaving now.
+Kita tayo ulit. | See you again.
+Sa susunod ulit! | Until next time!
+Balitaan mo ako. | Keep me posted.
+Chat tayo mamaya. | Let's chat later.
+Ingat ka palagi. | Always take care.
+Babay! | Bye-bye!
+`}
+]});
+
 // ================= TAGALOG: learning order =================
 // Easy, common, concrete words first; grammar particles later next to the Sentence Builder.
 // Every unit keeps a stable id (its original position) so saved progress survives reordering.
 (function(){
-  const want = ['core', 'pron', 'phr', 'real', 'gram', 'verbs', 'natural', 'conv', 'conv2', 'core2', 'core3', 'core4', 'core5'];
+  const want = ['core', 'pron', 'phr', 'talk', 'real', 'gram', 'verbs', 'natural', 'conv', 'conv2', 'core2', 'core3', 'core4', 'core5'];
   TL_COURSES.sort((a, b) => (want.indexOf(a.id) + 1 || 99) - (want.indexOf(b.id) + 1 || 99));
   const core = TL_COURSES.find(c => c.id === 'core'); if (!core) return;
   core.units.forEach((u, i) => { if (u.sid == null) u.sid = i; });
@@ -12901,7 +13054,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 // ---------- languages ----------
 const LANGS_INFO = {
   tl: {code: 'tl', name: 'Tagalog', native: 'Tagalog', flag: '🇵🇭', bcp: 'fil-PH', claude: 'tl', ls: 'salita.v1', doc: 'progress', courses: TL_COURSES, cats: TL_CATEGORIES,
-    cemo: {pron: '👄', core: '🔤', core2: '🔤', core3: '🔤', core4: '🔤', core5: '🔤', gram: '🧩', phr: '💬', conv: '🤝', real: '📱', verbs: '🏃', natural: '🗣️', conv2: '🎬'}, voice: {fil: 100, tl: 100, id: 40, ms: 38, es: 20, it: 14, pt: 12}, vname: /filipino|tagalog/i, x: null,
+    cemo: {pron: '👄', core: '🔤', core2: '🔤', core3: '🔤', core4: '🔤', core5: '🔤', gram: '🧩', phr: '💬', conv: '🤝', real: '📱', talk: '☕', verbs: '🏃', natural: '🗣️', conv2: '🎬'}, voice: {fil: 100, tl: 100, id: 40, ms: 38, es: 20, it: 14, pt: 12}, vname: /filipino|tagalog/i, x: null,
     levels: [[0, 'Starter', 'A0', []], [150, 'Beginner', 'A1', ['pron', 'core', 'phr']], [600, 'Elementary', 'A2', ['core', 'gram', 'phr', 'conv', 'top']], [1200, 'Intermediate', 'B1', ['core2', 'gram', 'conv', 'food', 'people', 'home', 'health', 'nature', 'travel', 'shop', 'work', 'fun', 'action', 'describe', 'time']], [2000, 'Upper intermediate', 'B2', ['core3', 'core4']], [3500, 'Advanced', 'C1', ['core4', 'core5']]], goal: 2000, goalWhy: 'About 2,000–3,000 words cover 95% of everyday conversation; C1 takes 3,500+ plus lots of listening'},
   ja: {code: 'ja', name: 'Japanese', native: '日本語', flag: '🇯🇵', bcp: 'ja-JP', claude: 'ja', ls: 'salita.ja.v1', doc: 'progress-ja', courses: JA_COURSES, cats: JA_CATEGORIES,
     cemo: {hira: '🌸', kata: '🗾', jcore: '🔤', jcore2: '🔤', jlpt5: '📗', jlpt4: '📘', jlpt3: '📙', jlpt2: '📕', jlpt1: '📓', jgram: '🧩', jphr: '💬', jconv: '🤝'}, voice: {ja: 100}, vname: /japanese|日本語|kyoko|otoya|o-ren|nanami|keita|ayumi|haruka|ichiro/i, x: JAX,
@@ -13406,6 +13559,7 @@ function renderNav(){
   const tabs = [['learn', 'Learn', ICON.path], ['courses', 'Courses', ICON.grid], ['practice', 'Practice', ICON.dumbbell], ['friends', 'Friends', ICON.friends], ['me', 'Me', ICON.user]];
   $('#nav').innerHTML = `<div class="in">${tabs.map(([k, l, ic]) => `<button data-tab="${k}" class="${VIEW.tab === k ? 'on' : ''}" aria-label="${l}"><span class="ic">${ic}</span><span class="nlb">${l}</span>${k === 'practice' && due ? `<span class="dot">${due > 99 ? '99+' : due}</span>` : ''}</button>`).join('')}</div>`;
 }
+function nextCourse(co){ const i = JOURNEY.indexOf(co); return JOURNEY.find(c => c !== co && !kanaGate(c) && courseNext(c) && JOURNEY.indexOf(c) < i && !US(c.units[0]).learned) || JOURNEY.slice(i + 1).find(c => courseNext(c)) || JOURNEY.find(c => c !== co && courseNext(c)); }
 function pathCourse(){
   const id = S.pathCourse || (S.lastCourse && JOURNEY.some(c => c.id === S.lastCourse) ? S.lastCourse : null);
   return JOURNEY.find(c => c.id === id) || JOURNEY.find(c => courseNext(c)) || JOURNEY[0];
@@ -13481,8 +13635,10 @@ function heroHTML(co){
     sub = `A mixed exam on units ${nx.cp * 5 + 1}–${nx.cp * 5 + 5}. Pass it to unlock the next section.`;
     btn = `<button class="btn wide" data-cp="${co.id}:${nx.cp}">Start checkpoint</button>`;
   } else {
-    eyebrow = 'Course complete'; title = co.title; emo = '🏆'; color = '#D69A00'; p = 1; sub = 'Pick another course, or keep your words fresh with reviews.';
-    btn = `<button class="btn wide" data-act="pickcourse">Choose a course</button>`;
+    const nc = nextCourse(co);
+    eyebrow = 'Course complete'; title = co.title; emo = '🏆'; color = '#D69A00'; p = 1;
+    sub = nc ? `Next up: ${nc.title}. ${nc.desc}` : 'You\'ve finished every course! Keep your words fresh with reviews.';
+    btn = nc ? `<button class="btn wide" data-pick="${nc.id}">Start ${esc(nc.title)}</button><button class="btn line wide" style="margin-top:8px" data-act="pickcourse">Choose a different course</button>` : `<button class="btn wide" data-act="pickcourse">Choose a course</button>`;
   }
   return `<section class="hero" style="--c:${color}"><div class="hrow"><div class="grow"><div class="eyebrow">${esc(eyebrow)}</div><h2>${esc(title)}</h2><p>${esc(sub)}</p></div><div class="hart">${arc(p, 41, 6, '#fff', 'rgba(0,0,0,.18)')}<span>${emo}</span></div></div>${btn}</section>
     ${due && !gate ? `<button class="duebar" data-act="review"><span class="de">${ICON.review}</span><span class="grow"><b>${plural(due, 'word')} to review</b><span>A quick refresh so you don't forget</span></span><span class="go">Review</span></button>` : ''}`;
@@ -14612,7 +14768,7 @@ function finish(){
   on('r-again', () => { endSession(true); act('quiz'); });
   on('r-retry', () => { const kk = SES.kind; endSession(true); kk === 'test' ? startTest(u) : startCheckpoint(co, b); });
   on('r-fix', () => { endSession(true); startSession({kind: 'practice', title: 'Mistakes', queue: buildPractice(missed, caps(), missed.length)}); });
-  on('r-next', () => { endSession(true); if (u && u.course.free){ VIEW.tab = 'courses'; VIEW.stack = [{p: 'cat', id: u.cat}]; } else { VIEW.tab = 'learn'; VIEW.stack = []; if (u) S.pathCourse = u.course.id; else if (co) S.pathCourse = co.id; } VIEW.scrollCur = true; render(); });
+  on('r-next', () => { endSession(true); if (u && u.course.free){ VIEW.tab = 'courses'; VIEW.stack = [{p: 'cat', id: u.cat}]; } else { VIEW.tab = 'learn'; VIEW.stack = []; if (u) S.pathCourse = u.course.id; else if (co) S.pathCourse = co.id; const pc = JOURNEY.find(c => c.id === S.pathCourse); if (pc && !courseNext(pc)){ const nc = nextCourse(pc); if (nc){ S.pathCourse = nc.id; save(); setTimeout(() => toast(`🎉 ${pc.title} complete! Next up: ${nc.title}`), 350); } } } VIEW.scrollCur = true; render(); });
 }
 
 // ---------- start ----------
