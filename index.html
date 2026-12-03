@@ -2343,7 +2343,7 @@ elebeytor | lift; elevator | 🛗 | Sira ang elebeytor. | The lift is broken. | 
 wifi | wifi | 📶 | Ano ang password ng wifi? | What's the wifi password? |
 kandado | lock; padlock | 🔒 | I-kandado mo ang pinto. | Lock the door. |
 bakante | vacant; available | 🆓 | May bakanteng kuwarto ba? | Is there a vacant room? |
-puno | full | | Puno na ang hotel. | The hotel is full. | Stress on the end: pu-NO'. Different from puno (tree).
+puno | full | | Puno na ang hotel. | The hotel is full. | Stress on the end: pu-NO'. Different from puno (tree). | pu-NO'
 almusal | breakfast | 🥞 | Kasama ang almusal. | Breakfast is included. |
 `},
 {t: 'Sightseeing', e: '📸', d: 'map, museum, volcano…', items: `litrato | photo | 📷 | Kuhanan mo ako ng litrato. | Take a photo of me. |
@@ -2627,7 +2627,7 @@ maingay | noisy | 📢 | Maingay sa labas. | It's noisy outside. |
 tahimik | quiet | 🤫 | Tahimik sa probinsya. | It's quiet in the province. |
 malinis | clean | 🧼 | Malinis ang kuwarto mo. | Your room is clean. |
 marumi | dirty | 🗑️ | Marumi ang sapatos ko. | My shoes are dirty. | Also said: madumi.
-puno | full | 🚌 | Puno na ang jeep. | The jeepney is full. | puno also means tree.
+puno | full | 🚌 | Puno na ang jeep. | The jeepney is full. | puno also means tree. | pu-NO'
 bakante | vacant; free (seat, room) | 💺 | May bakante pa ba? | Is there still a free seat? |
 `}
 ]);
@@ -13102,7 +13102,7 @@ const REC = {
   },
   memo(k, b){ this.dec.set(k, b); if (this.dec.size > 90) this.dec.delete(this.dec.keys().next().value); return b; },
   async play(text, slow, voice){
-    const v = voice || this.cur(), I = this.idx[v] || await this.load(v), t = String(text).trim(), e = I && I[t]; if (!e){ const fb = RFALL[v]; if (!fb || fb === v || !this.list.includes(fb)) return false; if (Date.now() - (this.ft || 0) > 45000){ this.ft = Date.now(); toast(`🎙️ ${RVOICES[v][0]} hasn't recorded this one yet, so ${RVOICES[fb][0]} is reading it`); } return this.play(text, slow, fb); }
+    const v = voice || this.cur(), I = this.idx[v] || await this.load(v), t0 = String(text).trim(), tk = this.tw && this.tw.tl === t0 ? t0 + '#' + this.tw.pr : '', t = tk && I && I[tk] ? tk : t0, e = I && I[t]; if (!e){ const fb = RFALL[v]; if (!fb || fb === v || !this.list.includes(fb)) return false; if (Date.now() - (this.ft || 0) > 45000){ this.ft = Date.now(); toast(`🎙️ ${RVOICES[v][0]} hasn't recorded this one yet, so ${RVOICES[fb][0]} is reading it`); } return this.play(text, slow, fb); }
     this.unlock(); if (!this.ctx) return false;
     this.stop(); const my = this.tok; try { if (Audio.synth) Audio.synth.cancel(); } catch (er){}
     const f = this.speed(slow), key = v + '|' + t;
@@ -13816,6 +13816,7 @@ function wordSheet(key){
   const c = S.cards[it.key], now = Date.now();
   const SKN = {spell: 'spelling', type: 'typing', dict: 'listening & writing', write: 'handwriting', speak: 'saying it', tiles: 'building it', ltiles: 'listening', cloze: 'using it in a sentence'};
   const info = c && c.s != null ? `${(c.wk || 0) >= 3 ? `Tricky for you${c.ws && SKN[c.ws] ? ' (' + SKN[c.ws] + ')' : ''} — it comes up more often · ` : ''}Memory ${Math.round(strength(c, now) * 100)}% · next review ${dayNo(c.due) <= dayNo(now) ? 'today' : 'in ' + plural(dayNo(c.due) - dayNo(now), 'day')}` : 'Not learned yet';
+  REC.tw = it.twin ? {tl: it.tl, pr: it.pr} : null;
   openSheet(`<div class="wordsheet">${it.emo ? `<div class="wpic" style="--c:${ucolor(it.unit)}">${it.emo}</div>` : ''}<h1>${esc(it.tl)}</h1>${it.pr ? `<div class="mute" style="font-weight:800">${esc(it.pr)}</div>` : ''}<p class="wen">${esc(it.en)}</p>
     <div class="aud">${sayBtn(it.tl)}${sayBtn(it.tl, true)}</div>
     ${it.extl ? `<div class="exrow">${sayBtn(it.extl)}<div><b>${esc(it.extl)}</b><br><span class="mute">${esc(it.exen || '')}</span></div></div>` : ''}
@@ -14151,7 +14152,7 @@ function step(first){
   if (task.t === 'speak' && !(c.speak && (c.mic || (task.drill && c.self)))) task = SES.queue[SES.i] = Object.assign({}, task, {t: task.it.kind === 'w' ? 'type' : 'tiles'});
   setProg();
   const ex = $('#ex'), foot = $('#foot');
-  const draw = () => { if (!SES || SES.sid !== sid) return; SES.pend = false; SES.locked = false; ex.className = ''; foot.className = ''; ex.scrollTop = 0; foot.innerHTML = ''; ex.innerHTML = ''; if (task.it && task.it.twin && ['listen', 'lpic', 'dict', 'ltiles'].includes(task.t)) task.t = task.t === 'dict' ? 'type' : task.it.emo ? 'corners' : 'tl2en'; (EX[task.t] || EX.tl2en)(task, ex, foot); emojify(ex); emojify(foot); };
+  const draw = () => { if (!SES || SES.sid !== sid) return; SES.pend = false; SES.locked = false; ex.className = ''; foot.className = ''; ex.scrollTop = 0; foot.innerHTML = ''; ex.innerHTML = ''; REC.tw = task.it && task.it.twin ? {tl: task.it.tl, pr: task.it.pr} : null; if (task.it && task.it.twin && ['listen', 'lpic', 'dict', 'ltiles'].includes(task.t)) task.t = task.t === 'dict' ? 'type' : task.it.emo ? 'corners' : 'tl2en'; (EX[task.t] || EX.tl2en)(task, ex, foot); emojify(ex); emojify(foot); };
   if (first || RM || !ex.childElementCount) return draw();
   SES.locked = true; SES.pend = true; ex.className = 'out'; foot.className = foot.className + ' out';
   setTimeout(draw, 150);
