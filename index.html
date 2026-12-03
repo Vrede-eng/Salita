@@ -13257,7 +13257,7 @@ const REC = {
   async play(text, slow, voice){
     const v = voice || this.cur(), I = this.idx[v] || await this.load(v), t0 = String(text).trim(), tk = this.tw && this.tw.tl === t0 ? t0 + '#' + this.tw.pr : '', t = tk && I && I[tk] ? tk : t0, e = I && I[t]; if (!e){ const fb = RFALL[v]; if (!fb || fb === v || !this.list.includes(fb)) return false; if (Date.now() - (this.ft || 0) > 45000){ this.ft = Date.now(); toast(`🎙️ ${RVOICES[v][0]} hasn't recorded this one yet, so ${RVOICES[fb][0]} is reading it`); } return this.play(text, slow, fb); }
     this.unlock(); if (!this.ctx) return false;
-    this.stop(); const my = this.tok; try { if (Audio.synth) Audio.synth.cancel(); } catch (er){}
+    this.stop(); const my = this.tok; try { if (Audio.synth && (Audio.synth.speaking || Audio.synth.pending)) Audio.synth.cancel(); } catch (er){} // cancelling idle speech on iPhone briefly interrupts the audio and makes the start stutter
     const f = this.speed(slow), key = v + '|' + t;
     let buf = this.dec.get(key);
     if (!buf){
@@ -13266,8 +13266,9 @@ const REC = {
       buf = this.memo(key, await new Promise((ok, no) => { try { const pr = this.ctx.decodeAudioData(bytes, ok, no); if (pr && pr.then) pr.then(ok, no); } catch (er){ no(er); } }));
     }
     if (Math.abs(f - 1) > 0.02){ const k2 = key + '|' + f; buf = this.dec.get(k2) || this.memo(k2, stretchBuf(this.ctx, buf, f)); }
+    if (this.ctx.state !== 'running'){ try { await Promise.race([this.ctx.resume(), new Promise(r => setTimeout(r, 400))]); } catch (er){} } // start only once the audio is really running, so the first sound isn't clipped and replayed
     if (my !== this.tok) return true; // a newer sound already started
-    const src = this.ctx.createBufferSource(); src.buffer = buf; src.connect(this.ctx.destination); src.start(0); this.src = src;
+    const src = this.ctx.createBufferSource(); src.buffer = buf; src.connect(this.ctx.destination); src.start(this.ctx.currentTime + 0.03); this.src = src;
     return true;
   }
 };
